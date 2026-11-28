@@ -6,6 +6,7 @@
 //   GET /api/v1/study/characters[/:id]  (Vida dos Personagens)
 //   GET /api/v1/study/josephus[/:work/:book/:chapter]  (Flávio Josefo)
 //   GET /api/v1/study/theology[/subject|topic|search|verse/...], POST /api/v1/study/theology/progress  (Teologia Sistemática, M25)
+//   GET /api/v1/study/atlas  (atlas bíblico: todos os lugares com coordenadas)
 //   GET /api/v1/study/paths[/:id], POST /api/v1/study/paths/start|day, GET /api/v1/study/streak  (trilhas e sequência de estudo)
 import { GET as compare } from "@/lib/knowledge/study-routes/compare";
 import { POST as explain } from "@/lib/knowledge/study-routes/explain";
@@ -19,6 +20,7 @@ import { pathsGet, pathsPost, personalPathPost, streakGet } from "@/lib/engageme
 import { referralClaim, referralGet } from "@/lib/engagement/referral";
 import { notificationsGet, notificationsPut, notificationsSubscribe, notifyTick } from "@/lib/notify/handler";
 import { analyze, listOrGet, remove } from "@/lib/rehearsal/handler";
+import { atlasGet } from "@/lib/atlas/handler";
 import { theologyGet, theologyProgressPost, theologyQuizPost, theologyTranslatePost } from "@/lib/theology/handler";
 
 export const runtime = "nodejs";
@@ -37,6 +39,7 @@ export async function GET(req: Request, ctx: Ctx) {
   if (kind === "characters") return charactersGet(req, arg && (await ctx.params).path[2] ? `${arg}/${(await ctx.params).path[2]}` : arg);
   if (kind === "historians") { const p = (await ctx.params).path; return historiansGet(req, p[1], p[2]); }
   if (kind === "josephus") { const p = (await ctx.params).path; return josephusGet(req, p[1], p[2], p[3]); }
+  if (kind === "atlas" && !arg) return atlasGet();
   if (kind === "theology") return theologyGet(req, (await ctx.params).path.slice(1));
   if (kind === "streak" && !arg) return streakGet(req);
   if (kind === "referral" && !arg) return referralGet(req);

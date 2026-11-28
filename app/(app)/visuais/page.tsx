@@ -43,6 +43,7 @@ export default function VisualsPage() {
       <h1 className="text-3xl">{t("visuals.title")}</h1>
       <div className="grid grid-cols-2 gap-2">
         {HAS_ARCH && <Link href="/arqueologia" className="rounded-control border border-line bg-surface p-3"><strong>{t("visuals.arch")}</strong><span className="block text-sm text-muted">{t("visuals.arch.open")}</span></Link>}
+        <Link href="/atlas" className="rounded-control border border-line bg-surface p-3" data-testid="atlas-link"><strong>{t("atlas.title")}</strong><span className="block text-sm text-muted">{t("home.atlas.help")}</span></Link>
         <Link href="/curiosidades" className="rounded-control border border-line bg-surface p-3"><strong>{t("cur.title")}</strong><span className="block text-sm text-muted">{t("home.cur.help")}</span></Link>
       </div>
       <section><h2 className="mb-2 text-xl">{t("visuals.maps")}</h2>

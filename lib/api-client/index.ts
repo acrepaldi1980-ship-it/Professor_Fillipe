@@ -615,3 +615,7 @@ export const decideTheologyPassage = (chunkId: string, topicId: string, action: 
 export interface TheologyQuiz { questions: { question: string; answer: string; ref?: string }[]; added: number }
 export const getTheologyQuiz = (topicId: string, level: "beginner" | "intermediate" | "advanced" | "ministerial", addCards = false, version?: string) =>
   apiJson<TheologyQuiz>(`/study/theology/quiz?${tlang()}`, { method: "POST", body: JSON.stringify({ topicId, level, addCards, ...(version ? { version } : {}) }) });
+
+// ---- Bible atlas ----
+export interface AtlasPlaceInfo { id: string; en: string; pt: string | null; t: string; lon: number; lat: number; d: string; r: string[]; n: number }
+export const getAtlas = () => apiJson<{ places: AtlasPlaceInfo[]; credits: string }>("/study/atlas");
