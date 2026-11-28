@@ -55,3 +55,27 @@ export function theologyCacheKey(i: { topicId: string; locale: string; level: st
   const parts = ["theology", THEOLOGY_PROMPT_REV, i.layersVersion ?? "", i.topicId, i.locale, i.level, [...i.lenses].sort().join(","), i.versionId, i.minor ? "minor" : "adult"];
   return createHash("sha256").update(parts.join("|")).digest("hex");
 }
+
+export const THEOLOGY_BLOCKS = ["bible", "history", "views", "application", "verify", "summary"] as const;
+export type TheologyBlock = (typeof THEOLOGY_BLOCKS)[number];
+const BLOCK_WORDS: [TheologyBlock, RegExp][] = [
+  ["bible", /\b(base b[ií]blic[ao]|bible basis|biblical basis|textos? (b[ií]blicos?|principais)|ver os textos)\b/i],
+  ["views", /\b(vis[õo]es|tradi[çc][õo]es|views|traditions|visiones|tradiciones|visioni|tradizioni|lado a lado|side by side)\b/i],
+  ["history", /\b(na hist[óo]ria|hist[óo]ria da igreja|church history|in history|historia de la iglesia|storia della chiesa)\b/i],
+  ["application", /\b(aplica[çc][ãa]o|application|aplicaci[óo]n|applicazione|na pr[áa]tica)\b/i],
+  ["verify", /\b(verifica[çc][ãa]o|verificar|me pergunte|pergunt(e|as) para mim|quiz|check my|verifica|verificaci[óo]n)\b/i],
+  ["summary", /\b(resumo|resumir|summary|summarize|resumen|riassunto)\b/i],
+];
+/** Which lesson block a short student message asks for ("quero a base bíblica", "mostre as visões"), or null when it is something else (a free question, a long text). */
+export function blockOf(text: string): TheologyBlock | null {
+  const t = text.trim();
+  if (t.length > 90) return null;
+  const hits = BLOCK_WORDS.filter(([, re]) => re.test(t)).map(([b]) => b);
+  return hits.length === 1 ? hits[0] : null;
+}
+
+/** Key of the kept block of a lesson: same ingredients as the opening plus the block. Nothing personal. */
+export function theologyBlockKey(i: { topicId: string; locale: string; level: string; lenses: string[]; versionId: string; minor: boolean; block: TheologyBlock; layersVersion?: string | number | null }): string {
+  const parts = ["theology-block", THEOLOGY_PROMPT_REV, i.layersVersion ?? "", i.topicId, i.locale, i.level, [...i.lenses].sort().join(","), i.versionId, i.minor ? "minor" : "adult", i.block];
+  return createHash("sha256").update(parts.join("|")).digest("hex");
+}

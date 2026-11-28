@@ -1,7 +1,7 @@
 // One teacher turn (spec 8.5.1): crisis check → intent → references → retrieval → prompt → model → validation
 // → citation verification → memory. Every dependency is injected so the pipeline is testable without network.
 import { topicRetrievedChunks } from "@/lib/theology/chunks";
-import { theologyCacheKey, theologyOf, theologyRetrievalHints } from "./theology";
+import { blockOf, theologyBlockKey, theologyCacheKey, theologyOf, theologyRetrievalHints } from "./theology";
 import type { BibleVerse, Retrieved, SearchOptions } from "../knowledge/search";
 import { formatRefPt } from "../knowledge/refs-parser";
 import { memory, type ChatMessage } from "./memory";
@@ -211,8 +211,10 @@ export async function runTurn(input: TurnInput, deps: TurnDeps): Promise<TurnRes
 
   // 3b) Shared cache: the same standalone question was already answered and checked for someone else (nothing personal is kept in it).
   const lessonOpening = !!theo && !priorHistory.length && input.text.trim().length <= 200 && Object.keys(input.modeContext ?? {}).every((k) => k === "theology");
-  const canCache = !!deps.answerCache && process.env.ANSWER_CACHE !== "off" && (lessonOpening || eligibleQuestion({ text: input.text, intent, historyLength: priorHistory.length, mode: input.mode, hasModeContext: !!input.modeContext && Object.keys(input.modeContext).length > 0, hasExtraSources: !!input.extraSources }));
-  const ckey = canCache && lessonOpening && theo ? theologyCacheKey({ topicId: theo.topic.id, locale: student.locale ?? "pt-BR", level: theo.level, lenses: bible.lenses, versionId: bible.main_version_id, minor: student.is_minor }) : canCache ? cacheKey({ text: input.text, locale: student.locale ?? "pt-BR", versionId: bible.main_version_id, lenses: bible.lenses, level: student.level, minor: student.is_minor }) : "";
+  // Second turn of a lesson: the student picks one of the offered blocks ("a base bíblica", "as visões"): the same block is kept for everybody with the same topic, language, level, lenses and version.
+  const lessonBlock = !!theo && !lessonOpening && priorHistory.length <= 2 && Object.keys(input.modeContext ?? {}).every((k) => k === "theology") ? blockOf(input.text) : null;
+  const canCache = !!deps.answerCache && process.env.ANSWER_CACHE !== "off" && (lessonOpening || !!lessonBlock || eligibleQuestion({ text: input.text, intent, historyLength: priorHistory.length, mode: input.mode, hasModeContext: !!input.modeContext && Object.keys(input.modeContext).length > 0, hasExtraSources: !!input.extraSources }));
+  const ckey = canCache && lessonBlock && theo ? theologyBlockKey({ topicId: theo.topic.id, locale: student.locale ?? "pt-BR", level: theo.level, lenses: bible.lenses, versionId: bible.main_version_id, minor: student.is_minor, block: lessonBlock }) : canCache && lessonOpening && theo ? theologyCacheKey({ topicId: theo.topic.id, locale: student.locale ?? "pt-BR", level: theo.level, lenses: bible.lenses, versionId: bible.main_version_id, minor: student.is_minor }) : canCache ? cacheKey({ text: input.text, locale: student.locale ?? "pt-BR", versionId: bible.main_version_id, lenses: bible.lenses, level: student.level, minor: student.is_minor }) : "";
   if (canCache) {
     const hit = await deps.answerCache!.get(ckey);
     if (hit) {

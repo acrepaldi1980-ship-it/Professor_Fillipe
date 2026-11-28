@@ -39,3 +39,24 @@ describe("Systematic Theology lesson layer", () => {
     expect(theologyCacheKey(base)).not.toBe(theologyCacheKey({ ...base, level: "beginner" }));
   });
 });
+
+import { blockOf, theologyBlockKey } from "@/lib/teacher/theology";
+describe("kept blocks of a lesson", () => {
+  it("recognises which block a short message asks for", () => {
+    expect(blockOf("Quero ver a base bíblica")).toBe("bible");
+    expect(blockOf("Mostre as visões das tradições lado a lado")).toBe("views");
+    expect(blockOf("show me the application")).toBe("application");
+    expect(blockOf("resumo, por favor")).toBe("summary");
+  });
+  it("leaves free questions and long messages alone", () => {
+    expect(blockOf("Por que Paulo escreveu aos tessalonicenses sobre isso, e o que dizem os pais da igreja sobre a morte?")).toBeNull();
+    expect(blockOf("Como a base bíblica se liga às visões das tradições?")).toBeNull(); // two blocks at once
+    expect(blockOf("não entendi")).toBeNull();
+  });
+  it("keys a block by topic, language, level, lenses, version and block", () => {
+    const base = { topicId: "rapture", locale: "pt-BR", level: "intermediate", lenses: ["baptist", "reformed"], versionId: "por_blivre_2018", minor: false, block: "views" as const };
+    expect(theologyBlockKey(base)).toBe(theologyBlockKey({ ...base, lenses: ["reformed", "baptist"] }));
+    expect(theologyBlockKey(base)).not.toBe(theologyBlockKey({ ...base, block: "bible" }));
+    expect(theologyBlockKey(base)).not.toBe(theologyCacheKey(base));
+  });
+});
