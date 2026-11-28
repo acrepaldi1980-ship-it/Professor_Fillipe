@@ -1,3 +1,4 @@
+import { setRefLang } from "@/lib/knowledge/ref-lang";
 import en from "./en.json";
 import es from "./es.json";
 import it from "./it.json";
@@ -14,6 +15,7 @@ let current: Lang = "pt-BR";
 export const getLanguage = (): Lang => current;
 export function setLanguage(lang: Lang) {
   current = lang;
+  setRefLang(lang);
   if (typeof document !== "undefined") document.documentElement.lang = lang === "pt-BR" ? "pt-BR" : LANG_INFO[lang].short;
 }
 

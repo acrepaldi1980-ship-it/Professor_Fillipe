@@ -2,27 +2,41 @@
 // applies the pronunciation lexicon and splits into sentences for sentence-by-sentence streaming (RF-M06-03).
 import lexicon from "./lexicon.pt-BR.json";
 import { findReferences } from "../knowledge/refs-parser";
-import { BOOK_BY_CODE } from "../knowledge/books";
+import { bookName, REF_WORDS } from "../knowledge/book-names";
+import type { Lang } from "../i18n/languages";
 
-function speakRef(ref: string): string {
+/** "1 Coríntios" is spoken "Primeiro Coríntios" / "First Corinthians" / "Primera de Corintios" / "Prima Corinzi". */
+function spokenBook(code: string, lang: Lang): string {
+  const name = bookName(code, lang);
+  const n = /^([123]) /.exec(name)?.[1];
+  if (!n) return name;
+  const rest = name.slice(2);
+  const w = REF_WORDS[lang];
+  const masculine = ["1SA", "2SA", "1KI", "2KI"].includes(code);
+  const ordinal = (k: string) => (lang === "en" ? [w.first, w.second, w.third] : lang === "pt-BR" ? [w.first, w.second, w.third] : lang === "es" ? (masculine ? ["Primero de", "Segundo de", "Tercero de"] : [w.first, w.second, w.third]) : masculine ? ["Primo", "Secondo", "Terzo"] : [w.first, w.second, w.third])[Number(k) - 1];
+  return `${ordinal(n)} ${rest}`;
+}
+
+function speakRef(ref: string, lang: Lang): string {
+  const w = REF_WORDS[lang];
   const [a, b] = ref.split("-");
   const part = (r: string) => {
     const [code, c, v] = r.split(".");
-    return { name: BOOK_BY_CODE[code]?.pt ?? code, c, v };
+    return { code, c, v };
   };
   const x = part(a);
-  const book = x.name.replace(/^1 /, "Primeiro ").replace(/^2 /, "Segundo ").replace(/^3 /, "Terceiro ");
-  if (!b) return x.v ? `${book}, capítulo ${x.c}, versículo ${x.v}` : `${book}, capítulo ${x.c}`;
+  const book = spokenBook(x.code, lang);
+  if (!b) return x.v ? `${book}, ${w.chapter} ${x.c}, ${w.verse} ${x.v}` : `${book}, ${w.chapter} ${x.c}`;
   const y = part(b);
-  if (!x.v) return `${book}, capítulos ${x.c} a ${y.c}`;
-  return y.c === x.c ? `${book}, capítulo ${x.c}, versículos ${x.v} a ${y.v}` : `${book}, capítulo ${x.c}, versículo ${x.v}, até o capítulo ${y.c}, versículo ${y.v}`;
+  if (!x.v) return `${book}, ${w.chapters} ${x.c} ${w.to} ${y.c}`;
+  return y.c === x.c ? `${book}, ${w.chapter} ${x.c}, ${w.verses} ${x.v} ${w.to} ${y.v}` : `${book}, ${w.chapter} ${x.c}, ${w.verse} ${x.v}, ${w.untilChapter} ${y.c}, ${w.verse} ${y.v}`;
 }
 
-export function expandReferencesForSpeech(text: string): string {
+export function expandReferencesForSpeech(text: string, lang: Lang = "pt-BR"): string {
   const found = findReferences(text, { strictCase: true }).filter((r) => !r.invalid && r.refs.length).sort((p, q) => q.index - p.index);
   let out = text;
   for (const f of found) {
-    const spoken = f.refs.map(speakRef).join(" e ");
+    const spoken = f.refs.map((r) => speakRef(r, lang)).join(` ${REF_WORDS[lang].and} `);
     out = out.slice(0, f.index) + spoken + out.slice(f.index + f.length);
   }
   return out;
@@ -32,14 +46,15 @@ export function expandReferencesForSpeech(text: string): string {
  * "v. 16", "v16", "vv. 3-5", "vs 7" (a v and a number) are read as "versículo 16" / "versículos 3 a 5": the voice must not spell the letter.
  * Only a lone v/vv/vs followed by a number counts (so "V8" inside a word or "TV 4" are left alone).
  */
-export function expandVerseMarkers(text: string): string {
+export function expandVerseMarkers(text: string, lang: Lang = "pt-BR"): string {
+  const w = REF_WORDS[lang];
   return text
     // ranges and lists first: vv. 3-5, vv 3 a 5, vv. 3 e 5
-    .replace(/(?<![\p{L}\p{N}])(?:vv|vs)\.?\s*(\d+)\s*(?:[-–—]|a|até)\s*(\d+)/giu, "versículos $1 a $2")
-    .replace(/(?<![\p{L}\p{N}])(?:vv|vs)\.?\s*(\d+)\s*(?:e|,)\s*(\d+)/giu, "versículos $1 e $2")
+    .replace(/(?<![\p{L}\p{N}])(?:vv|vs)\.?\s*(\d+)\s*(?:[-–—]|a|até|to|al)\s*(\d+)/giu, `${w.verses} $1 ${w.to} $2`)
+    .replace(/(?<![\p{L}\p{N}])(?:vv|vs)\.?\s*(\d+)\s*(?:e|and|y|,)\s*(\d+)/giu, `${w.verses} $1 ${w.and} $2`)
     // a single verse: v. 16, v16, v 16, vs. 16
-    .replace(/(?<![\p{L}\p{N}])(?:v|vs)\.?\s*(\d+)\s*[-–—]\s*(\d+)/giu, "versículos $1 a $2")
-    .replace(/(?<![\p{L}\p{N}])(?:vv|v|vs)\.?\s*(\d+)/giu, "versículo $1");
+    .replace(/(?<![\p{L}\p{N}])(?:v|vs)\.?\s*(\d+)\s*[-–—]\s*(\d+)/giu, `${w.verses} $1 ${w.to} $2`)
+    .replace(/(?<![\p{L}\p{N}])(?:vv|v|vs)\.?\s*(\d+)/giu, `${w.verse} $1`);
 }
 
 export function applyLexicon(text: string): string {
@@ -51,8 +66,10 @@ export function applyLexicon(text: string): string {
   return out;
 }
 
-export function prepareForSpeech(text: string): string {
-  return applyLexicon(expandVerseMarkers(expandReferencesForSpeech(text))).replace(/[*_`#>]/g, "").replace(/\s+/g, " ").trim();
+/** `lang`: the language of the text. The pronunciation lexicon respells names for a Portuguese voice, so it is used only in Portuguese. */
+export function prepareForSpeech(text: string, lang: Lang = "pt-BR"): string {
+  const spoken = expandVerseMarkers(expandReferencesForSpeech(text, lang), lang);
+  return (lang === "pt-BR" ? applyLexicon(spoken) : spoken).replace(/[*_`#>]/g, "").replace(/\s+/g, " ").trim();
 }
 
 /** Splits into sentences, keeping very short ones attached to the next. */

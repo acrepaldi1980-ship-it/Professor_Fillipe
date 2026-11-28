@@ -11,7 +11,7 @@ import { prepareForSpeech } from "@/lib/voice/speech-text";
 
 export const runtime = "nodejs";
 export const maxDuration = 30;
-const body = z.object({ text: z.string().min(1).max(450), voiceId: z.string().optional(), /** Only loads the voice (the first call after a pause is slow): nothing is returned or counted. */ warm: z.boolean().optional(), /** Use only this voice (no fallback): the client keeps one voice for a whole answer. */ only: z.string().max(20).optional() });
+const body = z.object({ /** language of the text: references are spoken in it ("John, chapter 3, verse 16") */ lang: z.enum(["pt-BR", "en", "es", "it"]).optional(), text: z.string().min(1).max(450), voiceId: z.string().optional(), /** Only loads the voice (the first call after a pause is slow): nothing is returned or counted. */ warm: z.boolean().optional(), /** Use only this voice (no fallback): the client keeps one voice for a whole answer. */ only: z.string().max(20).optional() });
 
 const cache = new Map<string, ArrayBuffer>();
 const MAX_CACHE = 60;
@@ -27,7 +27,7 @@ export async function POST(req: Request) {
   }
   const parsed = body.safeParse(await req.json().catch(() => null));
   if (!parsed.success) return Response.json({ error: "invalid_request" }, { status: 400 });
-  const spoken = prepareForSpeech(parsed.data.text);
+  const spoken = prepareForSpeech(parsed.data.text, parsed.data.lang ?? "pt-BR");
   if (parsed.data.warm) {
     // The answer asks for a few sentences at once, and the voice machine serves one at a time: wake three, so they are ready together.
     for (const provider of ttsChain()) { try { await Promise.all(Array.from({ length: provider.name === "remote" ? 3 : 1 }, (_, i) => provider.synthesize!(i ? `Olá, tudo bem${"?".repeat(i)}` : "Olá, tudo bem?"))); break; } catch { /* try the next one */ } }

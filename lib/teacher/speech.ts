@@ -1,3 +1,4 @@
+import { msg } from "./messages";
 // Spoken-turn rules enforced in code (RA-06): every turn ends with a question or a choice.
 export function endsWithQuestion(speech: string): boolean {
   const t = speech.trim();
@@ -7,9 +8,9 @@ export function endsWithQuestion(speech: string): boolean {
 export const FOLLOW_UP = "Posso te ajudar com algum assunto da Bíblia?";
 
 /** Adds a closing question when the model forgot one (typically short refusals). */
-export function ensureClosingQuestion(speech: string): string {
+export function ensureClosingQuestion(speech: string, lang?: string | null): string {
   if (endsWithQuestion(speech)) return speech;
-  return `${dropCutSentence(speech)} ${FOLLOW_UP}`;
+  return `${dropCutSentence(speech)} ${lang ? msg("followUp", lang) : FOLLOW_UP}`;
 }
 
 /** A model answer that was cut off in the middle of a sentence ends at its last complete sentence (when there is one past the first third of the text). */

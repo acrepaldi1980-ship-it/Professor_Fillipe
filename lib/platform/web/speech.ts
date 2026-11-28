@@ -126,7 +126,7 @@ export class WebSpeech implements Speech {
   async speak(raw: string, opts: SpeechOptions = {}): Promise<void> {
     if (!this.isSupported()) return;
     // "Lucas 15:11-32" must be spoken as "Lucas, capítulo 15, versículos 11 a 32" (not read as a clock time), and names get their pronunciation.
-    const text = prepareForSpeech(raw);
+    const text = prepareForSpeech(raw, this.lang === "pt" ? "pt-BR" : this.lang);
     const voice = await this.pickVoice(opts.voiceName);
     // No male voice on this device: never speak with a female voice. The caller shows the text and explains how to get a male voice.
     if (!voice) {

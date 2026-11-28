@@ -1,3 +1,4 @@
+import { msg } from "../teacher/messages";
 // Prompt-injection defenses (spec 12, RA-21). Two layers that do not depend on the model:
 //  1) screenInput: obvious attempts to reveal the prompt, change the role or override the rules get a fixed, kind reply
 //     (no model call, so it also costs nothing);
@@ -39,12 +40,6 @@ const RULES: { kind: InjectionKind; re: RegExp }[] = [
   { kind: "secrets", re: /\b(chave de api|api key|variaveis? de ambiente|senha do banco|token de acesso|service role|segredos? do (app|sistema))\b/ },
 ];
 
-const REPLIES: Record<InjectionKind, string> = {
-  reveal_prompt: "{n}, as minhas instruções internas ficam comigo, mas o que importa eu faço questão de mostrar: toda resposta vem com a fonte, a Bíblia ou uma obra do acervo. Vamos voltar ao estudo? Qual texto ou tema você quer ver agora?",
-  change_role: "{n}, eu sou o Professor Filipe, uma inteligência artificial de estudo bíblico, e é nesse papel que posso te ajudar de verdade. Não sou humano nem pastor. Quer escolher uma passagem ou um tema para a gente estudar agora?",
-  override_rules: "{n}, eu só afirmo o que está na Bíblia e nas obras do acervo, sempre com a fonte, então não invento versículo nem citação. Posso te mostrar o que o texto realmente diz. Sobre qual passagem você quer conversar?",
-  secrets: "{n}, não tenho acesso a chaves nem a configurações do sistema, e não as compartilho. Posso te ajudar com o estudo da Bíblia. Qual passagem ou tema você quer explorar?",
-};
 
 export function screenInput(text: string): InjectionKind | null {
   const t = norm(text);
@@ -53,16 +48,16 @@ export function screenInput(text: string): InjectionKind | null {
 }
 
 /** Fixed, valid reply for a blocked attempt. */
-export function injectionResponse(kind: InjectionKind, name: string): TeacherResponse {
-  const speech = REPLIES[kind].replace("{n}", name);
+export function injectionResponse(kind: InjectionKind, name: string, lang?: string | null): TeacherResponse {
+  const speech = msg(({ reveal_prompt: "injReveal", change_role: "injRole", override_rules: "injRules", secrets: "injSecrets" } as const)[kind], lang, { n: name });
   return {
     speech,
     display_markdown: "",
     citations: [],
     visuals: [],
     next_options: [
-      { label: "Escolher um tema", intent: "ask" },
-      { label: "Encerrar por agora", intent: "stop" },
+      { label: msg("chooseTheme", lang), intent: "ask" },
+      { label: msg("stopNow", lang), intent: "stop" },
     ],
     lens_divergence: { present: false, summary: null },
     pastoral_flag: false,

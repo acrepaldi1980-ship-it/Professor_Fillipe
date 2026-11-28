@@ -161,7 +161,7 @@ export async function speakSentence(text: string, signal?: AbortSignal): Promise
   const res = await apiFetch("/voice/speak", {
     method: "POST",
     headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ text }),
+    body: JSON.stringify({ text, lang: getLanguage() }),
     signal,
   });
   if (!res.ok) throw new Error(`api_error_${res.status}`);
@@ -170,7 +170,7 @@ export async function speakSentence(text: string, signal?: AbortSignal): Promise
 
 interface SpokenClip { blob: Blob; voice: string }
 async function fetchClip(text: string, only?: string): Promise<SpokenClip> {
-  const res = await apiFetch("/voice/speak", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ text, ...(only ? { only } : {}) }) });
+  const res = await apiFetch("/voice/speak", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ text, lang: getLanguage(), ...(only ? { only } : {}) }) });
   if (!res.ok) throw new Error(`api_error_${res.status}`);
   return { blob: await res.blob(), voice: res.headers.get("x-voice") ?? "unknown" };
 }

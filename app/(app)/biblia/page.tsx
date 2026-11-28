@@ -10,8 +10,9 @@ import { Button } from "@/components/ui/Button";
 import { Modal } from "@/components/ui/Modal";
 import { Toast } from "@/components/ui/Toast";
 import { addBookmark, getBibleVerses, getBookReads, getLenses, getReadingPlan, getReadProgress, getReaderState, getVerseNotes, markRead, saveReaderState, setPlanDay, unmarkRead, type BibleVersionInfo, type PlanDetail, type ReaderState, type VerseNote } from "@/lib/api-client";
-import { t } from "@/lib/i18n";
+import { getLanguage, t } from "@/lib/i18n";
 import { BOOKS } from "@/lib/knowledge/books";
+import { bookName } from "@/lib/knowledge/book-names";
 import { anyBook, DC_BOOKS, isDeuterocanonVersion } from "@/lib/knowledge/deuterocanon";
 import { formatRefPt } from "@/lib/knowledge/refs-parser";
 import { getPlatform } from "@/lib/platform";
@@ -196,7 +197,7 @@ function ReaderInner() {
           <label className="flex flex-col text-xs text-muted">{t("reader.version")}
             <select className={select} value={version} onChange={(e) => void chooseVersion(e.target.value)} aria-label={t("reader.version")}>{versionOptions}</select>
           </label>
-          <Button type="button" variant="ghost" onClick={() => { setPicker(true); setPickBook(null); }} aria-haspopup="dialog">{info?.pt ?? book} {chapterNo} ▾</Button>
+          <Button type="button" variant="ghost" onClick={() => { setPicker(true); setPickBook(null); }} aria-haspopup="dialog">{bookName(book, getLanguage())} {chapterNo} ▾</Button>
           <div className="ml-auto flex gap-1" role="group" aria-label={t("reader.title")}>
             <button type="button" className="min-h-11 min-w-11 rounded-control border border-line" aria-label={t("reader.font.down")} onClick={() => { const f = Math.max(0.8, +(font - 0.1).toFixed(1)); setFont(f); void saveReaderState({ font_scale: f }).catch(() => undefined); }}>A−</button>
             <button type="button" className="min-h-11 min-w-11 rounded-control border border-line" aria-label={t("reader.font.up")} onClick={() => { const f = Math.min(2, +(font + 0.1).toFixed(1)); setFont(f); void saveReaderState({ font_scale: f }).catch(() => undefined); }}>A+</button>
@@ -214,7 +215,7 @@ function ReaderInner() {
         {progress && (
           <div className="text-xs text-muted" aria-label={t("reader.progress").replace("{n}", String(biblePct))}>
             <div className="h-1.5 w-full overflow-hidden rounded-full bg-line"><div className="h-full bg-primary" style={{ width: `${biblePct}%` }} /></div>
-            {t("reader.progress").replace("{n}", String(biblePct))} · {info?.pt}: {t("reader.book.progress").replace("{n}", String(bookPct))}
+            {t("reader.progress").replace("{n}", String(biblePct))} · {bookName(book, getLanguage())}: {t("reader.book.progress").replace("{n}", String(bookPct))}
           </div>
         )}
       </header>
@@ -228,7 +229,7 @@ function ReaderInner() {
       )}
 
       <div className="flex items-center justify-between gap-2">
-        <h2 className="text-2xl">{info?.pt} {chapterNo}{chapterRead && <span className="ml-2 text-sm text-ok-ink" title={t("reader.chapter.read")}>✓ {t("reader.tag.read")}</span>}</h2>
+        <h2 className="text-2xl">{bookName(book, getLanguage())} {chapterNo}{chapterRead && <span className="ml-2 text-sm text-ok-ink" title={t("reader.chapter.read")}>✓ {t("reader.tag.read")}</span>}</h2>
         <Button type="button" variant={chapterRead ? "ghost" : "accent"} onClick={() => void toggleChapterRead()}>{t(chapterRead ? "reader.unmark.chapter" : "reader.mark.chapter")}</Button>
       </div>
 
@@ -282,13 +283,13 @@ function ReaderInner() {
               {(isDeuterocanonVersion(version) ? [[t("reader.testament.dc"), DC_BOOKS]] : [[t("reader.testament.ot"), BOOKS.slice(0, NT_START)], [t("reader.testament.nt"), BOOKS.slice(NT_START)]]).map(([label, list]) => (
                 <section key={label as string} aria-label={label as string}>
                   <h3 className="mb-1 text-lg">{label as string}</h3>
-                  <div className="grid grid-cols-2 gap-1">{(list as { code: string; pt: string; chapters: number }[]).map((b) => <button key={b.code} type="button" className="min-h-11 rounded-control border border-line px-2 text-left" onClick={() => setPickBook(b.code)}>{b.pt}</button>)}</div>
+                  <div className="grid grid-cols-2 gap-1">{(list as { code: string; pt: string; chapters: number }[]).map((b) => <button key={b.code} type="button" className="min-h-11 rounded-control border border-line px-2 text-left" onClick={() => setPickBook(b.code)}>{bookName(b.code, getLanguage())}</button>)}</div>
                 </section>
               ))}
             </div>
           ) : (
             <div className="flex flex-col gap-2">
-              <button type="button" className="self-start text-sm underline" onClick={() => setPickBook(null)}>← {anyBook(pickBook)?.pt}</button>
+              <button type="button" className="self-start text-sm underline" onClick={() => setPickBook(null)}>← {bookName(pickBook, getLanguage())}</button>
               <div className="grid grid-cols-6 gap-1">{Array.from({ length: anyBook(pickBook)?.chapters ?? 1 }, (_, i) => <button key={i} type="button" aria-label={`${t("reader.chapter")} ${i + 1}`} className="min-h-11 rounded-control border border-line" onClick={() => go(`${pickBook}.${i + 1}`)}>{i + 1}</button>)}</div>
             </div>
           )}

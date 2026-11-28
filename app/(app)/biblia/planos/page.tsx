@@ -1,13 +1,14 @@
 "use client";
 
 // Reading plans (spec 8.24, RF-M24-03): my plans with today's reading, the catalog, and a plan of the student's own.
+import { bookName } from "@/lib/knowledge/book-names";
 import Link from "next/link";
 import { useCallback, useEffect, useState } from "react";
 import { Button } from "@/components/ui/Button";
 import { Card } from "@/components/ui/Card";
 import { Toast } from "@/components/ui/Toast";
 import { deleteReadingPlan, getReadingPlan, getReadingPlans, pausePlan, setPlanDay, startReadingPlan, type CatalogPlanInfo, type MyPlan, type PlanDetail } from "@/lib/api-client";
-import { t } from "@/lib/i18n";
+import { getLanguage, t } from "@/lib/i18n";
 import { BOOKS } from "@/lib/knowledge/books";
 import { formatRefPt } from "@/lib/knowledge/refs-parser";
 
@@ -83,8 +84,8 @@ export default function PlansPage() {
         <Card className="flex flex-col gap-2">
           <strong>{t("plans.custom")}</strong>
           <form className="flex flex-wrap items-end gap-2" onSubmit={(e) => { e.preventDefault(); void start({ key: "custom", custom }); }}>
-            <label className="flex flex-col text-sm">{t("plans.custom.from")}<select className={field} value={custom.from} onChange={(e) => setCustom({ ...custom, from: e.target.value })}>{BOOKS.map((b) => <option key={b.code} value={b.code}>{b.pt}</option>)}</select></label>
-            <label className="flex flex-col text-sm">{t("plans.custom.to")}<select className={field} value={custom.to} onChange={(e) => setCustom({ ...custom, to: e.target.value })}>{BOOKS.map((b) => <option key={b.code} value={b.code}>{b.pt}</option>)}</select></label>
+            <label className="flex flex-col text-sm">{t("plans.custom.from")}<select className={field} value={custom.from} onChange={(e) => setCustom({ ...custom, from: e.target.value })}>{BOOKS.map((b) => <option key={b.code} value={b.code}>{bookName(b.code, getLanguage())}</option>)}</select></label>
+            <label className="flex flex-col text-sm">{t("plans.custom.to")}<select className={field} value={custom.to} onChange={(e) => setCustom({ ...custom, to: e.target.value })}>{BOOKS.map((b) => <option key={b.code} value={b.code}>{bookName(b.code, getLanguage())}</option>)}</select></label>
             <label className="flex flex-col text-sm">{t("plans.custom.days")}<input className={`${field} w-24`} type="number" min={1} max={1200} value={custom.days} onChange={(e) => setCustom({ ...custom, days: Math.max(1, Number(e.target.value) || 1) })} /></label>
             <Button type="submit" disabled={BOOKS.findIndex((b) => b.code === custom.to) < BOOKS.findIndex((b) => b.code === custom.from)}>{t("plans.custom.start")}</Button>
           </form>

@@ -67,10 +67,10 @@ Regras:
 export async function explainPassage(help: Help, opts: { locale: Lang; lens: string[] }): Promise<{ text: string; citations: { work_id: string; label: string }[] } | null> {
   if (!help.verses.length) return null;
   const parts = [
-    `PASSAGEM (${help.refs.map(formatRefPt).join(", ")}):\n${help.verses.map((v) => `${v.ref.split(".").slice(1).join(":")} ${v.text}`).join("\n")}`,
+    `PASSAGEM (${help.refs.map((r) => formatRefPt(r, opts.locale)).join(", ")}):\n${help.verses.map((v) => `${v.ref.split(".").slice(1).join(":")} ${v.text}`).join("\n")}`,
     help.entities.length ? `PESSOAS E LUGARES:\n${help.entities.map((e) => `- ${e.name} (${e.kind === "person" ? "pessoa" : "lugar"})${e.entry ? `: ${e.entry.snippet} [${e.entry.source}]` : ""}`).join("\n")}` : "",
     help.words.length ? `PALAVRAS NO ORIGINAL:\n${help.words.slice(0, 6).map((w) => `- ${w.surface} (${w.translit ?? ""}, Strong ${w.strong}): ${w.gloss}`).join("\n")}` : "",
-    help.related.length ? `TEXTOS RELACIONADOS: ${help.related.slice(0, 6).map(formatRefPt).join("; ")}` : "",
+    help.related.length ? `TEXTOS RELACIONADOS: ${help.related.slice(0, 6).map((r) => formatRefPt(r, opts.locale)).join("; ")}` : "",
   ].filter(Boolean).join("\n\n");
   let text: string;
   try {

@@ -52,7 +52,7 @@ export async function resolveMarkers(text: string, versionId: string, lang: Lang
   const verses = await getVerses(versionId, refs).catch(() => []);
   const byRef = new Map(verses.map((v) => [v.ref, v.text]));
   return text.replace(MARK, (_m, ref: string) => {
-    const label = lang === "pt-BR" ? formatRefPt(ref) : ref.replace(".", " ").replace(".", ":");
+    const label = formatRefPt(ref, lang);
     const v = byRef.get(ref);
     return v ? `“${v}” (${label})` : `(${label})`;
   });

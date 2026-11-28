@@ -1,6 +1,8 @@
 // Bible reference parser (spec 8.10.5). Understands pt-BR and English names and abbreviations,
 // and converts them to canonical OSIS-style references, e.g. "1CO.13.4-1CO.13.7".
-import { DC_BY_CODE } from "./deuterocanon";
+import { bookName } from "./book-names";
+import { getRefLang } from "./ref-lang";
+import type { Lang } from "@/lib/i18n/languages";
 import { ALIASES, BOOK_BY_CODE } from "./books";
 
 export interface ParsedReference {
@@ -239,12 +241,14 @@ export function parseReference(text: string): string[] | null {
   return f.refs;
 }
 
-/** Human-readable label for a canonical ref, in pt-BR. "JHN.3.16" -> "João 3:16". */
-export function formatRefPt(ref: string): string {
+/** Human-readable label for a canonical ref in the student's language (default: the language set for the app; pt-BR on the server unless given). "JHN.3.16" -> "João 3:16" / "John 3:16" / "Juan 3:16" / "Giovanni 3:16". */
+export function formatRefPt(ref: string, langOrIndex?: Lang | number): string {
+  // `refs.map(formatRefPt)` passes the array index as the second argument: only a language string counts
+  const lang: Lang = typeof langOrIndex === "string" ? langOrIndex : getRefLang();
   const [a, b] = ref.split("-");
   const fmt = (r: string) => {
     const [code, c, vs] = r.split(".");
-    const name = BOOK_BY_CODE[code]?.pt ?? DC_BY_CODE[code]?.pt ?? code;
+    const name = bookName(code, lang);
     return { name, c, vs };
   };
   const x = fmt(a);
@@ -292,3 +296,6 @@ export function expandRefs(refs: string[], maxSpan = 200): string[] {
   }
   return [...out];
 }
+
+/** Same as formatRefPt with an explicit language (reads better where the language is the point). */
+export const formatRef = (ref: string, lang: Lang): string => formatRefPt(ref, lang);

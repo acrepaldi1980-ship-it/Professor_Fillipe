@@ -1,13 +1,13 @@
 "use client";
 
 // Notes on verses (spec 8.24, RF-M24-06): by book, date, context and tag; search; order by date or by the Bible.
+import { bookName } from "@/lib/knowledge/book-names";
 import Link from "next/link";
 import { useCallback, useEffect, useState } from "react";
 import { COLOR_CLASS, NoteForm } from "@/components/reader/NoteForm";
 import { Card } from "@/components/ui/Card";
 import { deleteVerseNote, getVerseNotes, type NoteFilters, type VerseNote } from "@/lib/api-client";
-import { t } from "@/lib/i18n";
-import { BOOK_BY_CODE } from "@/lib/knowledge/books";
+import { getLanguage, t } from "@/lib/i18n";
 import { labelOf } from "@/lib/reading/format";
 
 const sel = "min-h-11 rounded-control border border-line bg-surface px-2 text-base text-ink";
@@ -34,7 +34,7 @@ export default function VerseNotesPage() {
       <input className={sel} type="search" placeholder={t("notes.search")} aria-label={t("notes.search")} value={f.q} onChange={(e) => setF({ ...f, q: e.target.value })} />
       <div className="flex flex-wrap gap-2">
         <label className="flex flex-col text-xs text-muted">{t("notes.book")}
-          <select className={sel} value={f.book} onChange={(e) => setF({ ...f, book: e.target.value })}><option value="">{t("notes.all")}</option>{Object.keys(facets.books).sort().map((b) => <option key={b} value={b}>{BOOK_BY_CODE[b]?.pt ?? b} ({facets.books[b]})</option>)}</select></label>
+          <select className={sel} value={f.book} onChange={(e) => setF({ ...f, book: e.target.value })}><option value="">{t("notes.all")}</option>{Object.keys(facets.books).sort().map((b) => <option key={b} value={b}>{bookName(b, getLanguage())} ({facets.books[b]})</option>)}</select></label>
         <label className="flex flex-col text-xs text-muted">{t("notes.context")}
           <select className={sel} value={f.context} onChange={(e) => setF({ ...f, context: e.target.value })}><option value="">{t("notes.all")}</option>{facets.contexts.map((c) => <option key={c} value={c}>{c}</option>)}</select></label>
         {facets.tags.length > 0 && <label className="flex flex-col text-xs text-muted">{t("notes.tag")}

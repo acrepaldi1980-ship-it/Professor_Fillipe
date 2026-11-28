@@ -22,6 +22,7 @@ import { entityHints, findEntities } from "../knowledge/entities";
 import { cacheKey, depersonalize, eligibleQuestion, personalize, worthKeeping, type AnswerCache } from "./answer-cache";
 import { speechFromPartialJson } from "../llm/stream";
 import { LANG_INFO, toLang } from "../i18n/languages";
+import { msg } from "./messages";
 import { needsVisuals } from "../visuals/catalog";
 import { foreignChunk, wrongLanguage } from "./language";
 import { offTopicResponse, topicGate, type TopicVerdict } from "./topic";
@@ -119,24 +120,24 @@ export interface TurnResult {
 export { isFollowUp } from "./stages";
 
 /** Builds a minimal valid response from whatever speech text the model produced (no citations: nothing unverified is claimed). */
-export function salvageText(raw: unknown, name: string): TeacherResponse | null {
+export function salvageText(raw: unknown, name: string, lang?: string | null): TeacherResponse | null {
   const speech = raw && typeof raw === "object" && typeof (raw as { speech?: unknown }).speech === "string" ? (raw as { speech: string }).speech.trim() : "";
   if (speech.length < 20) return null;
-  const base = fallbackResponse(name);
-  return { ...base, speech, next_options: [{ label: "Continuar", intent: "next" }, { label: "Encerrar por agora", intent: "stop" }] };
+  const base = fallbackResponse(name, [], [], lang);
+  return { ...base, speech, next_options: [{ label: msg("continue", lang), intent: "next" }, { label: msg("stopNow", lang), intent: "stop" }] };
 }
 
 /** The question borrowed its subject from the conversation (the search text differs from what the student typed). */
 const followUp0 = (searchText: string, text: string) => searchText !== text;
 
-function fallbackResponse(name: string, verses: BibleVerse[] = [], chunks: Retrieved[] = []): TeacherResponse {
+function fallbackResponse(name: string, verses: BibleVerse[] = [], chunks: Retrieved[] = [], lang?: string | null): TeacherResponse {
   // Something always comes back: when the model cannot answer, the teacher offers what was already found (a verse from the Bible text, never invented).
   const v = verses.find((x) => x.text && x.text.length > 20);
   const base = {
     visuals: [],
     next_options: [
-      { label: "Tentar de novo", intent: "ask" as const },
-      { label: "Encerrar por agora", intent: "stop" as const },
+      { label: msg("tryAgain", lang), intent: "ask" as const },
+      { label: msg("stopNow", lang), intent: "stop" as const },
     ],
     lens_divergence: { present: false, summary: null },
     pastoral_flag: false,
@@ -146,8 +147,8 @@ function fallbackResponse(name: string, verses: BibleVerse[] = [], chunks: Retri
   if (v) {
     const words = v.text.split(/\s+/);
     const text = words.slice(0, 45).join(" ") + (words.length > 45 ? "…" : "");
-    const ref = formatRefPt(v.ref);
-    return { ...base, speech: `${name}, a resposta completa está demorando, mas já separei a Palavra para você. ${ref}: ${text} Quer que eu tente explicar de novo?`, display_markdown: `**${ref}**\n\n${v.text}`, citations: [{ type: "bible", ref: v.ref, version_id: v.version_id ?? "por_blivre_2018" }] };
+    const ref = formatRefPt(v.ref, toLang(lang));
+    return { ...base, speech: msg("degradedVerse", lang, { n: name, ref, text }), display_markdown: `**${ref}**\n\n${v.text}`, citations: [{ type: "bible", ref: v.ref, version_id: v.version_id ?? "por_blivre_2018" }] };
   }
   // No verse, but the search did find something in the app: show the best passage as it is (an excerpt of a real source, with its citation).
   const usable = chunks.filter((x) => x.text && x.text.length > 80 && x.kind !== "bible_text");
@@ -157,9 +158,9 @@ function fallbackResponse(name: string, verses: BibleVerse[] = [], chunks: Retri
     const words = body.split(" ");
     const excerpt = words.slice(0, 60).join(" ") + (words.length > 60 ? "…" : "");
     const label = (c.title_path ?? c.work_id).replace(/\s*\(tela:[^)]*\)/, "").slice(0, 120);
-    return { ...base, speech: `${name}, a resposta completa está demorando, mas já encontrei algo nas fontes do app${c.language === "pt" ? "" : " (o trecho está em inglês, na língua original da obra)"}. ${label}: ${excerpt} Quer que eu tente explicar de novo?`, display_markdown: `**${label}**\n\n${body.slice(0, 1200)}`, citations: [{ type: "work" as const, work_id: c.work_id, chunk_id: c.id, label }] };
+    return { ...base, speech: msg("degradedChunk", lang, { n: name, label, excerpt, note: c.language === LANG_INFO[toLang(lang)].short ? "" : c.language === "en" ? msg("chunkInEnglish", lang) : "" }), display_markdown: `**${label}**\n\n${body.slice(0, 1200)}`, citations: [{ type: "work" as const, work_id: c.work_id, chunk_id: c.id, label }] };
   }
-  return { ...base, speech: `${name}, a resposta está demorando mais do que devia. Já estou tentando de novo: pode repetir a pergunta ou escolher “Tentar de novo”?`, display_markdown: "", citations: [] };
+  return { ...base, speech: msg("degradedNone", lang, { n: name }), display_markdown: "", citations: [] };
 }
 
 /** The database sometimes cancels a slow search (statement timeout) or drops a request: try once more, and if it still fails answer without library excerpts
@@ -178,7 +179,7 @@ export async function runTurn(input: TurnInput, deps: TurnDeps): Promise<TurnRes
 
   // 1) Crisis detection happens before any generation and the text is never stored (RA-17).
   if (moderate(input.text).crisis) {
-    const response = pastoralResponse(student.preferred_name);
+    const response = pastoralResponse(student.preferred_name, student.locale);
     return {
       response,
       retrieved: [],
@@ -189,7 +190,7 @@ export async function runTurn(input: TurnInput, deps: TurnDeps): Promise<TurnRes
   // 1b) Obvious injection attempts get a fixed reply without calling the model (RA-21).
   const attack = screenInput(input.text);
   if (attack) {
-    const response = injectionResponse(attack, student.preferred_name);
+    const response = injectionResponse(attack, student.preferred_name, student.locale);
     return {
       response,
       retrieved: [],
@@ -260,7 +261,7 @@ export async function runTurn(input: TurnInput, deps: TurnDeps): Promise<TurnRes
   // Declining kindly beats answering with random passages (capital of France, relativity, arithmetic, poems).
   const gate = gate0.verdict === "unsure" && coverage !== "ok" && !followUp0(searchText, input.text) ? { verdict: "off" as const, why: "unclear_and_library_does_not_know" } : gate0;
   if (gate.verdict === "off") {
-    const response = offTopicResponse(student.preferred_name);
+    const response = offTopicResponse(student.preferred_name, student.locale);
     memory.append(input.sessionId, { role: "user", content: input.text }, { role: "assistant", content: response.speech });
     return { response, retrieved: [], meta: { ...baseMeta, intent: "off_topic", tier: "none", pastoral: false, words: countWords(response.speech), overWordLimit: false, latencyMs: Date.now() - t0, retrievalMs, trace, topic: gate } };
   }
@@ -329,7 +330,7 @@ export async function runTurn(input: TurnInput, deps: TurnDeps): Promise<TurnRes
   try {
     parsed = teacherResponseSchema.safeParse(await generate(messages, true));
   } catch (e) {
-    const response = fallbackResponse(student.preferred_name, verses, chunks);
+    const response = fallbackResponse(student.preferred_name, verses, chunks, student.locale);
     return { response, retrieved: [], meta: { ...baseMeta, intent, tier, pastoral: false, words: countWords(response.speech), overWordLimit: false, latencyMs: Date.now() - t0, degraded: true, degradedReason: (e as Error).message.slice(0, 80), retrievalMs, trace, route: deps.llm.info?.() } };
   }
   if (!parsed.success) {
@@ -341,7 +342,7 @@ export async function runTurn(input: TurnInput, deps: TurnDeps): Promise<TurnRes
   // Still invalid: fall back to the plain text of the answer (spec 8.5.5) rather than failing the turn.
   let textFallback = false;
   if (!parsed.success) {
-    const salvaged = salvageText(lastRaw, student.preferred_name);
+    const salvaged = salvageText(lastRaw, student.preferred_name, student.locale);
     if (!salvaged) throw new Error("teacher_response_invalid");
     parsed = teacherResponseSchema.safeParse(salvaged);
     if (!parsed.success) throw new Error("teacher_response_invalid");
@@ -368,7 +369,7 @@ export async function runTurn(input: TurnInput, deps: TurnDeps): Promise<TurnRes
     if (fixed?.success) parsed = fixed;
     drift = wrongLanguage(`${parsed.data.speech}\n${parsed.data.display_markdown ?? ""}`, want);
     if (drift) {
-      const fb = fallbackResponse(student.preferred_name, verses, chunks);
+      const fb = fallbackResponse(student.preferred_name, verses, chunks, student.locale);
       const fbParsed = teacherResponseSchema.safeParse(fb);
       if (fbParsed.success) parsed = fbParsed;
     }
@@ -412,19 +413,19 @@ export async function runTurn(input: TurnInput, deps: TurnDeps): Promise<TurnRes
     if (again?.success) ver = await verifyCitations(repairWorkCitations(again.data, chunks), { existingVerses: deps.existingVerses, retrievedChunkIds }, bible.main_version_id);
     if (ver.invalidSpeechRefs.length) {
       // Last resort: do not speak an unverified reference.
-      ver = { ...ver, response: { ...ver.response, speech: "Não encontrei essa passagem nas minhas fontes. Quer me dizer o livro e o capítulo de novo, ou prefere que eu sugira um texto parecido?" } };
+      ver = { ...ver, response: { ...ver.response, speech: msg("passageNotFound", student.locale) } };
     }
   }
 
   // 8) Memory (only what was said, never crisis text).
   // Visuals: only catalog ids reach the screen (max 2 per turn).
   // An answer that copies the internal instructions is replaced by the fixed reply.
-  if (leaksPrompt(`${ver.response.speech} ${ver.response.display_markdown ?? ""}`)) ver = { ...ver, response: injectionResponse("reveal_prompt", student.preferred_name) };
+  if (leaksPrompt(`${ver.response.speech} ${ver.response.display_markdown ?? ""}`)) ver = { ...ver, response: injectionResponse("reveal_prompt", student.preferred_name, student.locale) };
   // The answer that relies on outside pages must SAY so and carry the sources (spec 8.23): the label is added here when the model forgot it; sources go in only when used.
   const usedOutside = external.length > 0 && usesOutside(ver.response.speech, external);
   let speech = ver.response.speech;
   if (usedOutside && !/n[ãa]o est[áa] no acervo|fora do app/i.test(speech)) speech = `${outsideLabel(external)} ${speech}`;
-  const response = { ...ver.response, speech: ensureClosingQuestion(speech), visuals: sanitizeVisuals(ver.response.visuals as never) as typeof ver.response.visuals, external_sources: usedOutside ? toResponseSources(external) : [] };
+  const response = { ...ver.response, speech: ensureClosingQuestion(speech, student.locale), visuals: sanitizeVisuals(ver.response.visuals as never) as typeof ver.response.visuals, external_sources: usedOutside ? toResponseSources(external) : [] };
   memory.append(input.sessionId, { role: "user", content: input.text }, { role: "assistant", content: response.speech });
 
   const words = countWords(response.speech);

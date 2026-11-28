@@ -22,7 +22,7 @@ export function describeDoc(mode: DocMode, doc: Record<string, unknown>) {
 }
 
 /** Added to the instructions of every document section for a student who studies in English, Spanish or Italian. */
-export const languageDoc = (lang: Lang) => lang === "pt-BR" ? "" : `\n\nIDIOMA: o aluno estuda em ${LANG_INFO[lang].promptName}. Escreva TODO o conteúdo textual do documento em ${LANG_INFO[lang].promptName} (títulos, resumos, perguntas, ilustrações, explicações, aplicação). Mantenha as chaves do JSON e as referências bíblicas (como ACT.8.30) exatamente como pedido. Não traduza nomes de obras nem de autores.`;
+export const languageDoc = (lang: Lang) => lang === "pt-BR" ? "" : `\n\nIDIOMA: o aluno estuda em ${LANG_INFO[lang].promptName}. Escreva TODO o conteúdo textual do documento em ${LANG_INFO[lang].promptName} (títulos, resumos, perguntas, ilustrações, explicações, aplicação). Mantenha as chaves do JSON e as referências bíblicas (como ACT.8.30) exatamente como pedido. Não traduza nomes de obras nem de autores. Quando citar um livro da Bíblia em texto corrido, use o nome dele em ${LANG_INFO[lang].promptName} (por exemplo, ${lang === "en" ? "John 3:16" : lang === "es" ? "Juan 3:16" : "Giovanni 3:16"}), nunca em português.`;
 export const SPANISH_DOC = languageDoc("es");
 
 export async function buildSection(db: SupabaseClient, userId: string, sm: SessionMode, section: string, instruction?: string) {

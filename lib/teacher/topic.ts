@@ -1,3 +1,4 @@
+import { msg } from "./messages";
 // Guardrail of the topic (owner's rule, 23/11/2026): the teacher answers ONLY inside the biblical context. Before anything is searched outside the app,
 // this decides whether the question belongs to the study of the Bible (text, people, places, history and archaeology of the biblical world, languages of the
 // Scriptures, theology, church history, the study materials of the app). What is off topic gets a short, kind invitation back to the study, never a web search.
@@ -92,16 +93,16 @@ export function topicGate(i: TopicInput): { verdict: TopicVerdict; why: string }
 }
 
 /** The fixed, kind reply for what is off topic (RA-18): short, no search, an invitation back to the study. Never calls the model. */
-export function offTopicResponse(name: string) {
+export function offTopicResponse(name: string, lang?: string | null) {
   return {
-    speech: `${name}, essa pergunta parece fugir do que eu posso ajudar: sou o professor de Bíblia e só respondo dentro do estudo das Escrituras. Se ela era sobre a Bíblia, me diga o texto ou o tema. Ou prefere que eu sugira um texto, uma personagem ou um tema bíblico?`,
+    speech: msg("offTopic", lang, { n: name }),
     display_markdown: "",
     citations: [],
     visuals: [],
     next_options: [
-      { label: "Estudar um texto", intent: "ask" as const },
-      { label: "Conhecer uma personagem", intent: "ask" as const },
-      { label: "Sugerir um tema", intent: "ask" as const },
+      { label: msg("offTopicStudy", lang), intent: "ask" as const },
+      { label: msg("offTopicCharacter", lang), intent: "ask" as const },
+      { label: msg("offTopicTheme", lang), intent: "ask" as const },
     ],
     lens_divergence: { present: false, summary: null },
     pastoral_flag: false,
