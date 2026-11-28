@@ -2,7 +2,7 @@
 
 // Animated map of a biblical route (RF-M08-02): MapLibre GL over a light base drawn from Natural Earth (no external tile server),
 // markers per place, the route drawn step by step, synchronized with the speech through `highlight`, credits always visible.
-import maplibregl from "maplibre-gl";
+import * as maplibregl from "maplibre-gl";
 import "maplibre-gl/dist/maplibre-gl.css";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { t } from "@/lib/i18n";
