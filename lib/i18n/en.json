@@ -1344,5 +1344,14 @@
   "admin.teo.review.help": "Lowest-scoring links first. Approving pins the passage to the topic; rejecting removes it and it does not come back in a new classification.",
   "admin.teo.review.empty": "Nothing to review.",
   "admin.teo.approve": "Approve",
-  "admin.teo.reject": "Reject"
+  "admin.teo.reject": "Reject",
+  "teologia.quiz.title": "Check your understanding",
+  "teologia.quiz.start": "Take the check (3 to 5 questions)",
+  "teologia.quiz.loading": "Preparing the questions…",
+  "teologia.quiz.error": "I couldn't prepare the questions now.",
+  "teologia.quiz.show": "Show the answer",
+  "teologia.quiz.cards": "Add to review cards",
+  "teologia.quiz.added": "{n} cards added. They come back to you on the right days.",
+  "teologia.quiz.already": "These cards are already in your review.",
+  "teologia.quiz.review": "Go to review"
 }

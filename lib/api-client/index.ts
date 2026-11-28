@@ -612,3 +612,6 @@ export interface TheologyCoverage {
 }
 export const getTheologyCoverage = (topic?: string) => apiJson<TheologyCoverage>(`/admin/library?view=theology${topic ? `&topic=${encodeURIComponent(topic)}` : ""}`);
 export const decideTheologyPassage = (chunkId: string, topicId: string, action: "approve" | "reject") => apiJson<{ ok: true }>("/admin/library", { method: "POST", body: JSON.stringify({ chunkId, topicId, action }) });
+export interface TheologyQuiz { questions: { question: string; answer: string; ref?: string }[]; added: number }
+export const getTheologyQuiz = (topicId: string, level: "beginner" | "intermediate" | "advanced" | "ministerial", addCards = false, version?: string) =>
+  apiJson<TheologyQuiz>(`/study/theology/quiz?${tlang()}`, { method: "POST", body: JSON.stringify({ topicId, level, addCards, ...(version ? { version } : {}) }) });

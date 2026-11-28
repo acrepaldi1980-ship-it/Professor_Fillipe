@@ -13,6 +13,8 @@ import { SUBJECT_BY_ID, TAXONOMY_GROUPS, TOPIC_BY_ID, searchTopics, tName, topic
 import { enforceLimit } from "@/lib/entitlements/guard";
 import { topicChunkCounts, glossaryFor } from "./store";
 import { passageForStudent, topicPassages } from "./translate";
+import { cardRows, quizFor } from "./quiz";
+import { THEOLOGY_LEVELS, type TheologyLevel } from "@/lib/teacher/theology";
 
 type Db = Awaited<ReturnType<typeof requireUser>>["db"];
 export const THEOLOGY_PATH_PREFIX = "teologia:";
@@ -129,6 +131,35 @@ export async function theologyTranslatePost(req: Request) {
     }
     if (!r || r === "needs_model") throw new HttpError(503, "translation_unavailable");
     return Response.json(r);
+  } catch (e) {
+    return errorResponse(e);
+  }
+}
+
+const quizBody = z.object({ topicId: z.string().max(80), level: z.enum(THEOLOGY_LEVELS).default("intermediate"), version: z.string().regex(/^[a-z0-9_]{2,60}$/i).optional(), addCards: z.boolean().default(false) });
+/** POST /study/theology/quiz {topicId, level, addCards?}: the verification questions of a topic (kept ones are free; a new set counts as a text message) and, on request, review cards for them. */
+export async function theologyQuizPost(req: Request) {
+  try {
+    const { user, db } = await requireUser(req);
+    const parsed = quizBody.safeParse(await req.json().catch(() => null));
+    if (!parsed.success || !TOPIC_BY_ID.has(parsed.data.topicId)) throw new HttpError(400, "invalid_request");
+    const { topicId, level, version, addCards } = parsed.data;
+    const lang = langOf(req);
+    let quiz = await quizFor(topicId, lang, level as TheologyLevel, { generate: false, versionId: version });
+    if (quiz === "needs_model") {
+      await enforceLimit(db, user.id, "text_messages_day");
+      quiz = await quizFor(topicId, lang, level as TheologyLevel, { generate: true, versionId: version });
+    }
+    if (!quiz || quiz === "needs_model") throw new HttpError(503, "quiz_unavailable");
+    let added = 0;
+    if (addCards) {
+      const { data: have } = await db.from("review_cards").select("question").eq("user_id", user.id).is("session_id", null).in("question", quiz.questions.map((q) => q.question));
+      const known = new Set((have ?? []).map((r) => r.question as string));
+      const rows = cardRows(user.id, quiz).filter((r) => !known.has(r.question));
+      if (rows.length) { const { error } = await db.from("review_cards").insert(rows); if (error) throw new HttpError(500, "save_failed"); }
+      added = rows.length;
+    }
+    return Response.json({ questions: quiz.questions, added });
   } catch (e) {
     return errorResponse(e);
   }

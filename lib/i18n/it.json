@@ -1344,5 +1344,14 @@
   "admin.teo.review.help": "Prima i collegamenti con punteggio più basso. Approvare fissa il brano al tema; rifiutare lo toglie e non torna in una nuova classificazione.",
   "admin.teo.review.empty": "Niente da rivedere.",
   "admin.teo.approve": "Approva",
-  "admin.teo.reject": "Rifiuta"
+  "admin.teo.reject": "Rifiuta",
+  "teologia.quiz.title": "Verifica del tema",
+  "teologia.quiz.start": "Fai la verifica (da 3 a 5 domande)",
+  "teologia.quiz.loading": "Preparo le domande…",
+  "teologia.quiz.error": "Non sono riuscito a preparare le domande ora.",
+  "teologia.quiz.show": "Mostra la risposta",
+  "teologia.quiz.cards": "Aggiungi alle carte di ripasso",
+  "teologia.quiz.added": "{n} carte aggiunte. Tornano da te nei giorni giusti.",
+  "teologia.quiz.already": "Queste carte sono già nel tuo ripasso.",
+  "teologia.quiz.review": "Vai al ripasso"
 }

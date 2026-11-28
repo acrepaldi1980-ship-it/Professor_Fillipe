@@ -3,7 +3,7 @@
 // One topic of Systematic Theology (query string ?id=): tabs Lesson, Biblical basis, Views, Library, Glossary, Practice and Sources.
 import Link from "next/link";
 import { useEffect, useState } from "react";
-import { getLenses, getTheologyGlossary, getTheologyPassages, getTheologyTopic, setTheologyProgress, translateTheologyPassage, type TheologyPassage, type TheologyPassageText, type TheologyTopic } from "@/lib/api-client";
+import { getLenses, getTheologyGlossary, getTheologyQuiz, getTheologyPassages, getTheologyTopic, setTheologyProgress, translateTheologyPassage, type TheologyPassage, type TheologyPassageText, type TheologyTopic } from "@/lib/api-client";
 import { t } from "@/lib/i18n";
 import { SHORT_NAMES } from "./names";
 import { formatRefPt } from "@/lib/knowledge/refs-parser";
@@ -23,6 +23,7 @@ export default function TheologyTopicPage() {
   const [glossary, setGlossary] = useState<{ concept: string; term: string }[] | null>(null);
   const [gq, setGq] = useState("");
   const [version, setVersion] = useState("por_blivre_2018");
+  const [quiz, setQuiz] = useState<{ state: "idle" | "loading" | "error" | "ok"; questions: { question: string; answer: string; ref?: string }[]; shown: Set<number>; added: number | null }>({ state: "idle", questions: [], shown: new Set(), added: null });
   useEffect(() => {
     const id = new URLSearchParams(window.location.search).get("id") ?? "";
     void getTheologyTopic(id).then((r) => { setD(r); setDone(r.done); setLevel(LEVELS[Math.min(r.min_level, 3) - 1]); }).catch(() => setError(true));
@@ -30,6 +31,10 @@ export default function TheologyTopicPage() {
   useEffect(() => { void getLenses().then((m) => { if (m.main_version_id) setVersion(m.main_version_id); }).catch(() => undefined); }, []);
   useEffect(() => { if (tab === "library" && d && !passages) void getTheologyPassages(d.id).then((r) => setPassages(r.passages)).catch(() => setPassages([])); }, [tab, d, passages]);
   useEffect(() => { if (tab === "glossary" && !glossary) void getTheologyGlossary().then((r) => setGlossary(r.terms)).catch(() => setGlossary([])); }, [tab, glossary]);
+  async function loadQuiz(addCards: boolean) {
+    setQuiz((q) => ({ ...q, state: "loading" }));
+    try { const r = await getTheologyQuiz(d!.id, level, addCards, version); setQuiz((q) => ({ state: "ok", questions: r.questions, shown: q.shown, added: addCards ? r.added : q.added })); } catch { setQuiz((q) => ({ ...q, state: "error" })); }
+  }
   async function openPassage(id: string) {
     setOpened((o) => ({ ...o, [id]: { state: "loading" } }));
     try { const text = await translateTheologyPassage(id, version); setOpened((o) => ({ ...o, [id]: { state: "ok", text } })); } catch { setOpened((o) => ({ ...o, [id]: { state: "error" } })); }
@@ -108,6 +113,27 @@ export default function TheologyTopicPage() {
           <>
             <p className="text-muted">{t("teologia.practice.help")}</p>
             <button type="button" onClick={() => void toggle()} className="inline-flex min-h-12 items-center justify-center rounded-control border border-primary px-5 font-semibold">{done ? t("teologia.practice.undone") : t("teologia.practice.done")}</button>
+            <h2 className="text-lg">{t("teologia.quiz.title")}</h2>
+            {quiz.state === "idle" && <button type="button" onClick={() => void loadQuiz(false)} className="inline-flex min-h-12 items-center justify-center rounded-control bg-primary px-5 font-semibold text-primary-ink" data-testid="theology-quiz-start">{t("teologia.quiz.start")}</button>}
+            {quiz.state === "loading" && <p role="status">{t("teologia.quiz.loading")}</p>}
+            {quiz.state === "error" && <p role="alert">{t("teologia.quiz.error")} <button type="button" className="underline" onClick={() => void loadQuiz(false)}>{t("research.retry")}</button></p>}
+            {quiz.state === "ok" && (
+              <>
+                <ol className="flex flex-col gap-2">
+                  {quiz.questions.map((q, i) => (
+                    <li key={i} className="rounded-control border border-line bg-surface p-3" data-testid="theology-quiz-question">
+                      <p className="font-semibold">{i + 1}. {q.question}</p>
+                      {quiz.shown.has(i)
+                        ? <p className="mt-1 text-sm">{q.answer}{q.ref ? ` (${formatRefPt(q.ref)})` : ""}</p>
+                        : <button type="button" className="mt-1 text-sm underline" onClick={() => setQuiz((x) => ({ ...x, shown: new Set(x.shown).add(i) }))}>{t("teologia.quiz.show")}</button>}
+                    </li>
+                  ))}
+                </ol>
+                {quiz.added === null
+                  ? <button type="button" onClick={() => void loadQuiz(true)} className="inline-flex min-h-12 items-center justify-center rounded-control border border-primary px-5 font-semibold" data-testid="theology-quiz-cards">{t("teologia.quiz.cards")}</button>
+                  : <p role="status">{quiz.added > 0 ? t("teologia.quiz.added").replace("{n}", String(quiz.added)) : t("teologia.quiz.already")} <Link className="underline" href="/revisao">{t("teologia.quiz.review")}</Link></p>}
+              </>
+            )}
           </>
         )}
         {tab === "sources" && (

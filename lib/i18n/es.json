@@ -1344,5 +1344,14 @@
   "admin.teo.review.help": "Primero los vínculos con menor puntuación. Aprobar fija el fragmento al tema; rechazar lo quita y no vuelve en una nueva clasificación.",
   "admin.teo.review.empty": "Nada que revisar.",
   "admin.teo.approve": "Aprobar",
-  "admin.teo.reject": "Rechazar"
+  "admin.teo.reject": "Rechazar",
+  "teologia.quiz.title": "Verificación del tema",
+  "teologia.quiz.start": "Hacer la verificación (3 a 5 preguntas)",
+  "teologia.quiz.loading": "Preparando las preguntas…",
+  "teologia.quiz.error": "No pude preparar las preguntas ahora.",
+  "teologia.quiz.show": "Ver la respuesta",
+  "teologia.quiz.cards": "Añadir a las tarjetas de repaso",
+  "teologia.quiz.added": "{n} tarjetas añadidas. Vuelven a ti en los días justos.",
+  "teologia.quiz.already": "Estas tarjetas ya están en tu repaso.",
+  "teologia.quiz.review": "Ir al repaso"
 }
