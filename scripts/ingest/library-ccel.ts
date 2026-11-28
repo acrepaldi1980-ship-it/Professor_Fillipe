@@ -12,7 +12,7 @@ import { checkLicense } from "../../lib/knowledge/licenses";
 import { modernizeCitations } from "../../lib/knowledge/old-citations";
 import { findReferences } from "../../lib/knowledge/refs-parser";
 import { sql } from "../db.mjs";
-import { nsql } from "../neon.mjs";
+import { catalogSql, nsql } from "../neon.mjs";
 
 interface Work { id: string; path: string; title: string; authors: string[]; deaths: number[]; pubYear: number; kind: string; tradition: string; dict: boolean }
 const W = (id: string, path: string, title: string, authors: string[], deaths: number[], pubYear: number, kind: string, tradition: string, dict = false): Work => ({ id: `ccel_${id}`, path, title, authors, deaths, pubYear, kind, tradition, dict });
@@ -92,7 +92,7 @@ async function main() {
     if (chunks.length > MAX_CHUNKS) chunks.length = MAX_CHUNKS;
     const credit = `Texto de domínio público (autores falecidos até ${Math.max(...w.deaths)}). Fonte: Christian Classics Ethereal Library, https://ccel.org/ccel/${w.path}.`;
     // The work's record: Neon source_catalog (always) and, when the Supabase management API is available, the Supabase `works` row used by the older screens.
-    await nsql(`insert into source_catalog (id, kind, title, author, year, language, license, license_status, origin_url, attribution, tradition, notes, updated_at)
+    await catalogSql(`insert into source_catalog (id, kind, title, author, year, language, license, license_status, origin_url, attribution, tradition, notes, updated_at)
       values ($1,$2,$3,$4,$5,'en','public_domain','approved',$6,$7,$8,$9,now())
       on conflict (id) do update set title=excluded.title, author=excluded.author, year=excluded.year, kind=excluded.kind, tradition=excluded.tradition, origin_url=excluded.origin_url, attribution=excluded.attribution, license_status='approved', updated_at=now()`,
       [w.id, w.kind, w.title.slice(0, 200), w.authors.join("; "), w.pubYear, `https://ccel.org/ccel/${w.path}`, credit, w.tradition, `authors died ${w.deaths.join(", ")}; CCEL plain text`]);

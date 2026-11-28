@@ -2,6 +2,7 @@
 // Old Testament chronology: D-07 (21/11/2026) = conservative modern (Exodus c. 1446 BC from 1 Kings 6:1; kings of Israel and Judah after Thiele).
 // Every date is approximate: other chronologies (late Exodus c. 1260 BC, Ussher) exist and the teacher says so.
 import { TIMELINES_EXTRA } from "./timeline-data-extra";
+import { TIMELINES_EXTRA2 } from "./timeline-data-extra2";
 
 export interface TimelineEvent {
   id: string;
@@ -99,4 +100,4 @@ const CORE_TIMELINES: TimelineDef[] = [
   ] },
 ];
 
-export const TIMELINES: TimelineDef[] = [...CORE_TIMELINES, ...TIMELINES_EXTRA];
+export const TIMELINES: TimelineDef[] = [...CORE_TIMELINES, ...TIMELINES_EXTRA, ...TIMELINES_EXTRA2];

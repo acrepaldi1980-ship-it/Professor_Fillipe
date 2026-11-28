@@ -37,9 +37,9 @@ describe("timelines", () => {
     expect(dateLabel({ year: 30, from: 30, to: 33 })).toBe("c. 30 d.C. a 33 d.C.");
     expect(dateLabel({ year: -5, from: -7, to: -4 })).toBe("c. 7 a.C. a 4 a.C.");
   });
-  it("has the 15 timelines (6 of the MVP and 9 of Prompt 2.6), 8 of them for the Old Testament (D-07)", () => {
-    expect(TIMELINES.map((t) => t.id).sort()).toEqual(["between_testaments", "bible_history", "david_solomon", "early_church", "exile_return", "exodus_wilderness", "jerusalem_history", "jesus_life", "judges", "kings", "nt_writings", "patriarchs", "paul_life", "prophets", "rome_judea"]);
-    expect(TIMELINES.filter((t) => t.era === "ot")).toHaveLength(8);
+  it("has the 23 timelines (6 of the MVP, 9 of Prompt 2.6 and 8 on neighbouring empires, the Persian period, the Herods, the Jewish wars, the post-apostolic church and discoveries), 12 of them for the Old Testament (D-07)", () => {
+    expect(TIMELINES.map((t) => t.id).sort()).toEqual(["assyria_israel", "babylon_judah", "between_testaments", "bible_history", "church_after_apostles", "david_solomon", "discoveries", "early_church", "egypt_bible", "exile_return", "exodus_wilderness", "jerusalem_history", "jesus_life", "jewish_wars", "judges", "kings", "maccabees_herods", "nt_writings", "patriarchs", "paul_life", "persian_period", "prophets", "rome_judea"]);
+    expect(TIMELINES.filter((t) => t.era === "ot")).toHaveLength(12);
     expect(TIMELINES.find((t) => t.id === "patriarchs")!.events.find((x) => x.id === "exodus")).toMatchObject({ year: -1446, to: -1260 });
   });
   it("events are in chronological order and ranges contain the year", () => {

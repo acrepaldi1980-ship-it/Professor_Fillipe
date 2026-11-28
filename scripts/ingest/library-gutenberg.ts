@@ -17,7 +17,7 @@ import { sectionsOf, stripGutenberg } from "../../lib/knowledge/book-text";
 import { modernizeCitations } from "../../lib/knowledge/old-citations";
 import { findReferences } from "../../lib/knowledge/refs-parser";
 import { sql } from "../db.mjs";
-import { nsql } from "../neon.mjs";
+import { catalogSql, nsql } from "../neon.mjs";
 
 const MIRROR = process.env.GUTENBERG_MIRROR ?? "https://gutenberg.pglaf.org";
 const DIR = "data/raw/gutenberg";
@@ -185,7 +185,7 @@ async function main() {
     const credit = `Texto de domínio público (autores e tradutores falecidos até ${e.maxDeath}). Fonte: Project Gutenberg, ebook nº ${e.id} (https://www.gutenberg.org/ebooks/${e.id}); texto-base de ${e.authors.split(";")[0].replace(/\s*\[.*$/, "")}.`;
     const people = parseContributors(e.authors);
     const years = `ARRAY[${people.map((p) => p.death ?? 0).join(",")}]::int[]`;
-    await nsql(`insert into source_catalog (id, kind, title, author, year, language, license, license_status, origin_url, attribution, tradition, notes, updated_at)
+    await catalogSql(`insert into source_catalog (id, kind, title, author, year, language, license, license_status, origin_url, attribution, tradition, notes, updated_at)
       values ($1,$2,$3,$4,$5,'en','public_domain','approved',$6,$7,$8,$9,now())
       on conflict (id) do update set title=excluded.title, author=excluded.author, year=excluded.year, kind=excluded.kind, tradition=excluded.tradition, origin_url=excluded.origin_url, attribution=excluded.attribution, license_status='approved', updated_at=now()`,
       [workId, e.kind, e.title.slice(0, 200), people.map((p) => p.name).join("; "), e.maxDeath, `https://www.gutenberg.org/ebooks/${e.id}`, credit, e.tradition, `authors and translators died ${people.map((p) => p.death ?? "?").join(", ")}; Project Gutenberg`]);

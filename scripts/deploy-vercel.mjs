@@ -46,6 +46,7 @@ async function setEnv(project) {
     ["NEXT_PUBLIC_APP_VERSION", "0.1.0", "plain"],
     ["GROQ_API_KEY", envFile.GROQ_API_KEY, "sensitive"],
     ["REFERENCE_DATABASE_URL", envFile.REFERENCE_DATABASE_URL, "sensitive"],
+    ["REFERENCE_DATABASE_URL_3", envFile.REFERENCE_DATABASE_URL_3, "sensitive"],
     ["CACHE_DATABASE_URL", envFile.CACHE_DATABASE_URL, "sensitive"],
     ["CORE_SEARCH", envFile.CORE_SEARCH ?? "supabase", "plain"],
     ["GEMINI_API_KEY", envFile.GEMINI_API_KEY, "sensitive"],
