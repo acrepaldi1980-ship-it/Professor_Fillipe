@@ -5,6 +5,7 @@ import { randomBytes } from "node:crypto";
 import { nsql } from "./neon.mjs";
 
 for (const f of readdirSync("neon").filter((f) => f.endsWith(".sql")).sort()) {
+  if (readFileSync(`neon/${f}`, "utf8").startsWith("-- shard 2 only")) { console.log("skipped (shard 2 only)", f); continue; }
   const statements = readFileSync(`neon/${f}`, "utf8").split(/;\s*\n(?=\s*(?:create|alter|grant|drop|insert|do)\b)/i).map((s) => s.replace(/^\s*--.*$/gm, "").trim()).filter(Boolean);
   for (const s of statements) await nsql(s);
   console.log("applied", f);

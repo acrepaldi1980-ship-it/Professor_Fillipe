@@ -577,3 +577,25 @@ export interface VerseHelp {
 }
 export const getVerseHelp = (version: string, ref: string, to?: string) => apiJson<VerseHelp>(`/reader/help?version=${version}&ref=${ref}${to && to !== ref ? `&to=${to}` : ""}`);
 export const explainVerses = (b: { version_id: string; ref_start: string; ref_end?: string; locale?: Lang; refresh?: boolean }) => apiJson<{ text: string; citations: { work_id: string; label: string }[]; cached: boolean }>("/reader/help", { method: "POST", body: JSON.stringify(b) });
+
+// ---- Systematic Theology (M25, spec 8.25) ----
+export interface TheologyTopicRef { id: string; subject_id: string; group: string; parent_id: string | null; name: string; min_level: number }
+export interface TheologySubjectSummary { id: string; name: string; summary: string; min_level: number; topics: number; done: number }
+export interface TheologyGroup { id: string; name: string; subjects: TheologySubjectSummary[] }
+export interface TheologySubject {
+  id: string; group: string; name: string; summary: string; min_level: number; prerequisites: { id: string; name: string }[];
+  topics: { id: string; name: string; min_level: number; done: boolean; subtopics: { id: string; name: string }[] }[];
+  next_topic: string | null; done: number; total: number;
+}
+export interface TheologyTopic extends TheologyTopicRef {
+  subject: { id: string; name: string }; verses: string[]; keywords: string[];
+  subtopics: { id: string; name: string; verses: string[] }[]; related: TheologyTopicRef[]; siblings: { id: string; name: string }[];
+  library_passages: number; done: boolean;
+}
+const tlang = () => `lang=${encodeURIComponent(getLanguage())}`;
+export const getTheologyOverview = () => apiJson<{ groups: TheologyGroup[] }>(`/study/theology?${tlang()}`);
+export const getTheologySubject = (id: string) => apiJson<TheologySubject>(`/study/theology/subject/${encodeURIComponent(id)}?${tlang()}`);
+export const getTheologyTopic = (id: string) => apiJson<TheologyTopic>(`/study/theology/topic/${encodeURIComponent(id)}?${tlang()}`);
+export const searchTheology = (q: string) => apiJson<{ results: TheologyTopicRef[] }>(`/study/theology/search?q=${encodeURIComponent(q)}&${tlang()}`);
+export const getTheologyForVerse = (ref: string) => apiJson<{ topics: TheologyTopicRef[] }>(`/study/theology/verse/${encodeURIComponent(ref)}?${tlang()}`);
+export const setTheologyProgress = (topicId: string, done: boolean) => apiJson<{ ok: true; done: number; total: number; completed: boolean }>("/study/theology/progress", { method: "POST", body: JSON.stringify({ topicId, done }) });

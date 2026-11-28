@@ -1,0 +1,108 @@
+// Systematic Theology endpoints (M25, spec 8.25), served by the /api/v1/study/[...path] function (Vercel Hobby allows 12 functions):
+//   GET  /study/theology?lang=            -> groups A-H with their subjects and the student's progress
+//   GET  /study/theology/subject/:id      -> one subject with its topics (done flags), prerequisites and the next topic
+//   GET  /study/theology/topic/:id        -> one topic: key verses, subtopics, related topics, how many library passages it has
+//   GET  /study/theology/search?q=        -> topics by name (any language) or keyword
+//   GET  /study/theology/verse/:ref       -> topics that cite a verse (ref like ROM.3.23)
+//   POST /study/theology/progress {topicId, done}
+// Progress reuses path_progress with path_id "teologia:<subject>" and the topic's position (1-based, among the subject's main topics) as the "day".
+import { z } from "zod";
+import { errorResponse, HttpError, requireUser } from "@/lib/auth/server";
+import { toLang, type Lang } from "@/lib/i18n/languages";
+import { SUBJECT_BY_ID, TAXONOMY_GROUPS, TOPIC_BY_ID, searchTopics, tName, topicsForVerse, type TopicEntry } from "@/lib/knowledge/taxonomy";
+import { topicChunkCounts } from "./store";
+
+type Db = Awaited<ReturnType<typeof requireUser>>["db"];
+export const THEOLOGY_PATH_PREFIX = "teologia:";
+const langOf = (req: Request): Lang => toLang(new URL(req.url).searchParams.get("lang"));
+
+async function doneBySubject(db: Db, userId: string): Promise<Map<string, number[]>> {
+  const { data } = await db.from("path_progress").select("path_id, done_days").eq("user_id", userId).like("path_id", `${THEOLOGY_PATH_PREFIX}%`);
+  return new Map((data as { path_id: string; done_days: number[] }[] | null ?? []).map((r) => [r.path_id.slice(THEOLOGY_PATH_PREFIX.length), r.done_days ?? []]));
+}
+
+const topicView = (t: TopicEntry, lang: Lang) => ({ id: t.id, subject_id: t.subjectId, group: t.group, parent_id: t.parentId, name: tName(t.name, lang), min_level: t.minLevel });
+
+export async function theologyGet(req: Request, parts: string[]) {
+  try {
+    const lang = langOf(req);
+    const [kind, arg] = parts;
+    if (kind === "search") {
+      const q = new URL(req.url).searchParams.get("q") ?? "";
+      return Response.json({ results: searchTopics(q, lang, 20).map((t) => topicView(t, lang)) });
+    }
+    if (kind === "verse" && arg) {
+      if (!/^[1-3]?[A-Z]{2,3}\.\d{1,3}\.\d{1,3}$/.test(arg)) throw new HttpError(400, "invalid_request");
+      return Response.json({ topics: topicsForVerse(arg).slice(0, 12).map((t) => topicView(t, lang)) });
+    }
+    const { user, db } = await requireUser(req);
+    const done = await doneBySubject(db, user.id);
+    if (!kind) {
+      return Response.json({
+        groups: TAXONOMY_GROUPS.map((g) => ({
+          id: g.id, name: tName(g.name, lang),
+          subjects: g.subjects.map((s) => ({ id: s.id, name: tName(s.name, lang), summary: tName(s.summary, lang), min_level: s.minLevel, topics: s.topics.length, done: (done.get(s.id) ?? []).length })),
+        })),
+      });
+    }
+    if (kind === "subject" && arg) {
+      const s = SUBJECT_BY_ID.get(arg);
+      if (!s) throw new HttpError(404, "not_found");
+      const d = done.get(s.id) ?? [];
+      const topics = s.topics.map((t, i) => ({ id: t.id, name: tName(t.name, lang), min_level: t.minLevel, done: d.includes(i + 1), subtopics: t.subtopics.map((u) => ({ id: u.id, name: tName(u.name, lang) })) }));
+      const next = topics.find((t) => !t.done) ?? null;
+      return Response.json({
+        id: s.id, group: s.group, name: tName(s.name, lang), summary: tName(s.summary, lang), min_level: s.minLevel,
+        prerequisites: s.prerequisites.map((p) => ({ id: p, name: tName(SUBJECT_BY_ID.get(p)!.name, lang) })),
+        topics, next_topic: next?.id ?? null, done: d.length, total: topics.length,
+      });
+    }
+    if (kind === "topic" && arg) {
+      const t = TOPIC_BY_ID.get(arg);
+      if (!t) throw new HttpError(404, "not_found");
+      const s = SUBJECT_BY_ID.get(t.subjectId)!;
+      const main = t.parentId ? TOPIC_BY_ID.get(t.parentId)! : t;
+      const mainDef = s.topics.find((x) => x.id === main.id)!;
+      const siblings = s.topics.filter((x) => x.id !== main.id).map((x) => ({ id: x.id, name: tName(x.name, lang) }));
+      const related = [...new Set(t.verses)].flatMap((v) => topicsForVerse(v)).filter((x) => x.id !== t.id && x.parentId !== t.id).reduce<Map<string, TopicEntry>>((m, x) => m.set(x.id, x), new Map());
+      const counts = await topicChunkCounts([t.id, ...mainDef.subtopics.map((u) => u.id)]);
+      return Response.json({
+        ...topicView(t, lang), subject: { id: s.id, name: tName(s.name, lang) },
+        verses: t.verses, keywords: t.keywords,
+        subtopics: mainDef.subtopics.filter(() => !t.parentId).map((u) => ({ id: u.id, name: tName(u.name, lang), verses: u.verses })),
+        related: [...related.values()].slice(0, 8).map((x) => topicView(x, lang)), siblings,
+        library_passages: counts[t.id] ?? 0,
+        done: ((done.get(s.id) ?? []).includes(s.topics.findIndex((x) => x.id === main.id) + 1)),
+      });
+    }
+    throw new HttpError(404, "not_found");
+  } catch (e) {
+    return errorResponse(e);
+  }
+}
+
+const progressBody = z.object({ topicId: z.string().max(80), done: z.boolean() });
+export async function theologyProgressPost(req: Request) {
+  try {
+    const { user, db } = await requireUser(req);
+    const parsed = progressBody.safeParse(await req.json().catch(() => null));
+    if (!parsed.success) throw new HttpError(400, "invalid_request");
+    const t = TOPIC_BY_ID.get(parsed.data.topicId);
+    if (!t) throw new HttpError(404, "not_found");
+    const s = SUBJECT_BY_ID.get(t.subjectId)!;
+    const mainId = t.parentId ?? t.id;
+    const day = s.topics.findIndex((x) => x.id === mainId) + 1;
+    const pathId = `${THEOLOGY_PATH_PREFIX}${s.id}`;
+    const { data: row } = await db.from("path_progress").select("id, done_days").eq("user_id", user.id).eq("path_id", pathId).maybeSingle();
+    const current = new Set<number>((row?.done_days as number[] | undefined) ?? []);
+    if (parsed.data.done) current.add(day); else current.delete(day);
+    const done_days = [...current].sort((a, b) => a - b);
+    const completed_at = done_days.length >= s.topics.length ? new Date().toISOString() : null;
+    const patch = { done_days, completed_at, updated_at: new Date().toISOString() };
+    if (row) await db.from("path_progress").update(patch).eq("id", row.id);
+    else await db.from("path_progress").insert({ user_id: user.id, path_id: pathId, ...patch });
+    return Response.json({ ok: true, done: done_days.length, total: s.topics.length, completed: !!completed_at });
+  } catch (e) {
+    return errorResponse(e);
+  }
+}
