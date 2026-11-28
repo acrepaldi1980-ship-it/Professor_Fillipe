@@ -65,11 +65,12 @@ export default function AtlasPage() {
           </button>
         ))}
       </div>
+      <div className="relative">
       {places ? <AtlasMap places={visible} selected={place} label={place ? nameOf(place) : ""} onSelect={(id) => { const p = places.find((x) => x.id === id); if (p) choose(p); }} focus={focus} /> : error ? <p role="alert">{t("atlas.error")}</p> : <p className="text-muted">{t("common.loading")}</p>}
-      <p className="text-xs text-muted">{t("atlas.count").replace("{n}", String(visible.length))} · {t("atlas.credits")}</p>
       {place && (
-        <section className="flex flex-col gap-2 rounded-control border border-line bg-surface p-3" aria-live="polite" data-testid="atlas-card">
-          <h2 className="text-xl">{nameOf(place)}{place.pt && place.en !== place.pt ? <span className="ml-2 text-sm text-muted">({getLanguage() === "pt-BR" ? place.en : place.pt})</span> : null}</h2>
+        <section className="absolute inset-x-2 bottom-2 z-10 flex max-h-[62%] flex-col gap-2 overflow-y-auto rounded-control border border-line bg-surface p-3 shadow-lg" aria-live="polite" data-testid="atlas-card">
+          <button type="button" onClick={() => { setSel(null); setNote(null); }} aria-label={t("study.verse.close")} className="absolute right-2 top-2 min-h-9 min-w-9 rounded-control border border-line text-lg leading-none">×</button>
+          <h2 className="pr-10 text-xl">{nameOf(place)}{place.pt && place.en !== place.pt ? <span className="ml-2 text-sm text-muted">({getLanguage() === "pt-BR" ? place.en : place.pt})</span> : null}</h2>
           <p className="text-sm text-muted">{t(`atlas.type.${place.t}` as "atlas.type.city")} · {place.lat.toFixed(3)}°, {place.lon.toFixed(3)}° · {t("atlas.mentions").replace("{n}", String(place.n))}</p>
           {place.t === "region" && <p className="text-xs text-muted">{t("atlas.approx")}</p>}
           {place.d && place.d !== "City" && place.d !== "Region" && <p className="text-sm">{place.d}</p>}
@@ -81,12 +82,15 @@ export default function AtlasPage() {
           ) : note ? <p className="text-sm text-muted" data-testid="atlas-nonote">{t("atlas.note.none")}</p> : null}
           {note?.verse && <blockquote className="border-l-2 border-line pl-3 text-sm italic">“{note.verse.text}” <span className="not-italic text-muted">— {formatRefPt(note.verse.ref)}</span></blockquote>}
           {place.r.length > 0 && (
-            <p className="flex flex-wrap gap-2 text-sm"><strong>{t("atlas.verses")}:</strong>{place.r.map((r) => <Link key={r} href={`/biblia?r=${r}`} className="underline">{formatRefPt(r)}</Link>)}</p>
+            <p className="flex flex-wrap gap-2 text-sm" data-testid="atlas-refs"><strong>{t("atlas.verses")}:</strong>{place.r.slice(0, 16).map((r) => <Link key={r} href={`/biblia?r=${r}`} className="underline">{formatRefPt(r)}</Link>)}{place.r.length > 16 && <span className="text-muted">+{place.r.length - 16}</span>}</p>
           )}
           {near.length > 0 && <p className="flex flex-wrap gap-2 text-sm"><strong>{t("atlas.near")}:</strong>{near.map(({ p, d }) => <button key={p.id} type="button" className="underline" onClick={() => choose(p)}>{nameOf(p)} ({Math.round(d)} km)</button>)}</p>}
           <Link href={`/estudo?tema=${encodeURIComponent(nameOf(place))}`} className="inline-flex min-h-11 items-center justify-center rounded-control bg-primary px-4 font-semibold text-primary-ink">{t("atlas.study")}</Link>
         </section>
       )}
+      </div>
+      <p className="text-xs text-muted">{t("atlas.count").replace("{n}", String(visible.length))} · {t("atlas.credits")}</p>
+
     </main>
   );
 }
