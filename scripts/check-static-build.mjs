@@ -6,7 +6,7 @@ import { spawnSync } from "node:child_process";
 const dir = ".static-build";
 rmSync(dir, { recursive: true, force: true });
 mkdirSync(dir);
-for (const f of ["app", "components", "lib", "public", "tsconfig.json", "next.config.ts", "postcss.config.mjs", "package.json", "next-env.d.ts"]) {
+for (const f of ["app", "components", "lib", "seed", "public", "tsconfig.json", "next.config.ts", "postcss.config.mjs", "package.json", "next-env.d.ts"]) {
   if (existsSync(f)) cpSync(f, `${dir}/${f}`, { recursive: true });
 }
 rmSync(`${dir}/app/api`, { recursive: true, force: true }); // the API lives on the server, not in the app bundle
