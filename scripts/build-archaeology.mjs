@@ -18,14 +18,14 @@ mkdirSync("public/arqueologia", { recursive: true });
 async function download(url0, to) {
   // Commons thumbnails are served by upload.wikimedia.org too (the API returns the thumb.wikimedia.org alias)
   const url = url0.replace("//thumb.wikimedia.org/", "//upload.wikimedia.org/").replace(/\?.*$/, ""); // the 1280 px thumbnail was rendered by the API call; it is shrunk here to 960 px (about 150 KB)
-  for (let i = 0; i < 6; i++) {
+  for (let i = 0; i < 12; i++) {
     const res = await fetch(url, { headers: { "User-Agent": UA } }).catch(() => ({ ok: false, status: 0, headers: new Headers() }));
     if (res.ok) {
       const buf = Buffer.from(await res.arrayBuffer());
       writeFileSync(to, await sharp(buf).rotate().resize({ width: 960, withoutEnlargement: true }).jpeg({ quality: 78, mozjpeg: true }).toBuffer());
       return true;
     }
-    await sleep(Math.min(60_000, (Number(res.headers.get("retry-after")) || 8) * 1000 * (1 + i)));
+    await sleep(Math.min(900_000, ((Number(res.headers.get("retry-after")) || 10) + 5) * 1000)); // honour Retry-After in full: hammering a throttled host only lengthens the ban
   }
   return false;
 }
@@ -47,7 +47,7 @@ for (const o of Object.values(raw)) {
   if (!noImages && !existsSync(file)) {
     const ok = await download(im.thumb, file);
     if (!ok) { skipped.push(`${o.id}: image download failed`); continue; }
-    await sleep(1200);
+    await sleep(4000);
   }
   out.push({
     id: o.id, name: o.name, period: o.period, place: o.place, lat: Number(c.lat.toFixed(4)), lng: Number(c.lon.toFixed(4)), refs: o.refs,
