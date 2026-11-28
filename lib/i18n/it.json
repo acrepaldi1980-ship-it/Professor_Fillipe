@@ -1353,5 +1353,6 @@
   "teologia.quiz.cards": "Aggiungi alle carte di ripasso",
   "teologia.quiz.added": "{n} carte aggiunte. Tornano da te nei giorni giusti.",
   "teologia.quiz.already": "Queste carte sono già nel tuo ripasso.",
-  "teologia.quiz.review": "Vai al ripasso"
+  "teologia.quiz.review": "Vai al ripasso",
+  "reader.testament.dc": "Libri deuterocanonici"
 }

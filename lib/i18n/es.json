@@ -1353,5 +1353,6 @@
   "teologia.quiz.cards": "Añadir a las tarjetas de repaso",
   "teologia.quiz.added": "{n} tarjetas añadidas. Vuelven a ti en los días justos.",
   "teologia.quiz.already": "Estas tarjetas ya están en tu repaso.",
-  "teologia.quiz.review": "Ir al repaso"
+  "teologia.quiz.review": "Ir al repaso",
+  "reader.testament.dc": "Libros deuterocanónicos"
 }

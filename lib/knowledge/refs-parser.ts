@@ -1,5 +1,6 @@
 // Bible reference parser (spec 8.10.5). Understands pt-BR and English names and abbreviations,
 // and converts them to canonical OSIS-style references, e.g. "1CO.13.4-1CO.13.7".
+import { DC_BY_CODE } from "./deuterocanon";
 import { ALIASES, BOOK_BY_CODE } from "./books";
 
 export interface ParsedReference {
@@ -243,7 +244,7 @@ export function formatRefPt(ref: string): string {
   const [a, b] = ref.split("-");
   const fmt = (r: string) => {
     const [code, c, vs] = r.split(".");
-    const name = BOOK_BY_CODE[code]?.pt ?? code;
+    const name = BOOK_BY_CODE[code]?.pt ?? DC_BY_CODE[code]?.pt ?? code;
     return { name, c, vs };
   };
   const x = fmt(a);

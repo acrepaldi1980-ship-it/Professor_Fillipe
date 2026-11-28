@@ -1353,5 +1353,6 @@
   "teologia.quiz.cards": "Add to review cards",
   "teologia.quiz.added": "{n} cards added. They come back to you on the right days.",
   "teologia.quiz.already": "These cards are already in your review.",
-  "teologia.quiz.review": "Go to review"
+  "teologia.quiz.review": "Go to review",
+  "reader.testament.dc": "Deuterocanonical books"
 }

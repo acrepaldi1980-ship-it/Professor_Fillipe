@@ -11,7 +11,8 @@ import { Modal } from "@/components/ui/Modal";
 import { Toast } from "@/components/ui/Toast";
 import { addBookmark, getBibleVerses, getBookReads, getLenses, getReadingPlan, getReadProgress, getReaderState, getVerseNotes, markRead, saveReaderState, setPlanDay, unmarkRead, type BibleVersionInfo, type PlanDetail, type ReaderState, type VerseNote } from "@/lib/api-client";
 import { t } from "@/lib/i18n";
-import { BOOKS, BOOK_BY_CODE } from "@/lib/knowledge/books";
+import { BOOKS } from "@/lib/knowledge/books";
+import { anyBook, DC_BOOKS, isDeuterocanonVersion } from "@/lib/knowledge/deuterocanon";
 import { formatRefPt } from "@/lib/knowledge/refs-parser";
 import { getPlatform } from "@/lib/platform";
 import { chapterIsRead, labelOf, shareText } from "@/lib/reading/format";
@@ -51,7 +52,7 @@ function ReaderInner() {
 
   const book = chapter.split(".")[0];
   const chapterNo = Number(chapter.split(".")[1]);
-  const info = BOOK_BY_CODE[book];
+  const info = anyBook(book) ?? BOOKS[0];
 
   // start: reader state, the versions available and the progress
   useEffect(() => {
@@ -110,13 +111,19 @@ function ReaderInner() {
 
   function go(ref: string) { setChapter(ref); setFocus(null); setPicker(false); setPickBook(null); window.scrollTo({ top: 0 }); router.replace(`/biblia?v=${version}&r=${ref}${params.get("plan") ? `&plan=${params.get("plan")}&day=${params.get("day")}` : ""}`, { scroll: false }); }
   function neighbour(dir: 1 | -1): string | null {
-    const i = BOOKS.findIndex((b) => b.code === book);
+    const list = isDeuterocanonVersion(version) ? DC_BOOKS : BOOKS;
+    const i = list.findIndex((b) => b.code === book);
     const c = chapterNo + dir;
     if (c >= 1 && c <= info.chapters) return `${book}.${c}`;
-    const nb = BOOKS[i + dir];
+    const nb = list[i + dir];
     return nb ? `${nb.code}.${dir === 1 ? 1 : nb.chapters}` : null;
   }
-  async function chooseVersion(id: string) { setVersion(id); setState((s) => (s ? { ...s, chosen: true } : s)); await saveReaderState({ version_id: id }).catch(() => undefined); }
+  async function chooseVersion(id: string) {
+    // a version with only the deuterocanonical books opens at Tobit; leaving it, a deuterocanonical chapter goes back to John
+    const dc = isDeuterocanonVersion(id), onDc = !!DC_BOOKS.find((b) => chapter.startsWith(`${b.code}.`));
+    const target = dc && !onDc ? "TOB.1" : !dc && onDc ? "JHN.1" : null;
+    if (target) { setChapter(target); setFocus(null); window.scrollTo({ top: 0 }); router.replace(`/biblia?v=${id}&r=${target}`, { scroll: false }); }
+    setVersion(id); setState((s) => (s ? { ...s, chosen: true } : s)); await saveReaderState({ version_id: id }).catch(() => undefined); }
   const toggle = (ref: string) => setSel((s) => (s.includes(ref) ? s.filter((r) => r !== ref) : [...s, ref].sort((a, b) => Number(a.split(".")[2]) - Number(b.split(".")[2]))));
 
   async function setReadFor(refs: string[], on: boolean) {
@@ -272,17 +279,17 @@ function ReaderInner() {
         <Modal title={t("reader.book")} onClose={() => { setPicker(false); setPickBook(null); }}>
           {pickBook === null ? (
             <div className="flex flex-col gap-3">
-              {[[t("reader.testament.ot"), BOOKS.slice(0, NT_START)], [t("reader.testament.nt"), BOOKS.slice(NT_START)]].map(([label, list]) => (
+              {(isDeuterocanonVersion(version) ? [[t("reader.testament.dc"), DC_BOOKS]] : [[t("reader.testament.ot"), BOOKS.slice(0, NT_START)], [t("reader.testament.nt"), BOOKS.slice(NT_START)]]).map(([label, list]) => (
                 <section key={label as string} aria-label={label as string}>
                   <h3 className="mb-1 text-lg">{label as string}</h3>
-                  <div className="grid grid-cols-2 gap-1">{(list as typeof BOOKS).map((b) => <button key={b.code} type="button" className="min-h-11 rounded-control border border-line px-2 text-left" onClick={() => setPickBook(b.code)}>{b.pt}</button>)}</div>
+                  <div className="grid grid-cols-2 gap-1">{(list as { code: string; pt: string; chapters: number }[]).map((b) => <button key={b.code} type="button" className="min-h-11 rounded-control border border-line px-2 text-left" onClick={() => setPickBook(b.code)}>{b.pt}</button>)}</div>
                 </section>
               ))}
             </div>
           ) : (
             <div className="flex flex-col gap-2">
-              <button type="button" className="self-start text-sm underline" onClick={() => setPickBook(null)}>← {BOOK_BY_CODE[pickBook].pt}</button>
-              <div className="grid grid-cols-6 gap-1">{Array.from({ length: BOOK_BY_CODE[pickBook].chapters }, (_, i) => <button key={i} type="button" aria-label={`${t("reader.chapter")} ${i + 1}`} className="min-h-11 rounded-control border border-line" onClick={() => go(`${pickBook}.${i + 1}`)}>{i + 1}</button>)}</div>
+              <button type="button" className="self-start text-sm underline" onClick={() => setPickBook(null)}>← {anyBook(pickBook)?.pt}</button>
+              <div className="grid grid-cols-6 gap-1">{Array.from({ length: anyBook(pickBook)?.chapters ?? 1 }, (_, i) => <button key={i} type="button" aria-label={`${t("reader.chapter")} ${i + 1}`} className="min-h-11 rounded-control border border-line" onClick={() => go(`${pickBook}.${i + 1}`)}>{i + 1}</button>)}</div>
             </div>
           )}
         </Modal>
