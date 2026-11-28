@@ -1,0 +1,791 @@
+{
+ "version": "2026-11-28",
+ "group": {
+  "id": "G",
+  "name": {
+   "pt-BR": "Teologia Prática e Pastoral",
+   "en": "Practical and Pastoral Theology",
+   "es": "Teología Práctica y Pastoral",
+   "it": "Teologia pratica e pastorale"
+  },
+  "subjects": [
+   {
+    "id": "homiletics",
+    "name": {
+     "pt-BR": "Homilética",
+     "en": "Homiletics",
+     "es": "Homilética",
+     "it": "Omiletica"
+    },
+    "summary": {
+     "pt-BR": "A arte de pregar a Palavra.",
+     "en": "The art of preaching the Word.",
+     "es": "El arte de predicar la Palabra.",
+     "it": "L'arte di predicare la Parola."
+    },
+    "order": 1,
+    "minLevel": 1,
+    "prerequisites": [],
+    "topics": [
+     {
+      "id": "expository-preaching",
+      "name": {
+       "pt-BR": "Sermão expositivo",
+       "en": "Expository sermon",
+       "es": "Sermón expositivo",
+       "it": "Sermone espositivo"
+      },
+      "minLevel": 2,
+      "verses": [
+       "NEH.8.8",
+       "2TI.4.2"
+      ],
+      "keywords": [
+       "expositivo",
+       "expository"
+      ],
+      "subtopics": []
+     },
+     {
+      "id": "topical-preaching",
+      "name": {
+       "pt-BR": "Sermão temático",
+       "en": "Topical sermon",
+       "es": "Sermón temático",
+       "it": "Sermone tematico"
+      },
+      "minLevel": 2,
+      "verses": [
+       "ACT.17.22"
+      ],
+      "keywords": [
+       "temático",
+       "topical"
+      ],
+      "subtopics": []
+     },
+     {
+      "id": "textual-preaching",
+      "name": {
+       "pt-BR": "Sermão textual",
+       "en": "Textual sermon",
+       "es": "Sermón textual",
+       "it": "Sermone testuale"
+      },
+      "minLevel": 2,
+      "verses": [
+       "1CO.2.2"
+      ],
+      "keywords": [
+       "textual"
+      ],
+      "subtopics": []
+     },
+     {
+      "id": "sermon-structure",
+      "name": {
+       "pt-BR": "Estrutura do sermão",
+       "en": "Sermon structure",
+       "es": "Estructura del sermón",
+       "it": "Struttura del sermone"
+      },
+      "minLevel": 2,
+      "verses": [
+       "2TI.2.15"
+      ],
+      "keywords": [
+       "introdução",
+       "pontos",
+       "conclusão",
+       "outline"
+      ],
+      "subtopics": []
+     }
+    ]
+   },
+   {
+    "id": "liturgy-worship",
+    "name": {
+     "pt-BR": "Liturgia e Culto",
+     "en": "Liturgy and Worship",
+     "es": "Liturgia y Culto",
+     "it": "Liturgia e Culto"
+    },
+    "summary": {
+     "pt-BR": "Como a igreja se reúne para adorar.",
+     "en": "How the church gathers to worship.",
+     "es": "Cómo se reúne la iglesia para adorar.",
+     "it": "Come la chiesa si riunisce per adorare."
+    },
+    "order": 2,
+    "minLevel": 1,
+    "prerequisites": [],
+    "topics": [
+     {
+      "id": "worship-biblical",
+      "name": {
+       "pt-BR": "Culto na Bíblia",
+       "en": "Worship in the Bible",
+       "es": "Culto en la Biblia",
+       "it": "Culto nella Bibbia"
+      },
+      "minLevel": 1,
+      "verses": [
+       "JHN.4.24",
+       "ROM.12.1"
+      ],
+      "keywords": [
+       "adoração",
+       "worship"
+      ],
+      "subtopics": []
+     },
+     {
+      "id": "order-of-service",
+      "name": {
+       "pt-BR": "Ordem do culto",
+       "en": "Order of service",
+       "es": "Orden del culto",
+       "it": "Ordine del culto"
+      },
+      "minLevel": 2,
+      "verses": [
+       "1CO.14.26",
+       "ACT.2.42"
+      ],
+      "keywords": [
+       "liturgia",
+       "liturgy"
+      ],
+      "subtopics": []
+     }
+    ]
+   },
+   {
+    "id": "hymnology",
+    "name": {
+     "pt-BR": "Hinologia",
+     "en": "Hymnology",
+     "es": "Himnología",
+     "it": "Innologia"
+    },
+    "summary": {
+     "pt-BR": "Os cânticos da Igreja ao longo dos séculos.",
+     "en": "The Church's songs through the centuries.",
+     "es": "Los cantos de la Iglesia a lo largo de los siglos.",
+     "it": "I canti della Chiesa nel corso dei secoli."
+    },
+    "order": 3,
+    "minLevel": 1,
+    "prerequisites": [],
+    "topics": [
+     {
+      "id": "psalms-hymns-songs",
+      "name": {
+       "pt-BR": "Salmos, hinos e cânticos espirituais",
+       "en": "Psalms, hymns and spiritual songs",
+       "es": "Salmos, himnos y cánticos espirituales",
+       "it": "Salmi, inni e cantici spirituali"
+      },
+      "minLevel": 1,
+      "verses": [
+       "EPH.5.19",
+       "COL.3.16"
+      ],
+      "keywords": [
+       "hinos",
+       "hymns"
+      ],
+      "subtopics": []
+     }
+    ]
+   },
+   {
+    "id": "pastoral-counseling",
+    "name": {
+     "pt-BR": "Aconselhamento pastoral",
+     "en": "Pastoral counseling",
+     "es": "Consejería pastoral",
+     "it": "Consulenza pastorale"
+    },
+    "summary": {
+     "pt-BR": "Cuidar de pessoas com a Palavra e com limites claros.",
+     "en": "Caring for people with the Word and clear boundaries.",
+     "es": "Cuidar de las personas con la Palabra y límites claros.",
+     "it": "Prendersi cura delle persone con la Parola e confini chiari."
+    },
+    "order": 4,
+    "minLevel": 1,
+    "prerequisites": [],
+    "topics": [
+     {
+      "id": "counseling-principles",
+      "name": {
+       "pt-BR": "Princípios do aconselhamento",
+       "en": "Counseling principles",
+       "es": "Principios de la consejería",
+       "it": "Principi della consulenza"
+      },
+      "minLevel": 2,
+      "verses": [
+       "GAL.6.1",
+       "PRO.11.14"
+      ],
+      "keywords": [
+       "aconselhar",
+       "counsel"
+      ],
+      "subtopics": []
+     },
+     {
+      "id": "when-to-refer",
+      "name": {
+       "pt-BR": "Quando encaminhar",
+       "en": "When to refer",
+       "es": "Cuándo derivar",
+       "it": "Quando indirizzare"
+      },
+      "minLevel": 2,
+      "verses": [
+       "PRO.15.22"
+      ],
+      "keywords": [
+       "encaminhar",
+       "referral"
+      ],
+      "subtopics": []
+     }
+    ]
+   },
+   {
+    "id": "missiology",
+    "name": {
+     "pt-BR": "Missiologia",
+     "en": "Missiology",
+     "es": "Misionología",
+     "it": "Missiologia"
+    },
+    "summary": {
+     "pt-BR": "A missão de Deus e o chamado da Igreja.",
+     "en": "God's mission and the calling of the Church.",
+     "es": "La misión de Dios y el llamado de la Iglesia.",
+     "it": "La missione di Dio e la chiamata della Chiesa."
+    },
+    "order": 5,
+    "minLevel": 1,
+    "prerequisites": [],
+    "topics": [
+     {
+      "id": "mission-in-bible",
+      "name": {
+       "pt-BR": "A missão na Bíblia",
+       "en": "Mission in the Bible",
+       "es": "La misión en la Biblia",
+       "it": "La missione nella Bibbia"
+      },
+      "minLevel": 1,
+      "verses": [
+       "GEN.12.3",
+       "MAT.28.19",
+       "ACT.1.8"
+      ],
+      "keywords": [
+       "missão",
+       "mission"
+      ],
+      "subtopics": []
+     },
+     {
+      "id": "cross-cultural-mission",
+      "name": {
+       "pt-BR": "Missões transculturais",
+       "en": "Cross-cultural missions",
+       "es": "Misiones transculturales",
+       "it": "Missioni interculturali"
+      },
+      "minLevel": 2,
+      "verses": [
+       "ACT.17.22",
+       "1CO.9.22"
+      ],
+      "keywords": [
+       "cultura",
+       "culture"
+      ],
+      "subtopics": []
+     }
+    ]
+   },
+   {
+    "id": "evangelism",
+    "name": {
+     "pt-BR": "Evangelismo",
+     "en": "Evangelism",
+     "es": "Evangelismo",
+     "it": "Evangelizzazione"
+    },
+    "summary": {
+     "pt-BR": "Como compartilhar o evangelho.",
+     "en": "How to share the gospel.",
+     "es": "Cómo compartir el evangelio.",
+     "it": "Come condividere il vangelo."
+    },
+    "order": 6,
+    "minLevel": 1,
+    "prerequisites": [],
+    "topics": [
+     {
+      "id": "sharing-gospel",
+      "name": {
+       "pt-BR": "Compartilhar o evangelho",
+       "en": "Sharing the gospel",
+       "es": "Compartir el evangelio",
+       "it": "Condividere il vangelo"
+      },
+      "minLevel": 1,
+      "verses": [
+       "ROM.10.14",
+       "1PE.3.15"
+      ],
+      "keywords": [
+       "evangelho",
+       "gospel"
+      ],
+      "subtopics": []
+     }
+    ]
+   },
+   {
+    "id": "christian-education",
+    "name": {
+     "pt-BR": "Educação Cristã e Escola Dominical",
+     "en": "Christian Education and Sunday School",
+     "es": "Educación Cristiana y Escuela Dominical",
+     "it": "Educazione cristiana e Scuola domenicale"
+    },
+    "summary": {
+     "pt-BR": "Ensinar a Bíblia a cada idade.",
+     "en": "Teaching the Bible to every age.",
+     "es": "Enseñar la Biblia a cada edad.",
+     "it": "Insegnare la Bibbia a ogni età."
+    },
+    "order": 7,
+    "minLevel": 1,
+    "prerequisites": [],
+    "topics": [
+     {
+      "id": "lesson-planning",
+      "name": {
+       "pt-BR": "Planejamento de aula",
+       "en": "Lesson planning",
+       "es": "Planificación de la clase",
+       "it": "Pianificazione della lezione"
+      },
+      "minLevel": 1,
+      "verses": [
+       "DEU.6.7",
+       "2TI.2.2"
+      ],
+      "keywords": [
+       "EBD",
+       "aula",
+       "lesson"
+      ],
+      "subtopics": []
+     },
+     {
+      "id": "teaching-by-age",
+      "name": {
+       "pt-BR": "Ensinar por faixa etária",
+       "en": "Teaching by age group",
+       "es": "Enseñar por grupo de edad",
+       "it": "Insegnare per fascia d'età"
+      },
+      "minLevel": 1,
+      "verses": [
+       "PRO.22.6",
+       "MRK.10.14"
+      ],
+      "keywords": [
+       "crianças",
+       "jovens",
+       "children"
+      ],
+      "subtopics": []
+     }
+    ]
+   },
+   {
+    "id": "discipleship",
+    "name": {
+     "pt-BR": "Discipulado",
+     "en": "Discipleship",
+     "es": "Discipulado",
+     "it": "Discepolato"
+    },
+    "summary": {
+     "pt-BR": "Fazer discípulos e crescer em Cristo.",
+     "en": "Making disciples and growing in Christ.",
+     "es": "Hacer discípulos y crecer en Cristo.",
+     "it": "Fare discepoli e crescere in Cristo."
+    },
+    "order": 8,
+    "minLevel": 1,
+    "prerequisites": [],
+    "topics": [
+     {
+      "id": "making-disciples",
+      "name": {
+       "pt-BR": "Fazer discípulos",
+       "en": "Making disciples",
+       "es": "Hacer discípulos",
+       "it": "Fare discepoli"
+      },
+      "minLevel": 1,
+      "verses": [
+       "MAT.28.19",
+       "2TI.2.2"
+      ],
+      "keywords": [
+       "discípulo",
+       "disciple"
+      ],
+      "subtopics": []
+     }
+    ]
+   },
+   {
+    "id": "christian-leadership",
+    "name": {
+     "pt-BR": "Liderança cristã",
+     "en": "Christian leadership",
+     "es": "Liderazgo cristiano",
+     "it": "Leadership cristiana"
+    },
+    "summary": {
+     "pt-BR": "Liderar como servo.",
+     "en": "Leading as a servant.",
+     "es": "Liderar como siervo.",
+     "it": "Guidare da servo."
+    },
+    "order": 9,
+    "minLevel": 1,
+    "prerequisites": [],
+    "topics": [
+     {
+      "id": "servant-leadership",
+      "name": {
+       "pt-BR": "Liderança serva",
+       "en": "Servant leadership",
+       "es": "Liderazgo de siervo",
+       "it": "Leadership di servizio"
+      },
+      "minLevel": 2,
+      "verses": [
+       "MRK.10.43",
+       "JHN.13.14"
+      ],
+      "keywords": [
+       "servo",
+       "servant"
+      ],
+      "subtopics": []
+     }
+    ]
+   },
+   {
+    "id": "church-administration",
+    "name": {
+     "pt-BR": "Administração eclesiástica",
+     "en": "Church administration",
+     "es": "Administración eclesiástica",
+     "it": "Amministrazione ecclesiastica"
+    },
+    "summary": {
+     "pt-BR": "Cuidar da casa com ordem e transparência.",
+     "en": "Caring for the house with order and transparency.",
+     "es": "Cuidar la casa con orden y transparencia.",
+     "it": "Prendersi cura della casa con ordine e trasparenza."
+    },
+    "order": 10,
+    "minLevel": 1,
+    "prerequisites": [],
+    "topics": [
+     {
+      "id": "church-finances-order",
+      "name": {
+       "pt-BR": "Finanças e ordem",
+       "en": "Finances and order",
+       "es": "Finanzas y orden",
+       "it": "Finanze e ordine"
+      },
+      "minLevel": 2,
+      "verses": [
+       "1CO.14.40",
+       "2CO.8.20"
+      ],
+      "keywords": [
+       "finanças",
+       "finances"
+      ],
+      "subtopics": []
+     }
+    ]
+   },
+   {
+    "id": "christian-ethics",
+    "name": {
+     "pt-BR": "Ética cristã",
+     "en": "Christian ethics",
+     "es": "Ética cristiana",
+     "it": "Etica cristiana"
+    },
+    "summary": {
+     "pt-BR": "Viver e decidir à luz da Palavra.",
+     "en": "Living and deciding in the light of the Word.",
+     "es": "Vivir y decidir a la luz de la Palabra.",
+     "it": "Vivere e decidere alla luce della Parola."
+    },
+    "order": 11,
+    "minLevel": 1,
+    "prerequisites": [],
+    "topics": [
+     {
+      "id": "personal-ethics",
+      "name": {
+       "pt-BR": "Ética pessoal",
+       "en": "Personal ethics",
+       "es": "Ética personal",
+       "it": "Etica personale"
+      },
+      "minLevel": 1,
+      "verses": [
+       "MIC.6.8",
+       "ROM.12.2"
+      ],
+      "keywords": [
+       "caráter",
+       "character"
+      ],
+      "subtopics": []
+     },
+     {
+      "id": "social-ethics",
+      "name": {
+       "pt-BR": "Ética social",
+       "en": "Social ethics",
+       "es": "Ética social",
+       "it": "Etica sociale"
+      },
+      "minLevel": 2,
+      "verses": [
+       "MIC.6.8",
+       "MAT.25.40"
+      ],
+      "keywords": [
+       "justiça",
+       "justice"
+      ],
+      "subtopics": []
+     },
+     {
+      "id": "bioethics",
+      "name": {
+       "pt-BR": "Bioética",
+       "en": "Bioethics",
+       "es": "Bioética",
+       "it": "Bioetica"
+      },
+      "minLevel": 3,
+      "verses": [
+       "PSA.139.13",
+       "GEN.9.6"
+      ],
+      "keywords": [
+       "vida",
+       "life"
+      ],
+      "subtopics": []
+     }
+    ]
+   },
+   {
+    "id": "theology-of-family",
+    "name": {
+     "pt-BR": "Teologia da Família",
+     "en": "Theology of the Family",
+     "es": "Teología de la Familia",
+     "it": "Teologia della famiglia"
+    },
+    "summary": {
+     "pt-BR": "Casamento, filhos e lar à luz da Escritura.",
+     "en": "Marriage, children and home in light of Scripture.",
+     "es": "Matrimonio, hijos y hogar a la luz de la Escritura.",
+     "it": "Matrimonio, figli e casa alla luce della Scrittura."
+    },
+    "order": 12,
+    "minLevel": 1,
+    "prerequisites": [],
+    "topics": [
+     {
+      "id": "marriage",
+      "name": {
+       "pt-BR": "Casamento",
+       "en": "Marriage",
+       "es": "Matrimonio",
+       "it": "Matrimonio"
+      },
+      "minLevel": 1,
+      "verses": [
+       "GEN.2.24",
+       "EPH.5.22",
+       "MAT.19.6"
+      ],
+      "keywords": [
+       "casamento",
+       "marriage"
+      ],
+      "subtopics": []
+     },
+     {
+      "id": "parenting",
+      "name": {
+       "pt-BR": "Criação de filhos",
+       "en": "Raising children",
+       "es": "Crianza de los hijos",
+       "it": "Educazione dei figli"
+      },
+      "minLevel": 1,
+      "verses": [
+       "EPH.6.4",
+       "PRO.22.6",
+       "DEU.6.7"
+      ],
+      "keywords": [
+       "filhos",
+       "children"
+      ],
+      "subtopics": []
+     }
+    ]
+   },
+   {
+    "id": "spirituality",
+    "name": {
+     "pt-BR": "Espiritualidade e disciplinas espirituais",
+     "en": "Spirituality and spiritual disciplines",
+     "es": "Espiritualidad y disciplinas espirituales",
+     "it": "Spiritualità e discipline spirituali"
+    },
+    "summary": {
+     "pt-BR": "Oração, jejum e meditação na Palavra.",
+     "en": "Prayer, fasting and meditation on the Word.",
+     "es": "Oración, ayuno y meditación en la Palabra.",
+     "it": "Preghiera, digiuno e meditazione sulla Parola."
+    },
+    "order": 13,
+    "minLevel": 1,
+    "prerequisites": [],
+    "topics": [
+     {
+      "id": "prayer",
+      "name": {
+       "pt-BR": "Oração",
+       "en": "Prayer",
+       "es": "Oración",
+       "it": "Preghiera"
+      },
+      "minLevel": 1,
+      "verses": [
+       "MAT.6.9",
+       "LUK.11.1",
+       "1TH.5.17"
+      ],
+      "keywords": [
+       "pai-nosso",
+       "Lord's Prayer"
+      ],
+      "subtopics": []
+     },
+     {
+      "id": "fasting",
+      "name": {
+       "pt-BR": "Jejum",
+       "en": "Fasting",
+       "es": "Ayuno",
+       "it": "Digiuno"
+      },
+      "minLevel": 1,
+      "verses": [
+       "MAT.6.16",
+       "ISA.58.6"
+      ],
+      "keywords": [
+       "jejum",
+       "fasting"
+      ],
+      "subtopics": []
+     },
+     {
+      "id": "meditation",
+      "name": {
+       "pt-BR": "Meditação na Palavra",
+       "en": "Meditation on the Word",
+       "es": "Meditación en la Palabra",
+       "it": "Meditazione sulla Parola"
+      },
+      "minLevel": 1,
+      "verses": [
+       "PSA.1.2",
+       "JOS.1.8"
+      ],
+      "keywords": [
+       "meditar",
+       "meditate"
+      ],
+      "subtopics": []
+     }
+    ]
+   },
+   {
+    "id": "stewardship",
+    "name": {
+     "pt-BR": "Mordomia cristã",
+     "en": "Christian stewardship",
+     "es": "Mayordomía cristiana",
+     "it": "Amministrazione cristiana"
+    },
+    "summary": {
+     "pt-BR": "Tempo, talentos e bens a serviço de Deus.",
+     "en": "Time, talents and possessions in God's service.",
+     "es": "Tiempo, talentos y bienes al servicio de Dios.",
+     "it": "Tempo, talenti e beni al servizio di Dio."
+    },
+    "order": 14,
+    "minLevel": 1,
+    "prerequisites": [],
+    "topics": [
+     {
+      "id": "tithes-offerings",
+      "name": {
+       "pt-BR": "Dízimos e ofertas",
+       "en": "Tithes and offerings",
+       "es": "Diezmos y ofrendas",
+       "it": "Decime e offerte"
+      },
+      "minLevel": 1,
+      "verses": [
+       "MAL.3.10",
+       "2CO.9.7"
+      ],
+      "keywords": [
+       "dízimo",
+       "tithe"
+      ],
+      "subtopics": []
+     }
+    ]
+   }
+  ]
+ }
+}

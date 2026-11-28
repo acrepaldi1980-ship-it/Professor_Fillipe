@@ -1,0 +1,44 @@
+@group C | Teologia Histórica e História da Igreja | Historical Theology and Church History | Teología Histórica e Historia de la Iglesia | Teologia storica e Storia della Chiesa
+# early-church | Igreja Primitiva | The Early Church | La Iglesia Primitiva | La Chiesa primitiva | Dos apóstolos aos grandes concílios. | From the apostles to the great councils. | De los apóstoles a los grandes concilios. | Dagli apostoli ai grandi concili. | 1 |
+- apostolic-fathers | Pais Apostólicos | Apostolic Fathers | Padres Apostólicos | Padri apostolici | 2 | ACT.2.42; 2TI.2.2 | Clemente, Inácio, Policarpo, Didaquê, Didache
+- apologists | Apologistas | Apologists | Apologistas | Apologisti | 2 | 1PE.3.15; ACT.17.22 | Justino, Tertuliano, Justin Martyr
+- patristics-east | Patrística oriental | Eastern patristics | Patrística oriental | Patristica orientale | 3 | JHN.1.1; 2PE.1.4 | Atanásio, Capadócios, Atanasio
+- patristics-west | Patrística ocidental | Western patristics | Patrística occidental | Patristica occidentale | 3 | ROM.5.12; JHN.6.44 | Agostinho, Jerônimo, Augustine
+- ecumenical-councils | Concílios ecumênicos | Ecumenical councils | Concilios ecuménicos | Concili ecumenici | 2 | ACT.15.6; MAT.18.20 | Niceia, Calcedônia, Efeso, Nicaea
+- creeds | Credos: Apostólico, Niceno, Atanasiano e Calcedônia | Creeds: Apostles', Nicene, Athanasian and Chalcedonian | Credos: Apostólico, Niceno, Atanasiano y Calcedonia | Credi: Apostolico, Niceno, Atanasiano e Calcedonese | 1 | 1CO.15.3; 1TI.3.16; DEU.6.4 | credo, creed
+# medieval-church | Igreja Medieval e Escolástica | Medieval Church and Scholasticism | Iglesia Medieval y Escolástica | Chiesa medievale e Scolastica | Mil anos entre a Antiguidade e a Reforma. | A thousand years between Antiquity and the Reformation. | Mil años entre la Antigüedad y la Reforma. | Mille anni tra l'Antichità e la Riforma. | 2 | early-church
+- medieval-papacy-monasticism | Papado e monasticismo | Papacy and monasticism | Papado y monacato | Papato e monachesimo | 2 | MAT.16.18; 1CO.7.32 | papado, monges, monasticism
+- scholasticism | Escolástica: Anselmo e Tomás de Aquino | Scholasticism: Anselm and Thomas Aquinas | Escolástica: Anselmo y Tomás de Aquino | Scolastica: Anselmo e Tommaso d'Aquino | 3 | ROM.1.20; HEB.11.1 | Anselmo, Tomás, Aquinas
+- pre-reformers | Pré-reformadores | Pre-Reformers | Prerreformadores | Pre-riformatori | 2 | ROM.1.17; 2TI.3.16 | Wycliffe, Hus, Waldenses
+# reformation | Reforma | The Reformation | La Reforma | La Riforma | O século XVI e as quatro grandes correntes. | The sixteenth century and its four great streams. | El siglo XVI y sus cuatro grandes corrientes. | Il Cinquecento e le sue quattro grandi correnti. | 1 | medieval-church
+- lutheran-reformation | Reforma luterana | Lutheran Reformation | Reforma luterana | Riforma luterana | 1 | ROM.1.17; EPH.2.8 | Lutero, 95 teses, Luther
+- reformed-reformation | Reforma reformada (Zuínglio e Calvino) | Reformed Reformation (Zwingli and Calvin) | Reforma reformada (Zuinglio y Calvino) | Riforma riformata (Zwingli e Calvino) | 2 | ROM.9.16; EPH.1.4 | Calvino, Zuínglio, Calvin
+- anabaptist-reformation | Reforma anabatista | Anabaptist Reformation | Reforma anabaptista | Riforma anabattista | 2 | ACT.2.38; MAT.28.19 | anabatistas, Menno, Anabaptist
+- anglican-reformation | Reforma anglicana | Anglican Reformation | Reforma anglicana | Riforma anglicana | 2 | 1TI.2.5 | Cranmer, anglicana, Anglican
+- counter-reformation | Contrarreforma | Counter-Reformation | Contrarreforma | Controriforma | 2 | MAT.16.18 | Trento, jesuítas, Trent
+# confessions | Confissões de Fé | Confessions of Faith | Confesiones de Fe | Confessioni di fede | As grandes confissões protestantes. | The great Protestant confessions. | Las grandes confesiones protestantes. | Le grandi confessioni protestanti. | 2 | reformation
+- augsburg-confession | Confissão de Augsburgo | Augsburg Confession | Confesión de Augsburgo | Confessione di Augusta | 2 | ROM.3.28 | luterana, Augsburgo, Augsburg
+- heidelberg-catechism | Catecismo de Heidelberg | Heidelberg Catechism | Catecismo de Heidelberg | Catechismo di Heidelberg | 2 | ROM.7.24 | catecismo, Heidelberg
+- westminster-confession | Confissão de Westminster | Westminster Confession | Confesión de Westminster | Confessione di Westminster | 2 | 2TI.3.16 | Westminster, presbiteriana, Presbyterian
+- baptist-confession-1689 | Confissão Batista de 1689 | Baptist Confession of 1689 | Confesión Bautista de 1689 | Confessione battista del 1689 | 2 | ACT.8.38 | batistas, 1689, Baptist
+# puritanism-pietism | Puritanismo e Pietismo | Puritanism and Pietism | Puritanismo y Pietismo | Puritanesimo e Pietismo | Santidade e vida do coração depois da Reforma. | Holiness and heart religion after the Reformation. | Santidad y vida del corazón tras la Reforma. | Santità e vita del cuore dopo la Riforma. | 2 | reformation
+- puritans | Puritanismo | Puritanism | Puritanismo | Puritanesimo | 2 | 1PE.1.16; ROM.12.1 | puritanos, Owen, Bunyan
+- pietism | Pietismo | Pietism | Pietismo | Pietismo | 2 | ROM.8.16; GAL.2.20 | Spener, Francke, Zinzendorf
+# methodism-holiness | Metodismo e Movimento de Santidade | Methodism and the Holiness Movement | Metodismo y Movimiento de Santidad | Metodismo e Movimento di santità | Wesley e a busca da santidade. | Wesley and the pursuit of holiness. | Wesley y la búsqueda de la santidad. | Wesley e la ricerca della santità. | 2 | puritanism-pietism
+- wesley-methodism | João Wesley e o metodismo | John Wesley and Methodism | Juan Wesley y el metodismo | Giovanni Wesley e il metodismo | 2 | 1TH.5.23; HEB.12.14 | Wesley, metodismo, Methodist
+- holiness-movement | Movimento de Santidade | Holiness Movement | Movimiento de Santidad | Movimento di santità | 2 | 1TH.4.3 | santidade, Palmer, Holiness
+# revivals | Grandes Avivamentos | Great Awakenings | Grandes Avivamientos | Grandi risvegli | Despertamentos que moldaram o cristianismo moderno. | Awakenings that shaped modern Christianity. | Despertares que moldearon el cristianismo moderno. | Risvegli che hanno plasmato il cristianesimo moderno. | 1 | methodism-holiness
+- first-great-awakening | Primeiro Grande Avivamento | First Great Awakening | Primer Gran Avivamiento | Primo grande risveglio | 2 | JOL.2.28 | Edwards, Whitefield
+- second-great-awakening | Segundo Grande Avivamento | Second Great Awakening | Segundo Gran Avivamiento | Secondo grande risveglio | 2 | ACT.2.17 | Finney, Cane Ridge
+- welsh-revival | Avivamento de Gales | Welsh Revival | Avivamiento de Gales | Risveglio gallese | 2 | JOL.2.28 | Evan Roberts, 1904
+# pentecostal-movement | Movimento Pentecostal | Pentecostal Movement | Movimiento Pentecostal | Movimento pentecostale | Do início em Topeka e Azusa ao Brasil. | From its beginnings in Topeka and Azusa to Brazil. | De sus comienzos en Topeka y Azusa hasta Brasil. | Dagli inizi a Topeka e Azusa fino al Brasile. | 1 | revivals
+- topeka-1901 | Topeka (1901) | Topeka (1901) | Topeka (1901) | Topeka (1901) | 2 | ACT.2.4 | Parham, Topeka
+- azusa-street | Rua Azusa (1906) | Azusa Street (1906) | Calle Azusa (1906) | Azusa Street (1906) | 2 | ACT.2.4; ACT.2.17 | Seymour, Azusa
+- pentecostalism-brazil | Pentecostalismo no Brasil | Pentecostalism in Brazil | Pentecostalismo en Brasil | Pentecostalismo in Brasile | 1 | ACT.1.8 | Vingren, Berg, Assembleia de Deus, Assemblies of God
+# charismatic-movement | Movimento Carismático | Charismatic Movement | Movimiento Carismático | Movimento carismatico | O derramamento do Espírito nas igrejas históricas. | The outpouring of the Spirit in historic churches. | La efusión del Espíritu en las iglesias históricas. | L'effusione dello Spirito nelle chiese storiche. | 2 | pentecostal-movement
+- charismatic-renewal | Renovação carismática | Charismatic renewal | Renovación carismática | Rinnovamento carismatico | 2 | 1CO.12.1 | carismáticos, 1960, renewal
+- third-wave | Terceira onda | Third Wave | Tercera ola | Terza ondata | 3 | ACT.1.8 | Wimber, third wave
+# heresies-history | Heresias através da História | Heresies Through History | Herejías a lo largo de la Historia | Eresie nella storia | Os desvios que ajudaram a Igreja a formular a fé. | The deviations that helped the Church formulate the faith. | Las desviaciones que ayudaron a la Iglesia a formular la fe. | Le deviazioni che hanno aiutato la Chiesa a formulare la fede. | 2 | early-church
+- gnosticism | Gnosticismo | Gnosticism | Gnosticismo | Gnosticismo | 2 | 1JN.4.1; COL.2.8 | gnose, gnosticism
+- montanism-donatism | Montanismo e donatismo | Montanism and Donatism | Montanismo y donatismo | Montanismo e donatismo | 3 | 1TH.5.21 | Montano, Donato
+- pelagianism | Pelagianismo | Pelagianism | Pelagianismo | Pelagianesimo | 3 | ROM.5.12; EPH.2.1 | Pelágio, Agostinho

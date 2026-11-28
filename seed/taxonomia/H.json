@@ -1,0 +1,461 @@
+{
+ "version": "2026-11-28",
+ "group": {
+  "id": "H",
+  "name": {
+   "pt-BR": "Teologia Pentecostal e Carismática",
+   "en": "Pentecostal and Charismatic Theology",
+   "es": "Teología Pentecostal y Carismática",
+   "it": "Teologia pentecostale e carismatica"
+  },
+  "subjects": [
+   {
+    "id": "classic-pentecostal-doctrine",
+    "name": {
+     "pt-BR": "Doutrina pentecostal clássica",
+     "en": "Classic Pentecostal doctrine",
+     "es": "Doctrina pentecostal clásica",
+     "it": "Dottrina pentecostale classica"
+    },
+    "summary": {
+     "pt-BR": "As quatro grandes verdades: Salvador, Santificador, Batizador e Rei que vem.",
+     "en": "The great truths: Savior, Sanctifier, Baptizer and coming King.",
+     "es": "Las grandes verdades: Salvador, Santificador, Bautizador y Rey que viene.",
+     "it": "Le grandi verità: Salvatore, Santificatore, Battezzatore e Re veniente."
+    },
+    "order": 1,
+    "minLevel": 1,
+    "prerequisites": [
+     "pneumatology"
+    ],
+    "topics": [
+     {
+      "id": "pent-baptism-subsequent",
+      "name": {
+       "pt-BR": "Batismo no Espírito como experiência subsequente",
+       "en": "Spirit baptism as a subsequent experience",
+       "es": "Bautismo en el Espíritu como experiencia subsiguiente",
+       "it": "Battesimo nello Spirito come esperienza successiva"
+      },
+      "minLevel": 2,
+      "verses": [
+       "ACT.1.8",
+       "ACT.8.15",
+       "ACT.19.2"
+      ],
+      "keywords": [
+       "subsequência",
+       "subsequent"
+      ],
+      "subtopics": []
+     },
+     {
+      "id": "pent-initial-evidence",
+      "name": {
+       "pt-BR": "Evidência inicial",
+       "en": "Initial evidence",
+       "es": "Evidencia inicial",
+       "it": "Prova iniziale"
+      },
+      "minLevel": 3,
+      "verses": [
+       "ACT.2.4",
+       "ACT.10.46",
+       "ACT.19.6"
+      ],
+      "keywords": [
+       "línguas",
+       "evidência",
+       "evidence"
+      ],
+      "subtopics": []
+     },
+     {
+      "id": "pent-fourfold-gospel",
+      "name": {
+       "pt-BR": "O evangelho quádruplo",
+       "en": "The fourfold gospel",
+       "es": "El evangelio cuádruple",
+       "it": "Il vangelo quadruplice"
+      },
+      "minLevel": 2,
+      "verses": [
+       "JHN.3.16",
+       "HEB.13.12",
+       "ACT.1.5",
+       "1TH.4.16"
+      ],
+      "keywords": [
+       "quádruplo",
+       "fourfold"
+      ],
+      "subtopics": []
+     }
+    ]
+   },
+   {
+    "id": "pentecostal-gifts-ministries",
+    "name": {
+     "pt-BR": "Dons e ministérios",
+     "en": "Gifts and ministries",
+     "es": "Dones y ministerios",
+     "it": "Doni e ministeri"
+    },
+    "summary": {
+     "pt-BR": "Como os dons operam na Igreja local.",
+     "en": "How the gifts operate in the local church.",
+     "es": "Cómo operan los dones en la iglesia local.",
+     "it": "Come operano i doni nella chiesa locale."
+    },
+    "order": 2,
+    "minLevel": 2,
+    "prerequisites": [
+     "classic-pentecostal-doctrine"
+    ],
+    "topics": [
+     {
+      "id": "pent-nine-gifts",
+      "name": {
+       "pt-BR": "Os nove dons de 1 Coríntios 12",
+       "en": "The nine gifts of 1 Corinthians 12",
+       "es": "Los nueve dones de 1 Corintios 12",
+       "it": "I nove doni di 1 Corinzi 12"
+      },
+      "minLevel": 2,
+      "verses": [
+       "1CO.12.8",
+       "1CO.12.10"
+      ],
+      "keywords": [
+       "dons",
+       "gifts"
+      ],
+      "subtopics": []
+     },
+     {
+      "id": "pent-order-gifts",
+      "name": {
+       "pt-BR": "Ordem no uso dos dons",
+       "en": "Order in the use of gifts",
+       "es": "Orden en el uso de los dones",
+       "it": "Ordine nell'uso dei doni"
+      },
+      "minLevel": 2,
+      "verses": [
+       "1CO.14.26",
+       "1CO.14.40"
+      ],
+      "keywords": [
+       "ordem",
+       "order"
+      ],
+      "subtopics": []
+     }
+    ]
+   },
+   {
+    "id": "divine-healing",
+    "name": {
+     "pt-BR": "Cura divina",
+     "en": "Divine healing",
+     "es": "Sanidad divina",
+     "it": "Guarigione divina"
+    },
+    "summary": {
+     "pt-BR": "A cura na Bíblia, na história e na prática.",
+     "en": "Healing in the Bible, in history and in practice.",
+     "es": "La sanidad en la Biblia, en la historia y en la práctica.",
+     "it": "La guarigione nella Bibbia, nella storia e nella pratica."
+    },
+    "order": 3,
+    "minLevel": 2,
+    "prerequisites": [
+     "classic-pentecostal-doctrine"
+    ],
+    "topics": [
+     {
+      "id": "healing-in-atonement",
+      "name": {
+       "pt-BR": "Cura e expiação",
+       "en": "Healing and the atonement",
+       "es": "Sanidad y expiación",
+       "it": "Guarigione ed espiazione"
+      },
+      "minLevel": 3,
+      "verses": [
+       "ISA.53.4",
+       "1PE.2.24",
+       "MAT.8.17"
+      ],
+      "keywords": [
+       "expiação",
+       "atonement"
+      ],
+      "subtopics": []
+     },
+     {
+      "id": "healing-practice",
+      "name": {
+       "pt-BR": "Oração pelos enfermos",
+       "en": "Praying for the sick",
+       "es": "Oración por los enfermos",
+       "it": "Preghiera per i malati"
+      },
+      "minLevel": 2,
+      "verses": [
+       "JAS.5.14",
+       "MRK.16.18"
+      ],
+      "keywords": [
+       "ungir",
+       "anoint"
+      ],
+      "subtopics": []
+     }
+    ]
+   },
+   {
+    "id": "holiness-spirit-life",
+    "name": {
+     "pt-BR": "Santificação e vida no Espírito",
+     "en": "Sanctification and life in the Spirit",
+     "es": "Santificación y vida en el Espíritu",
+     "it": "Santificazione e vita nello Spirito"
+    },
+    "summary": {
+     "pt-BR": "A vida santa como obra do Espírito.",
+     "en": "The holy life as the work of the Spirit.",
+     "es": "La vida santa como obra del Espíritu.",
+     "it": "La vita santa come opera dello Spirito."
+    },
+    "order": 4,
+    "minLevel": 1,
+    "prerequisites": [
+     "classic-pentecostal-doctrine"
+    ],
+    "topics": [
+     {
+      "id": "life-in-spirit",
+      "name": {
+       "pt-BR": "Andar no Espírito",
+       "en": "Walking in the Spirit",
+       "es": "Andar en el Espíritu",
+       "it": "Camminare nello Spirito"
+      },
+      "minLevel": 1,
+      "verses": [
+       "GAL.5.16",
+       "ROM.8.4"
+      ],
+      "keywords": [
+       "andar",
+       "walk"
+      ],
+      "subtopics": []
+     }
+    ]
+   },
+   {
+    "id": "pentecostal-worship",
+    "name": {
+     "pt-BR": "Culto pentecostal",
+     "en": "Pentecostal worship",
+     "es": "Culto pentecostal",
+     "it": "Culto pentecostale"
+    },
+    "summary": {
+     "pt-BR": "Como o povo pentecostal adora.",
+     "en": "How Pentecostal people worship.",
+     "es": "Cómo adora el pueblo pentecostal.",
+     "it": "Come adora il popolo pentecostale."
+    },
+    "order": 5,
+    "minLevel": 1,
+    "prerequisites": [
+     "classic-pentecostal-doctrine"
+    ],
+    "topics": [
+     {
+      "id": "pent-worship-practice",
+      "name": {
+       "pt-BR": "Louvor, oração e dons no culto",
+       "en": "Praise, prayer and gifts in worship",
+       "es": "Alabanza, oración y dones en el culto",
+       "it": "Lode, preghiera e doni nel culto"
+      },
+      "minLevel": 1,
+      "verses": [
+       "PSA.150.1",
+       "1CO.14.15"
+      ],
+      "keywords": [
+       "louvor",
+       "praise"
+      ],
+      "subtopics": []
+     }
+    ]
+   },
+   {
+    "id": "pentecostal-eschatology",
+    "name": {
+     "pt-BR": "Escatologia pentecostal",
+     "en": "Pentecostal eschatology",
+     "es": "Escatología pentecostal",
+     "it": "Escatologia pentecostale"
+    },
+    "summary": {
+     "pt-BR": "A esperança da volta de Cristo e a missão.",
+     "en": "The hope of Christ's return and mission.",
+     "es": "La esperanza del regreso de Cristo y la misión.",
+     "it": "La speranza del ritorno di Cristo e la missione."
+    },
+    "order": 6,
+    "minLevel": 2,
+    "prerequisites": [
+     "eschatology"
+    ],
+    "topics": [
+     {
+      "id": "pent-latter-rain",
+      "name": {
+       "pt-BR": "Chuva serôdia",
+       "en": "Latter rain",
+       "es": "Lluvia tardía",
+       "it": "Pioggia tardiva"
+      },
+      "minLevel": 3,
+      "verses": [
+       "JOL.2.23",
+       "ACT.2.17"
+      ],
+      "keywords": [
+       "chuva temporã e serôdia",
+       "latter rain"
+      ],
+      "subtopics": []
+     },
+     {
+      "id": "pent-imminence-mission",
+      "name": {
+       "pt-BR": "Iminência da volta e missão",
+       "en": "Imminence of the return and mission",
+       "es": "Inminencia del regreso y misión",
+       "it": "Imminenza del ritorno e missione"
+      },
+      "minLevel": 2,
+      "verses": [
+       "MAT.24.14",
+       "1TH.4.16"
+      ],
+      "keywords": [
+       "iminência",
+       "imminent"
+      ],
+      "subtopics": []
+     }
+    ]
+   },
+   {
+    "id": "revival-history-testimonies",
+    "name": {
+     "pt-BR": "História e testemunhos do avivamento",
+     "en": "Revival history and testimonies",
+     "es": "Historia y testimonios del avivamiento",
+     "it": "Storia e testimonianze del risveglio"
+    },
+    "summary": {
+     "pt-BR": "Vozes e fatos do avivamento pentecostal.",
+     "en": "Voices and facts of the Pentecostal revival.",
+     "es": "Voces y hechos del avivamiento pentecostal.",
+     "it": "Voci e fatti del risveglio pentecostale."
+    },
+    "order": 7,
+    "minLevel": 1,
+    "prerequisites": [
+     "pentecostal-movement"
+    ],
+    "topics": [
+     {
+      "id": "revival-testimonies",
+      "name": {
+       "pt-BR": "Testemunhos do avivamento",
+       "en": "Revival testimonies",
+       "es": "Testimonios del avivamiento",
+       "it": "Testimonianze del risveglio"
+      },
+      "minLevel": 1,
+      "verses": [
+       "ACT.2.17",
+       "JOL.2.28"
+      ],
+      "keywords": [
+       "testemunho",
+       "testimony"
+      ],
+      "subtopics": []
+     }
+    ]
+   },
+   {
+    "id": "pentecostalism-and-traditions",
+    "name": {
+     "pt-BR": "Relação com outras tradições",
+     "en": "Relationship with other traditions",
+     "es": "Relación con otras tradiciones",
+     "it": "Rapporto con le altre tradizioni"
+    },
+    "summary": {
+     "pt-BR": "O diálogo com a tradição reformada, wesleyana, católica e ortodoxa.",
+     "en": "Dialogue with the Reformed, Wesleyan, Catholic and Orthodox traditions.",
+     "es": "El diálogo con la tradición reformada, wesleyana, católica y ortodoxa.",
+     "it": "Il dialogo con la tradizione riformata, wesleyana, cattolica e ortodossa."
+    },
+    "order": 8,
+    "minLevel": 2,
+    "prerequisites": [
+     "classic-pentecostal-doctrine"
+    ],
+    "topics": [
+     {
+      "id": "pent-reformed-dialogue",
+      "name": {
+       "pt-BR": "Diálogo com a tradição reformada",
+       "en": "Dialogue with the Reformed tradition",
+       "es": "Diálogo con la tradición reformada",
+       "it": "Dialogo con la tradizione riformata"
+      },
+      "minLevel": 3,
+      "verses": [
+       "1CO.12.13"
+      ],
+      "keywords": [
+       "reformada",
+       "Reformed"
+      ],
+      "subtopics": []
+     },
+     {
+      "id": "pent-wesleyan-roots",
+      "name": {
+       "pt-BR": "Raízes wesleyanas",
+       "en": "Wesleyan roots",
+       "es": "Raíces wesleyanas",
+       "it": "Radici wesleyane"
+      },
+      "minLevel": 2,
+      "verses": [
+       "HEB.12.14"
+      ],
+      "keywords": [
+       "Wesley",
+       "santidade",
+       "holiness"
+      ],
+      "subtopics": []
+     }
+    ]
+   }
+  ]
+ }
+}

@@ -1,0 +1,973 @@
+{
+ "version": "2026-11-28",
+ "group": {
+  "id": "B",
+  "name": {
+   "pt-BR": "Teologia Bíblica",
+   "en": "Biblical Theology",
+   "es": "Teología Bíblica",
+   "it": "Teologia Biblica"
+  },
+  "subjects": [
+   {
+    "id": "ot-theology",
+    "name": {
+     "pt-BR": "Teologia do Antigo Testamento",
+     "en": "Old Testament Theology",
+     "es": "Teología del Antiguo Testamento",
+     "it": "Teologia dell'Antico Testamento"
+    },
+    "summary": {
+     "pt-BR": "Os grandes temas do AT e como a história de Israel revela Deus.",
+     "en": "The great themes of the OT and how Israel's story reveals God.",
+     "es": "Los grandes temas del AT y cómo la historia de Israel revela a Dios.",
+     "it": "I grandi temi dell'AT e come la storia di Israele rivela Dio."
+    },
+    "order": 1,
+    "minLevel": 1,
+    "prerequisites": [],
+    "topics": [
+     {
+      "id": "ot-covenants",
+      "name": {
+       "pt-BR": "Alianças do Antigo Testamento",
+       "en": "Covenants of the Old Testament",
+       "es": "Pactos del Antiguo Testamento",
+       "it": "Alleanze dell'Antico Testamento"
+      },
+      "minLevel": 2,
+      "verses": [
+       "GEN.9.9",
+       "GEN.15.18",
+       "EXO.19.5",
+       "2SA.7.12"
+      ],
+      "keywords": [
+       "aliança",
+       "Noé",
+       "Abraão",
+       "Davi",
+       "covenant"
+      ],
+      "subtopics": []
+     },
+     {
+      "id": "ot-law-torah",
+      "name": {
+       "pt-BR": "A Lei (Torá)",
+       "en": "The Law (Torah)",
+       "es": "La Ley (Torá)",
+       "it": "La Legge (Torà)"
+      },
+      "minLevel": 2,
+      "verses": [
+       "EXO.20.1",
+       "DEU.6.4",
+       "PSA.119.97"
+      ],
+      "keywords": [
+       "Torá",
+       "lei",
+       "mandamentos",
+       "Torah"
+      ],
+      "subtopics": []
+     },
+     {
+      "id": "ot-history-theology",
+      "name": {
+       "pt-BR": "Teologia da história de Israel",
+       "en": "Theology of Israel's history",
+       "es": "Teología de la historia de Israel",
+       "it": "Teologia della storia di Israele"
+      },
+      "minLevel": 2,
+      "verses": [
+       "DEU.8.2",
+       "JOS.24.2",
+       "PSA.78.1"
+      ],
+      "keywords": [
+       "história",
+       "exílio",
+       "retorno",
+       "exile"
+      ],
+      "subtopics": []
+     }
+    ]
+   },
+   {
+    "id": "nt-theology",
+    "name": {
+     "pt-BR": "Teologia do Novo Testamento",
+     "en": "New Testament Theology",
+     "es": "Teología del Nuevo Testamento",
+     "it": "Teologia del Nuovo Testamento"
+    },
+    "summary": {
+     "pt-BR": "Os grandes temas do NT: Cristo, o Reino, a Igreja e a esperança.",
+     "en": "The great themes of the NT: Christ, the Kingdom, the Church and hope.",
+     "es": "Los grandes temas del NT: Cristo, el Reino, la Iglesia y la esperanza.",
+     "it": "I grandi temi del NT: Cristo, il Regno, la Chiesa e la speranza."
+    },
+    "order": 2,
+    "minLevel": 1,
+    "prerequisites": [],
+    "topics": [
+     {
+      "id": "nt-unity-diversity",
+      "name": {
+       "pt-BR": "Unidade e diversidade do NT",
+       "en": "Unity and diversity of the NT",
+       "es": "Unidad y diversidad del NT",
+       "it": "Unità e diversità del NT"
+      },
+      "minLevel": 3,
+      "verses": [
+       "EPH.4.4",
+       "1CO.12.4"
+      ],
+      "keywords": [
+       "unidade",
+       "diversidade",
+       "unity"
+      ],
+      "subtopics": []
+     },
+     {
+      "id": "already-not-yet",
+      "name": {
+       "pt-BR": "O \"já\" e o \"ainda não\"",
+       "en": "The \"already\" and the \"not yet\"",
+       "es": "El \"ya\" y el \"todavía no\"",
+       "it": "Il \"già\" e il \"non ancora\""
+      },
+      "minLevel": 3,
+      "verses": [
+       "LUK.17.21",
+       "HEB.2.8",
+       "ROM.8.23"
+      ],
+      "keywords": [
+       "tensão escatológica",
+       "inaugurado",
+       "inaugurated"
+      ],
+      "subtopics": []
+     }
+    ]
+   },
+   {
+    "id": "pauline-theology",
+    "name": {
+     "pt-BR": "Teologia Paulina",
+     "en": "Pauline Theology",
+     "es": "Teología Paulina",
+     "it": "Teologia paolina"
+    },
+    "summary": {
+     "pt-BR": "O pensamento do apóstolo Paulo.",
+     "en": "The thought of the apostle Paul.",
+     "es": "El pensamiento del apóstol Pablo.",
+     "it": "Il pensiero dell'apostolo Paolo."
+    },
+    "order": 3,
+    "minLevel": 3,
+    "prerequisites": [
+     "nt-theology"
+    ],
+    "topics": [
+     {
+      "id": "paul-gospel",
+      "name": {
+       "pt-BR": "O evangelho segundo Paulo",
+       "en": "The gospel according to Paul",
+       "es": "El evangelio según Pablo",
+       "it": "Il vangelo secondo Paolo"
+      },
+      "minLevel": 2,
+      "verses": [
+       "ROM.1.16",
+       "1CO.15.1",
+       "GAL.1.11"
+      ],
+      "keywords": [
+       "evangelho",
+       "Paulo",
+       "gospel"
+      ],
+      "subtopics": []
+     },
+     {
+      "id": "paul-in-christ",
+      "name": {
+       "pt-BR": "Em Cristo",
+       "en": "In Christ",
+       "es": "En Cristo",
+       "it": "In Cristo"
+      },
+      "minLevel": 3,
+      "verses": [
+       "EPH.1.3",
+       "ROM.8.1",
+       "2CO.5.17"
+      ],
+      "keywords": [
+       "em Cristo",
+       "union"
+      ],
+      "subtopics": []
+     },
+     {
+      "id": "paul-law-faith",
+      "name": {
+       "pt-BR": "Lei e fé em Paulo",
+       "en": "Law and faith in Paul",
+       "es": "Ley y fe en Pablo",
+       "it": "Legge e fede in Paolo"
+      },
+      "minLevel": 3,
+      "verses": [
+       "ROM.3.21",
+       "GAL.3.10",
+       "ROM.10.4"
+      ],
+      "keywords": [
+       "nova perspectiva",
+       "new perspective"
+      ],
+      "subtopics": []
+     }
+    ]
+   },
+   {
+    "id": "johannine-theology",
+    "name": {
+     "pt-BR": "Teologia Joanina",
+     "en": "Johannine Theology",
+     "es": "Teología Joanina",
+     "it": "Teologia giovannea"
+    },
+    "summary": {
+     "pt-BR": "Luz, vida, amor e verdade nos escritos de João.",
+     "en": "Light, life, love and truth in John's writings.",
+     "es": "Luz, vida, amor y verdad en los escritos de Juan.",
+     "it": "Luce, vita, amore e verità negli scritti di Giovanni."
+    },
+    "order": 4,
+    "minLevel": 2,
+    "prerequisites": [
+     "nt-theology"
+    ],
+    "topics": [
+     {
+      "id": "john-logos",
+      "name": {
+       "pt-BR": "O Logos",
+       "en": "The Logos",
+       "es": "El Logos",
+       "it": "Il Logos"
+      },
+      "minLevel": 2,
+      "verses": [
+       "JHN.1.1",
+       "JHN.1.14"
+      ],
+      "keywords": [
+       "Logos",
+       "Verbo",
+       "Word"
+      ],
+      "subtopics": []
+     },
+     {
+      "id": "john-i-am",
+      "name": {
+       "pt-BR": "Os \"Eu sou\" de Jesus",
+       "en": "Jesus' \"I am\" sayings",
+       "es": "Los \"Yo soy\" de Jesús",
+       "it": "Gli \"Io sono\" di Gesù"
+      },
+      "minLevel": 1,
+      "verses": [
+       "JHN.6.35",
+       "JHN.8.12",
+       "JHN.10.11",
+       "JHN.14.6"
+      ],
+      "keywords": [
+       "eu sou",
+       "I am"
+      ],
+      "subtopics": []
+     },
+     {
+      "id": "john-love-light",
+      "name": {
+       "pt-BR": "Amor e luz em 1 João",
+       "en": "Love and light in 1 John",
+       "es": "Amor y luz en 1 Juan",
+       "it": "Amore e luce in 1 Giovanni"
+      },
+      "minLevel": 2,
+      "verses": [
+       "1JN.1.5",
+       "1JN.4.8"
+      ],
+      "keywords": [
+       "amor",
+       "luz",
+       "love"
+      ],
+      "subtopics": []
+     }
+    ]
+   },
+   {
+    "id": "petrine-theology",
+    "name": {
+     "pt-BR": "Teologia Petrina",
+     "en": "Petrine Theology",
+     "es": "Teología Petrina",
+     "it": "Teologia petrina"
+    },
+    "summary": {
+     "pt-BR": "Esperança, sofrimento e santidade em Pedro.",
+     "en": "Hope, suffering and holiness in Peter.",
+     "es": "Esperanza, sufrimiento y santidad en Pedro.",
+     "it": "Speranza, sofferenza e santità in Pietro."
+    },
+    "order": 5,
+    "minLevel": 2,
+    "prerequisites": [
+     "nt-theology"
+    ],
+    "topics": [
+     {
+      "id": "peter-hope-suffering",
+      "name": {
+       "pt-BR": "Esperança e sofrimento",
+       "en": "Hope and suffering",
+       "es": "Esperanza y sufrimiento",
+       "it": "Speranza e sofferenza"
+      },
+      "minLevel": 2,
+      "verses": [
+       "1PE.1.3",
+       "1PE.4.12"
+      ],
+      "keywords": [
+       "sofrimento",
+       "esperança",
+       "suffering"
+      ],
+      "subtopics": []
+     },
+     {
+      "id": "peter-holy-priesthood",
+      "name": {
+       "pt-BR": "Sacerdócio real",
+       "en": "Royal priesthood",
+       "es": "Sacerdocio real",
+       "it": "Sacerdozio regale"
+      },
+      "minLevel": 2,
+      "verses": [
+       "1PE.2.9",
+       "1PE.2.5"
+      ],
+      "keywords": [
+       "sacerdócio",
+       "priesthood"
+      ],
+      "subtopics": []
+     }
+    ]
+   },
+   {
+    "id": "synoptic-theology",
+    "name": {
+     "pt-BR": "Teologia dos Evangelhos Sinóticos",
+     "en": "Theology of the Synoptic Gospels",
+     "es": "Teología de los Evangelios Sinópticos",
+     "it": "Teologia dei Vangeli sinottici"
+    },
+    "summary": {
+     "pt-BR": "O retrato de Jesus em Mateus, Marcos e Lucas.",
+     "en": "The portrait of Jesus in Matthew, Mark and Luke.",
+     "es": "El retrato de Jesús en Mateo, Marcos y Lucas.",
+     "it": "Il ritratto di Gesù in Matteo, Marco e Luca."
+    },
+    "order": 6,
+    "minLevel": 2,
+    "prerequisites": [
+     "nt-theology"
+    ],
+    "topics": [
+     {
+      "id": "synoptic-problem",
+      "name": {
+       "pt-BR": "A questão sinótica",
+       "en": "The Synoptic problem",
+       "es": "La cuestión sinóptica",
+       "it": "La questione sinottica"
+      },
+      "minLevel": 3,
+      "verses": [
+       "LUK.1.1"
+      ],
+      "keywords": [
+       "fontes",
+       "Q",
+       "prioridade de Marcos",
+       "Markan priority"
+      ],
+      "subtopics": []
+     },
+     {
+      "id": "synoptic-kingdom",
+      "name": {
+       "pt-BR": "O Reino nos Sinóticos",
+       "en": "The Kingdom in the Synoptics",
+       "es": "El Reino en los Sinópticos",
+       "it": "Il Regno nei Sinottici"
+      },
+      "minLevel": 2,
+      "verses": [
+       "MRK.1.15",
+       "MAT.13.31",
+       "LUK.17.21"
+      ],
+      "keywords": [
+       "reino de Deus",
+       "kingdom"
+      ],
+      "subtopics": []
+     },
+     {
+      "id": "synoptic-portraits",
+      "name": {
+       "pt-BR": "Mateus, Marcos e Lucas: cada retrato",
+       "en": "Matthew, Mark and Luke: each portrait",
+       "es": "Mateo, Marcos y Lucas: cada retrato",
+       "it": "Matteo, Marco e Luca: ogni ritratto"
+      },
+      "minLevel": 2,
+      "verses": [
+       "MAT.1.1",
+       "MRK.1.1",
+       "LUK.1.3"
+      ],
+      "keywords": [
+       "Mateus",
+       "Marcos",
+       "Lucas",
+       "Gospels"
+      ],
+      "subtopics": []
+     }
+    ]
+   },
+   {
+    "id": "prophetic-theology",
+    "name": {
+     "pt-BR": "Teologia Profética",
+     "en": "Prophetic Theology",
+     "es": "Teología Profética",
+     "it": "Teologia profetica"
+    },
+    "summary": {
+     "pt-BR": "A mensagem dos profetas: juízo, justiça e esperança.",
+     "en": "The message of the prophets: judgment, justice and hope.",
+     "es": "El mensaje de los profetas: juicio, justicia y esperanza.",
+     "it": "Il messaggio dei profeti: giudizio, giustizia e speranza."
+    },
+    "order": 7,
+    "minLevel": 2,
+    "prerequisites": [
+     "ot-theology"
+    ],
+    "topics": [
+     {
+      "id": "prophets-role",
+      "name": {
+       "pt-BR": "O papel do profeta",
+       "en": "The role of the prophet",
+       "es": "El papel del profeta",
+       "it": "Il ruolo del profeta"
+      },
+      "minLevel": 2,
+      "verses": [
+       "DEU.18.18",
+       "AMO.3.7",
+       "JER.1.5"
+      ],
+      "keywords": [
+       "profeta",
+       "nabi",
+       "prophet"
+      ],
+      "subtopics": []
+     },
+     {
+      "id": "prophets-justice",
+      "name": {
+       "pt-BR": "Justiça social nos profetas",
+       "en": "Social justice in the prophets",
+       "es": "Justicia social en los profetas",
+       "it": "Giustizia sociale nei profeti"
+      },
+      "minLevel": 2,
+      "verses": [
+       "AMO.5.24",
+       "MIC.6.8",
+       "ISA.1.17"
+      ],
+      "keywords": [
+       "justiça",
+       "justice"
+      ],
+      "subtopics": []
+     },
+     {
+      "id": "prophets-remnant-hope",
+      "name": {
+       "pt-BR": "Remanescente e esperança",
+       "en": "Remnant and hope",
+       "es": "Remanente y esperanza",
+       "it": "Resto e speranza"
+      },
+      "minLevel": 2,
+      "verses": [
+       "ISA.10.21",
+       "JER.29.11",
+       "MIC.5.2"
+      ],
+      "keywords": [
+       "remanescente",
+       "remnant"
+      ],
+      "subtopics": []
+     }
+    ]
+   },
+   {
+    "id": "wisdom-theology",
+    "name": {
+     "pt-BR": "Teologia Sapiencial",
+     "en": "Wisdom Theology",
+     "es": "Teología Sapiencial",
+     "it": "Teologia sapienziale"
+    },
+    "summary": {
+     "pt-BR": "Sabedoria, sofrimento e a vida diante de Deus.",
+     "en": "Wisdom, suffering and life before God.",
+     "es": "Sabiduría, sufrimiento y la vida delante de Dios.",
+     "it": "Sapienza, sofferenza e la vita davanti a Dio."
+    },
+    "order": 8,
+    "minLevel": 2,
+    "prerequisites": [
+     "ot-theology"
+    ],
+    "topics": [
+     {
+      "id": "wisdom-fear-of-lord",
+      "name": {
+       "pt-BR": "O temor do Senhor",
+       "en": "The fear of the Lord",
+       "es": "El temor del Señor",
+       "it": "Il timore del Signore"
+      },
+      "minLevel": 1,
+      "verses": [
+       "PRO.1.7",
+       "ECC.12.13",
+       "JOB.28.28"
+      ],
+      "keywords": [
+       "temor",
+       "sabedoria",
+       "fear"
+      ],
+      "subtopics": []
+     },
+     {
+      "id": "wisdom-suffering",
+      "name": {
+       "pt-BR": "Jó e o sofrimento",
+       "en": "Job and suffering",
+       "es": "Job y el sufrimiento",
+       "it": "Giobbe e la sofferenza"
+      },
+      "minLevel": 2,
+      "verses": [
+       "JOB.1.21",
+       "JOB.42.5"
+      ],
+      "keywords": [
+       "Jó",
+       "sofrimento",
+       "Job"
+      ],
+      "subtopics": []
+     },
+     {
+      "id": "wisdom-poetry",
+      "name": {
+       "pt-BR": "Salmos e poesia hebraica",
+       "en": "Psalms and Hebrew poetry",
+       "es": "Salmos y poesía hebrea",
+       "it": "Salmi e poesia ebraica"
+      },
+      "minLevel": 2,
+      "verses": [
+       "PSA.1.1",
+       "PSA.23.1",
+       "PSA.119.1"
+      ],
+      "keywords": [
+       "paralelismo",
+       "salmos",
+       "parallelism"
+      ],
+      "subtopics": []
+     }
+    ]
+   },
+   {
+    "id": "biblical-themes",
+    "name": {
+     "pt-BR": "Temas Bíblicos",
+     "en": "Biblical Themes",
+     "es": "Temas Bíblicos",
+     "it": "Temi biblici"
+    },
+    "summary": {
+     "pt-BR": "Fios que atravessam a Bíblia inteira.",
+     "en": "Threads that run through the whole Bible.",
+     "es": "Hilos que atraviesan toda la Biblia.",
+     "it": "Fili che attraversano tutta la Bibbia."
+    },
+    "order": 9,
+    "minLevel": 1,
+    "prerequisites": [],
+    "topics": [
+     {
+      "id": "theme-kingdom-of-god",
+      "name": {
+       "pt-BR": "Reino de Deus",
+       "en": "Kingdom of God",
+       "es": "Reino de Dios",
+       "it": "Regno di Dio"
+      },
+      "minLevel": 1,
+      "verses": [
+       "MRK.1.15",
+       "DAN.2.44",
+       "LUK.17.21"
+      ],
+      "keywords": [
+       "reino",
+       "kingdom"
+      ],
+      "subtopics": []
+     },
+     {
+      "id": "theme-covenants",
+      "name": {
+       "pt-BR": "As Alianças",
+       "en": "The Covenants",
+       "es": "Los Pactos",
+       "it": "Le Alleanze"
+      },
+      "minLevel": 2,
+      "verses": [
+       "GEN.15.18",
+       "JER.31.31",
+       "HEB.8.6"
+      ],
+      "keywords": [
+       "alianças",
+       "covenants"
+      ],
+      "subtopics": []
+     },
+     {
+      "id": "theme-temple",
+      "name": {
+       "pt-BR": "Templo",
+       "en": "Temple",
+       "es": "Templo",
+       "it": "Tempio"
+      },
+      "minLevel": 2,
+      "verses": [
+       "1KI.8.10",
+       "JHN.2.19",
+       "1CO.3.16"
+      ],
+      "keywords": [
+       "templo",
+       "presença",
+       "temple"
+      ],
+      "subtopics": []
+     },
+     {
+      "id": "theme-sacrifice",
+      "name": {
+       "pt-BR": "Sacrifício",
+       "en": "Sacrifice",
+       "es": "Sacrificio",
+       "it": "Sacrificio"
+      },
+      "minLevel": 2,
+      "verses": [
+       "LEV.1.1",
+       "HEB.10.4",
+       "JHN.1.29"
+      ],
+      "keywords": [
+       "sacrifício",
+       "cordeiro",
+       "lamb"
+      ],
+      "subtopics": []
+     },
+     {
+      "id": "theme-messiah",
+      "name": {
+       "pt-BR": "Messias",
+       "en": "Messiah",
+       "es": "Mesías",
+       "it": "Messia"
+      },
+      "minLevel": 1,
+      "verses": [
+       "GEN.3.15",
+       "ISA.9.6",
+       "MIC.5.2"
+      ],
+      "keywords": [
+       "messias",
+       "ungido",
+       "anointed"
+      ],
+      "subtopics": []
+     },
+     {
+      "id": "theme-exodus",
+      "name": {
+       "pt-BR": "Êxodo",
+       "en": "Exodus",
+       "es": "Éxodo",
+       "it": "Esodo"
+      },
+      "minLevel": 2,
+      "verses": [
+       "EXO.12.1",
+       "EXO.14.21",
+       "1CO.10.1"
+      ],
+      "keywords": [
+       "êxodo",
+       "libertação",
+       "exodus"
+      ],
+      "subtopics": []
+     },
+     {
+      "id": "theme-sabbath",
+      "name": {
+       "pt-BR": "Sábado",
+       "en": "Sabbath",
+       "es": "Sábado",
+       "it": "Sabato"
+      },
+      "minLevel": 2,
+      "verses": [
+       "EXO.20.8",
+       "HEB.4.9",
+       "MAT.12.8"
+      ],
+      "keywords": [
+       "sábado",
+       "descanso",
+       "rest"
+      ],
+      "subtopics": []
+     }
+    ]
+   },
+   {
+    "id": "typology",
+    "name": {
+     "pt-BR": "Tipologia",
+     "en": "Typology",
+     "es": "Tipología",
+     "it": "Tipologia"
+    },
+    "summary": {
+     "pt-BR": "Como pessoas, eventos e instituições do AT apontam para Cristo.",
+     "en": "How people, events and institutions of the OT point to Christ.",
+     "es": "Cómo personas, eventos e instituciones del AT apuntan a Cristo.",
+     "it": "Come persone, eventi e istituzioni dell'AT puntano a Cristo."
+    },
+    "order": 10,
+    "minLevel": 2,
+    "prerequisites": [
+     "biblical-themes"
+    ],
+    "topics": [
+     {
+      "id": "typology-principles",
+      "name": {
+       "pt-BR": "Princípios da tipologia",
+       "en": "Principles of typology",
+       "es": "Principios de la tipología",
+       "it": "Principi della tipologia"
+      },
+      "minLevel": 3,
+      "verses": [
+       "1CO.10.6",
+       "HEB.8.5",
+       "ROM.5.14"
+      ],
+      "keywords": [
+       "tipo",
+       "antítipo",
+       "type"
+      ],
+      "subtopics": []
+     },
+     {
+      "id": "typology-adam-christ",
+      "name": {
+       "pt-BR": "Adão e Cristo",
+       "en": "Adam and Christ",
+       "es": "Adán y Cristo",
+       "it": "Adamo e Cristo"
+      },
+      "minLevel": 2,
+      "verses": [
+       "ROM.5.14",
+       "1CO.15.45"
+      ],
+      "keywords": [
+       "Adão",
+       "tipo",
+       "Adam"
+      ],
+      "subtopics": []
+     },
+     {
+      "id": "typology-tabernacle",
+      "name": {
+       "pt-BR": "O Tabernáculo como tipo",
+       "en": "The Tabernacle as a type",
+       "es": "El Tabernáculo como tipo",
+       "it": "Il Tabernacolo come tipo"
+      },
+      "minLevel": 2,
+      "verses": [
+       "HEB.9.1",
+       "EXO.25.8"
+      ],
+      "keywords": [
+       "tabernáculo",
+       "tabernacle"
+      ],
+      "subtopics": []
+     }
+    ]
+   },
+   {
+    "id": "messianic-prophecies",
+    "name": {
+     "pt-BR": "Profecias Messiânicas e seu Cumprimento",
+     "en": "Messianic Prophecies and Their Fulfillment",
+     "es": "Profecías Mesiánicas y su Cumplimiento",
+     "it": "Profezie messianiche e loro compimento"
+    },
+    "summary": {
+     "pt-BR": "As promessas sobre o Messias e como Cristo as cumpriu.",
+     "en": "The promises about the Messiah and how Christ fulfilled them.",
+     "es": "Las promesas sobre el Mesías y cómo Cristo las cumplió.",
+     "it": "Le promesse sul Messia e come Cristo le ha adempiute."
+    },
+    "order": 11,
+    "minLevel": 2,
+    "prerequisites": [
+     "typology"
+    ],
+    "topics": [
+     {
+      "id": "messianic-birth",
+      "name": {
+       "pt-BR": "Profecias do nascimento",
+       "en": "Prophecies of the birth",
+       "es": "Profecías del nacimiento",
+       "it": "Profezie della nascita"
+      },
+      "minLevel": 1,
+      "verses": [
+       "MIC.5.2",
+       "ISA.7.14",
+       "MAT.2.6"
+      ],
+      "keywords": [
+       "Belém",
+       "virgem",
+       "Bethlehem"
+      ],
+      "subtopics": []
+     },
+     {
+      "id": "messianic-suffering-servant",
+      "name": {
+       "pt-BR": "O Servo Sofredor",
+       "en": "The Suffering Servant",
+       "es": "El Siervo Sufriente",
+       "it": "Il Servo sofferente"
+      },
+      "minLevel": 2,
+      "verses": [
+       "ISA.53.1",
+       "PSA.22.1",
+       "ACT.8.32"
+      ],
+      "keywords": [
+       "Isaías 53",
+       "servo",
+       "servant"
+      ],
+      "subtopics": []
+     },
+     {
+      "id": "messianic-reign",
+      "name": {
+       "pt-BR": "O reinado do Messias",
+       "en": "The reign of the Messiah",
+       "es": "El reinado del Mesías",
+       "it": "Il regno del Messia"
+      },
+      "minLevel": 2,
+      "verses": [
+       "PSA.110.1",
+       "DAN.7.13",
+       "ZEC.9.9"
+      ],
+      "keywords": [
+       "rei",
+       "filho de Davi",
+       "son of David"
+      ],
+      "subtopics": []
+     }
+    ]
+   }
+  ]
+ }
+}

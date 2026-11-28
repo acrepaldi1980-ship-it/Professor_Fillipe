@@ -1,0 +1,871 @@
+{
+ "version": "2026-11-28",
+ "group": {
+  "id": "C",
+  "name": {
+   "pt-BR": "Teologia Histórica e História da Igreja",
+   "en": "Historical Theology and Church History",
+   "es": "Teología Histórica e Historia de la Iglesia",
+   "it": "Teologia storica e Storia della Chiesa"
+  },
+  "subjects": [
+   {
+    "id": "early-church",
+    "name": {
+     "pt-BR": "Igreja Primitiva",
+     "en": "The Early Church",
+     "es": "La Iglesia Primitiva",
+     "it": "La Chiesa primitiva"
+    },
+    "summary": {
+     "pt-BR": "Dos apóstolos aos grandes concílios.",
+     "en": "From the apostles to the great councils.",
+     "es": "De los apóstoles a los grandes concilios.",
+     "it": "Dagli apostoli ai grandi concili."
+    },
+    "order": 1,
+    "minLevel": 1,
+    "prerequisites": [],
+    "topics": [
+     {
+      "id": "apostolic-fathers",
+      "name": {
+       "pt-BR": "Pais Apostólicos",
+       "en": "Apostolic Fathers",
+       "es": "Padres Apostólicos",
+       "it": "Padri apostolici"
+      },
+      "minLevel": 2,
+      "verses": [
+       "ACT.2.42",
+       "2TI.2.2"
+      ],
+      "keywords": [
+       "Clemente",
+       "Inácio",
+       "Policarpo",
+       "Didaquê",
+       "Didache"
+      ],
+      "subtopics": []
+     },
+     {
+      "id": "apologists",
+      "name": {
+       "pt-BR": "Apologistas",
+       "en": "Apologists",
+       "es": "Apologistas",
+       "it": "Apologisti"
+      },
+      "minLevel": 2,
+      "verses": [
+       "1PE.3.15",
+       "ACT.17.22"
+      ],
+      "keywords": [
+       "Justino",
+       "Tertuliano",
+       "Justin Martyr"
+      ],
+      "subtopics": []
+     },
+     {
+      "id": "patristics-east",
+      "name": {
+       "pt-BR": "Patrística oriental",
+       "en": "Eastern patristics",
+       "es": "Patrística oriental",
+       "it": "Patristica orientale"
+      },
+      "minLevel": 3,
+      "verses": [
+       "JHN.1.1",
+       "2PE.1.4"
+      ],
+      "keywords": [
+       "Atanásio",
+       "Capadócios",
+       "Atanasio"
+      ],
+      "subtopics": []
+     },
+     {
+      "id": "patristics-west",
+      "name": {
+       "pt-BR": "Patrística ocidental",
+       "en": "Western patristics",
+       "es": "Patrística occidental",
+       "it": "Patristica occidentale"
+      },
+      "minLevel": 3,
+      "verses": [
+       "ROM.5.12",
+       "JHN.6.44"
+      ],
+      "keywords": [
+       "Agostinho",
+       "Jerônimo",
+       "Augustine"
+      ],
+      "subtopics": []
+     },
+     {
+      "id": "ecumenical-councils",
+      "name": {
+       "pt-BR": "Concílios ecumênicos",
+       "en": "Ecumenical councils",
+       "es": "Concilios ecuménicos",
+       "it": "Concili ecumenici"
+      },
+      "minLevel": 2,
+      "verses": [
+       "ACT.15.6",
+       "MAT.18.20"
+      ],
+      "keywords": [
+       "Niceia",
+       "Calcedônia",
+       "Efeso",
+       "Nicaea"
+      ],
+      "subtopics": []
+     },
+     {
+      "id": "creeds",
+      "name": {
+       "pt-BR": "Credos: Apostólico, Niceno, Atanasiano e Calcedônia",
+       "en": "Creeds: Apostles', Nicene, Athanasian and Chalcedonian",
+       "es": "Credos: Apostólico, Niceno, Atanasiano y Calcedonia",
+       "it": "Credi: Apostolico, Niceno, Atanasiano e Calcedonese"
+      },
+      "minLevel": 1,
+      "verses": [
+       "1CO.15.3",
+       "1TI.3.16",
+       "DEU.6.4"
+      ],
+      "keywords": [
+       "credo",
+       "creed"
+      ],
+      "subtopics": []
+     }
+    ]
+   },
+   {
+    "id": "medieval-church",
+    "name": {
+     "pt-BR": "Igreja Medieval e Escolástica",
+     "en": "Medieval Church and Scholasticism",
+     "es": "Iglesia Medieval y Escolástica",
+     "it": "Chiesa medievale e Scolastica"
+    },
+    "summary": {
+     "pt-BR": "Mil anos entre a Antiguidade e a Reforma.",
+     "en": "A thousand years between Antiquity and the Reformation.",
+     "es": "Mil años entre la Antigüedad y la Reforma.",
+     "it": "Mille anni tra l'Antichità e la Riforma."
+    },
+    "order": 2,
+    "minLevel": 2,
+    "prerequisites": [
+     "early-church"
+    ],
+    "topics": [
+     {
+      "id": "medieval-papacy-monasticism",
+      "name": {
+       "pt-BR": "Papado e monasticismo",
+       "en": "Papacy and monasticism",
+       "es": "Papado y monacato",
+       "it": "Papato e monachesimo"
+      },
+      "minLevel": 2,
+      "verses": [
+       "MAT.16.18",
+       "1CO.7.32"
+      ],
+      "keywords": [
+       "papado",
+       "monges",
+       "monasticism"
+      ],
+      "subtopics": []
+     },
+     {
+      "id": "scholasticism",
+      "name": {
+       "pt-BR": "Escolástica: Anselmo e Tomás de Aquino",
+       "en": "Scholasticism: Anselm and Thomas Aquinas",
+       "es": "Escolástica: Anselmo y Tomás de Aquino",
+       "it": "Scolastica: Anselmo e Tommaso d'Aquino"
+      },
+      "minLevel": 3,
+      "verses": [
+       "ROM.1.20",
+       "HEB.11.1"
+      ],
+      "keywords": [
+       "Anselmo",
+       "Tomás",
+       "Aquinas"
+      ],
+      "subtopics": []
+     },
+     {
+      "id": "pre-reformers",
+      "name": {
+       "pt-BR": "Pré-reformadores",
+       "en": "Pre-Reformers",
+       "es": "Prerreformadores",
+       "it": "Pre-riformatori"
+      },
+      "minLevel": 2,
+      "verses": [
+       "ROM.1.17",
+       "2TI.3.16"
+      ],
+      "keywords": [
+       "Wycliffe",
+       "Hus",
+       "Waldenses"
+      ],
+      "subtopics": []
+     }
+    ]
+   },
+   {
+    "id": "reformation",
+    "name": {
+     "pt-BR": "Reforma",
+     "en": "The Reformation",
+     "es": "La Reforma",
+     "it": "La Riforma"
+    },
+    "summary": {
+     "pt-BR": "O século XVI e as quatro grandes correntes.",
+     "en": "The sixteenth century and its four great streams.",
+     "es": "El siglo XVI y sus cuatro grandes corrientes.",
+     "it": "Il Cinquecento e le sue quattro grandi correnti."
+    },
+    "order": 3,
+    "minLevel": 1,
+    "prerequisites": [
+     "medieval-church"
+    ],
+    "topics": [
+     {
+      "id": "lutheran-reformation",
+      "name": {
+       "pt-BR": "Reforma luterana",
+       "en": "Lutheran Reformation",
+       "es": "Reforma luterana",
+       "it": "Riforma luterana"
+      },
+      "minLevel": 1,
+      "verses": [
+       "ROM.1.17",
+       "EPH.2.8"
+      ],
+      "keywords": [
+       "Lutero",
+       "95 teses",
+       "Luther"
+      ],
+      "subtopics": []
+     },
+     {
+      "id": "reformed-reformation",
+      "name": {
+       "pt-BR": "Reforma reformada (Zuínglio e Calvino)",
+       "en": "Reformed Reformation (Zwingli and Calvin)",
+       "es": "Reforma reformada (Zuinglio y Calvino)",
+       "it": "Riforma riformata (Zwingli e Calvino)"
+      },
+      "minLevel": 2,
+      "verses": [
+       "ROM.9.16",
+       "EPH.1.4"
+      ],
+      "keywords": [
+       "Calvino",
+       "Zuínglio",
+       "Calvin"
+      ],
+      "subtopics": []
+     },
+     {
+      "id": "anabaptist-reformation",
+      "name": {
+       "pt-BR": "Reforma anabatista",
+       "en": "Anabaptist Reformation",
+       "es": "Reforma anabaptista",
+       "it": "Riforma anabattista"
+      },
+      "minLevel": 2,
+      "verses": [
+       "ACT.2.38",
+       "MAT.28.19"
+      ],
+      "keywords": [
+       "anabatistas",
+       "Menno",
+       "Anabaptist"
+      ],
+      "subtopics": []
+     },
+     {
+      "id": "anglican-reformation",
+      "name": {
+       "pt-BR": "Reforma anglicana",
+       "en": "Anglican Reformation",
+       "es": "Reforma anglicana",
+       "it": "Riforma anglicana"
+      },
+      "minLevel": 2,
+      "verses": [
+       "1TI.2.5"
+      ],
+      "keywords": [
+       "Cranmer",
+       "anglicana",
+       "Anglican"
+      ],
+      "subtopics": []
+     },
+     {
+      "id": "counter-reformation",
+      "name": {
+       "pt-BR": "Contrarreforma",
+       "en": "Counter-Reformation",
+       "es": "Contrarreforma",
+       "it": "Controriforma"
+      },
+      "minLevel": 2,
+      "verses": [
+       "MAT.16.18"
+      ],
+      "keywords": [
+       "Trento",
+       "jesuítas",
+       "Trent"
+      ],
+      "subtopics": []
+     }
+    ]
+   },
+   {
+    "id": "confessions",
+    "name": {
+     "pt-BR": "Confissões de Fé",
+     "en": "Confessions of Faith",
+     "es": "Confesiones de Fe",
+     "it": "Confessioni di fede"
+    },
+    "summary": {
+     "pt-BR": "As grandes confissões protestantes.",
+     "en": "The great Protestant confessions.",
+     "es": "Las grandes confesiones protestantes.",
+     "it": "Le grandi confessioni protestanti."
+    },
+    "order": 4,
+    "minLevel": 2,
+    "prerequisites": [
+     "reformation"
+    ],
+    "topics": [
+     {
+      "id": "augsburg-confession",
+      "name": {
+       "pt-BR": "Confissão de Augsburgo",
+       "en": "Augsburg Confession",
+       "es": "Confesión de Augsburgo",
+       "it": "Confessione di Augusta"
+      },
+      "minLevel": 2,
+      "verses": [
+       "ROM.3.28"
+      ],
+      "keywords": [
+       "luterana",
+       "Augsburgo",
+       "Augsburg"
+      ],
+      "subtopics": []
+     },
+     {
+      "id": "heidelberg-catechism",
+      "name": {
+       "pt-BR": "Catecismo de Heidelberg",
+       "en": "Heidelberg Catechism",
+       "es": "Catecismo de Heidelberg",
+       "it": "Catechismo di Heidelberg"
+      },
+      "minLevel": 2,
+      "verses": [
+       "ROM.7.24"
+      ],
+      "keywords": [
+       "catecismo",
+       "Heidelberg"
+      ],
+      "subtopics": []
+     },
+     {
+      "id": "westminster-confession",
+      "name": {
+       "pt-BR": "Confissão de Westminster",
+       "en": "Westminster Confession",
+       "es": "Confesión de Westminster",
+       "it": "Confessione di Westminster"
+      },
+      "minLevel": 2,
+      "verses": [
+       "2TI.3.16"
+      ],
+      "keywords": [
+       "Westminster",
+       "presbiteriana",
+       "Presbyterian"
+      ],
+      "subtopics": []
+     },
+     {
+      "id": "baptist-confession-1689",
+      "name": {
+       "pt-BR": "Confissão Batista de 1689",
+       "en": "Baptist Confession of 1689",
+       "es": "Confesión Bautista de 1689",
+       "it": "Confessione battista del 1689"
+      },
+      "minLevel": 2,
+      "verses": [
+       "ACT.8.38"
+      ],
+      "keywords": [
+       "batistas",
+       "1689",
+       "Baptist"
+      ],
+      "subtopics": []
+     }
+    ]
+   },
+   {
+    "id": "puritanism-pietism",
+    "name": {
+     "pt-BR": "Puritanismo e Pietismo",
+     "en": "Puritanism and Pietism",
+     "es": "Puritanismo y Pietismo",
+     "it": "Puritanesimo e Pietismo"
+    },
+    "summary": {
+     "pt-BR": "Santidade e vida do coração depois da Reforma.",
+     "en": "Holiness and heart religion after the Reformation.",
+     "es": "Santidad y vida del corazón tras la Reforma.",
+     "it": "Santità e vita del cuore dopo la Riforma."
+    },
+    "order": 5,
+    "minLevel": 2,
+    "prerequisites": [
+     "reformation"
+    ],
+    "topics": [
+     {
+      "id": "puritans",
+      "name": {
+       "pt-BR": "Puritanismo",
+       "en": "Puritanism",
+       "es": "Puritanismo",
+       "it": "Puritanesimo"
+      },
+      "minLevel": 2,
+      "verses": [
+       "1PE.1.16",
+       "ROM.12.1"
+      ],
+      "keywords": [
+       "puritanos",
+       "Owen",
+       "Bunyan"
+      ],
+      "subtopics": []
+     },
+     {
+      "id": "pietism",
+      "name": {
+       "pt-BR": "Pietismo",
+       "en": "Pietism",
+       "es": "Pietismo",
+       "it": "Pietismo"
+      },
+      "minLevel": 2,
+      "verses": [
+       "ROM.8.16",
+       "GAL.2.20"
+      ],
+      "keywords": [
+       "Spener",
+       "Francke",
+       "Zinzendorf"
+      ],
+      "subtopics": []
+     }
+    ]
+   },
+   {
+    "id": "methodism-holiness",
+    "name": {
+     "pt-BR": "Metodismo e Movimento de Santidade",
+     "en": "Methodism and the Holiness Movement",
+     "es": "Metodismo y Movimiento de Santidad",
+     "it": "Metodismo e Movimento di santità"
+    },
+    "summary": {
+     "pt-BR": "Wesley e a busca da santidade.",
+     "en": "Wesley and the pursuit of holiness.",
+     "es": "Wesley y la búsqueda de la santidad.",
+     "it": "Wesley e la ricerca della santità."
+    },
+    "order": 6,
+    "minLevel": 2,
+    "prerequisites": [
+     "puritanism-pietism"
+    ],
+    "topics": [
+     {
+      "id": "wesley-methodism",
+      "name": {
+       "pt-BR": "João Wesley e o metodismo",
+       "en": "John Wesley and Methodism",
+       "es": "Juan Wesley y el metodismo",
+       "it": "Giovanni Wesley e il metodismo"
+      },
+      "minLevel": 2,
+      "verses": [
+       "1TH.5.23",
+       "HEB.12.14"
+      ],
+      "keywords": [
+       "Wesley",
+       "metodismo",
+       "Methodist"
+      ],
+      "subtopics": []
+     },
+     {
+      "id": "holiness-movement",
+      "name": {
+       "pt-BR": "Movimento de Santidade",
+       "en": "Holiness Movement",
+       "es": "Movimiento de Santidad",
+       "it": "Movimento di santità"
+      },
+      "minLevel": 2,
+      "verses": [
+       "1TH.4.3"
+      ],
+      "keywords": [
+       "santidade",
+       "Palmer",
+       "Holiness"
+      ],
+      "subtopics": []
+     }
+    ]
+   },
+   {
+    "id": "revivals",
+    "name": {
+     "pt-BR": "Grandes Avivamentos",
+     "en": "Great Awakenings",
+     "es": "Grandes Avivamientos",
+     "it": "Grandi risvegli"
+    },
+    "summary": {
+     "pt-BR": "Despertamentos que moldaram o cristianismo moderno.",
+     "en": "Awakenings that shaped modern Christianity.",
+     "es": "Despertares que moldearon el cristianismo moderno.",
+     "it": "Risvegli che hanno plasmato il cristianesimo moderno."
+    },
+    "order": 7,
+    "minLevel": 1,
+    "prerequisites": [
+     "methodism-holiness"
+    ],
+    "topics": [
+     {
+      "id": "first-great-awakening",
+      "name": {
+       "pt-BR": "Primeiro Grande Avivamento",
+       "en": "First Great Awakening",
+       "es": "Primer Gran Avivamiento",
+       "it": "Primo grande risveglio"
+      },
+      "minLevel": 2,
+      "verses": [
+       "JOL.2.28"
+      ],
+      "keywords": [
+       "Edwards",
+       "Whitefield"
+      ],
+      "subtopics": []
+     },
+     {
+      "id": "second-great-awakening",
+      "name": {
+       "pt-BR": "Segundo Grande Avivamento",
+       "en": "Second Great Awakening",
+       "es": "Segundo Gran Avivamiento",
+       "it": "Secondo grande risveglio"
+      },
+      "minLevel": 2,
+      "verses": [
+       "ACT.2.17"
+      ],
+      "keywords": [
+       "Finney",
+       "Cane Ridge"
+      ],
+      "subtopics": []
+     },
+     {
+      "id": "welsh-revival",
+      "name": {
+       "pt-BR": "Avivamento de Gales",
+       "en": "Welsh Revival",
+       "es": "Avivamiento de Gales",
+       "it": "Risveglio gallese"
+      },
+      "minLevel": 2,
+      "verses": [
+       "JOL.2.28"
+      ],
+      "keywords": [
+       "Evan Roberts",
+       "1904"
+      ],
+      "subtopics": []
+     }
+    ]
+   },
+   {
+    "id": "pentecostal-movement",
+    "name": {
+     "pt-BR": "Movimento Pentecostal",
+     "en": "Pentecostal Movement",
+     "es": "Movimiento Pentecostal",
+     "it": "Movimento pentecostale"
+    },
+    "summary": {
+     "pt-BR": "Do início em Topeka e Azusa ao Brasil.",
+     "en": "From its beginnings in Topeka and Azusa to Brazil.",
+     "es": "De sus comienzos en Topeka y Azusa hasta Brasil.",
+     "it": "Dagli inizi a Topeka e Azusa fino al Brasile."
+    },
+    "order": 8,
+    "minLevel": 1,
+    "prerequisites": [
+     "revivals"
+    ],
+    "topics": [
+     {
+      "id": "topeka-1901",
+      "name": {
+       "pt-BR": "Topeka (1901)",
+       "en": "Topeka (1901)",
+       "es": "Topeka (1901)",
+       "it": "Topeka (1901)"
+      },
+      "minLevel": 2,
+      "verses": [
+       "ACT.2.4"
+      ],
+      "keywords": [
+       "Parham",
+       "Topeka"
+      ],
+      "subtopics": []
+     },
+     {
+      "id": "azusa-street",
+      "name": {
+       "pt-BR": "Rua Azusa (1906)",
+       "en": "Azusa Street (1906)",
+       "es": "Calle Azusa (1906)",
+       "it": "Azusa Street (1906)"
+      },
+      "minLevel": 2,
+      "verses": [
+       "ACT.2.4",
+       "ACT.2.17"
+      ],
+      "keywords": [
+       "Seymour",
+       "Azusa"
+      ],
+      "subtopics": []
+     },
+     {
+      "id": "pentecostalism-brazil",
+      "name": {
+       "pt-BR": "Pentecostalismo no Brasil",
+       "en": "Pentecostalism in Brazil",
+       "es": "Pentecostalismo en Brasil",
+       "it": "Pentecostalismo in Brasile"
+      },
+      "minLevel": 1,
+      "verses": [
+       "ACT.1.8"
+      ],
+      "keywords": [
+       "Vingren",
+       "Berg",
+       "Assembleia de Deus",
+       "Assemblies of God"
+      ],
+      "subtopics": []
+     }
+    ]
+   },
+   {
+    "id": "charismatic-movement",
+    "name": {
+     "pt-BR": "Movimento Carismático",
+     "en": "Charismatic Movement",
+     "es": "Movimiento Carismático",
+     "it": "Movimento carismatico"
+    },
+    "summary": {
+     "pt-BR": "O derramamento do Espírito nas igrejas históricas.",
+     "en": "The outpouring of the Spirit in historic churches.",
+     "es": "La efusión del Espíritu en las iglesias históricas.",
+     "it": "L'effusione dello Spirito nelle chiese storiche."
+    },
+    "order": 9,
+    "minLevel": 2,
+    "prerequisites": [
+     "pentecostal-movement"
+    ],
+    "topics": [
+     {
+      "id": "charismatic-renewal",
+      "name": {
+       "pt-BR": "Renovação carismática",
+       "en": "Charismatic renewal",
+       "es": "Renovación carismática",
+       "it": "Rinnovamento carismatico"
+      },
+      "minLevel": 2,
+      "verses": [
+       "1CO.12.1"
+      ],
+      "keywords": [
+       "carismáticos",
+       "1960",
+       "renewal"
+      ],
+      "subtopics": []
+     },
+     {
+      "id": "third-wave",
+      "name": {
+       "pt-BR": "Terceira onda",
+       "en": "Third Wave",
+       "es": "Tercera ola",
+       "it": "Terza ondata"
+      },
+      "minLevel": 3,
+      "verses": [
+       "ACT.1.8"
+      ],
+      "keywords": [
+       "Wimber",
+       "third wave"
+      ],
+      "subtopics": []
+     }
+    ]
+   },
+   {
+    "id": "heresies-history",
+    "name": {
+     "pt-BR": "Heresias através da História",
+     "en": "Heresies Through History",
+     "es": "Herejías a lo largo de la Historia",
+     "it": "Eresie nella storia"
+    },
+    "summary": {
+     "pt-BR": "Os desvios que ajudaram a Igreja a formular a fé.",
+     "en": "The deviations that helped the Church formulate the faith.",
+     "es": "Las desviaciones que ayudaron a la Iglesia a formular la fe.",
+     "it": "Le deviazioni che hanno aiutato la Chiesa a formulare la fede."
+    },
+    "order": 10,
+    "minLevel": 2,
+    "prerequisites": [
+     "early-church"
+    ],
+    "topics": [
+     {
+      "id": "gnosticism",
+      "name": {
+       "pt-BR": "Gnosticismo",
+       "en": "Gnosticism",
+       "es": "Gnosticismo",
+       "it": "Gnosticismo"
+      },
+      "minLevel": 2,
+      "verses": [
+       "1JN.4.1",
+       "COL.2.8"
+      ],
+      "keywords": [
+       "gnose",
+       "gnosticism"
+      ],
+      "subtopics": []
+     },
+     {
+      "id": "montanism-donatism",
+      "name": {
+       "pt-BR": "Montanismo e donatismo",
+       "en": "Montanism and Donatism",
+       "es": "Montanismo y donatismo",
+       "it": "Montanismo e donatismo"
+      },
+      "minLevel": 3,
+      "verses": [
+       "1TH.5.21"
+      ],
+      "keywords": [
+       "Montano",
+       "Donato"
+      ],
+      "subtopics": []
+     },
+     {
+      "id": "pelagianism",
+      "name": {
+       "pt-BR": "Pelagianismo",
+       "en": "Pelagianism",
+       "es": "Pelagianismo",
+       "it": "Pelagianesimo"
+      },
+      "minLevel": 3,
+      "verses": [
+       "ROM.5.12",
+       "EPH.2.1"
+      ],
+      "keywords": [
+       "Pelágio",
+       "Agostinho"
+      ],
+      "subtopics": []
+     }
+    ]
+   }
+  ]
+ }
+}

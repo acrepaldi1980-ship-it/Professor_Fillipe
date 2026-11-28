@@ -1,0 +1,479 @@
+{
+ "version": "2026-11-28",
+ "group": {
+  "id": "F",
+  "name": {
+   "pt-BR": "Apologética e Pensamento Cristão",
+   "en": "Apologetics and Christian Thought",
+   "es": "Apologética y Pensamiento Cristiano",
+   "it": "Apologetica e Pensiero cristiano"
+  },
+  "subjects": [
+   {
+    "id": "apologetics",
+    "name": {
+     "pt-BR": "Apologética",
+     "en": "Apologetics",
+     "es": "Apologética",
+     "it": "Apologetica"
+    },
+    "summary": {
+     "pt-BR": "Como defender e explicar a fé com razão e mansidão.",
+     "en": "How to defend and explain the faith with reason and gentleness.",
+     "es": "Cómo defender y explicar la fe con razón y mansedumbre.",
+     "it": "Come difendere e spiegare la fede con ragione e mitezza."
+    },
+    "order": 1,
+    "minLevel": 1,
+    "prerequisites": [],
+    "topics": [
+     {
+      "id": "classical-apologetics",
+      "name": {
+       "pt-BR": "Apologética clássica",
+       "en": "Classical apologetics",
+       "es": "Apologética clásica",
+       "it": "Apologetica classica"
+      },
+      "minLevel": 3,
+      "verses": [
+       "1PE.3.15",
+       "ACT.17.22"
+      ],
+      "keywords": [
+       "teísmo",
+       "evidências",
+       "theism"
+      ],
+      "subtopics": []
+     },
+     {
+      "id": "evidential-apologetics",
+      "name": {
+       "pt-BR": "Apologética evidencialista",
+       "en": "Evidential apologetics",
+       "es": "Apologética evidencialista",
+       "it": "Apologetica evidenzialista"
+      },
+      "minLevel": 3,
+      "verses": [
+       "1CO.15.5",
+       "LUK.1.3"
+      ],
+      "keywords": [
+       "evidências",
+       "evidence"
+      ],
+      "subtopics": []
+     },
+     {
+      "id": "presuppositional-apologetics",
+      "name": {
+       "pt-BR": "Apologética pressuposicional",
+       "en": "Presuppositional apologetics",
+       "es": "Apologética presuposicional",
+       "it": "Apologetica presupposizionale"
+      },
+      "minLevel": 3,
+      "verses": [
+       "PRO.1.7",
+       "2CO.10.5"
+      ],
+      "keywords": [
+       "Van Til",
+       "pressuposição",
+       "presupposition"
+      ],
+      "subtopics": []
+     }
+    ]
+   },
+   {
+    "id": "resurrection-evidence",
+    "name": {
+     "pt-BR": "Evidências da ressurreição",
+     "en": "Evidence for the resurrection",
+     "es": "Evidencias de la resurrección",
+     "it": "Prove della risurrezione"
+    },
+    "summary": {
+     "pt-BR": "Por que a ressurreição é o fato central da fé cristã.",
+     "en": "Why the resurrection is the central fact of the Christian faith.",
+     "es": "Por qué la resurrección es el hecho central de la fe cristiana.",
+     "it": "Perché la risurrezione è il fatto centrale della fede cristiana."
+    },
+    "order": 2,
+    "minLevel": 2,
+    "prerequisites": [
+     "apologetics"
+    ],
+    "topics": [
+     {
+      "id": "empty-tomb",
+      "name": {
+       "pt-BR": "O túmulo vazio",
+       "en": "The empty tomb",
+       "es": "La tumba vacía",
+       "it": "La tomba vuota"
+      },
+      "minLevel": 2,
+      "verses": [
+       "MAT.28.6",
+       "LUK.24.3"
+      ],
+      "keywords": [
+       "túmulo",
+       "tomb"
+      ],
+      "subtopics": []
+     },
+     {
+      "id": "resurrection-appearances",
+      "name": {
+       "pt-BR": "As aparições do Ressuscitado",
+       "en": "The resurrection appearances",
+       "es": "Las apariciones del Resucitado",
+       "it": "Le apparizioni del Risorto"
+      },
+      "minLevel": 2,
+      "verses": [
+       "1CO.15.5",
+       "JHN.20.19"
+      ],
+      "keywords": [
+       "aparições",
+       "appearances"
+      ],
+      "subtopics": []
+     }
+    ]
+   },
+   {
+    "id": "reliability-of-bible",
+    "name": {
+     "pt-BR": "Confiabilidade da Bíblia",
+     "en": "Reliability of the Bible",
+     "es": "Fiabilidad de la Biblia",
+     "it": "Affidabilità della Bibbia"
+    },
+    "summary": {
+     "pt-BR": "Por que podemos confiar no texto que temos.",
+     "en": "Why we can trust the text we have.",
+     "es": "Por qué podemos confiar en el texto que tenemos.",
+     "it": "Perché possiamo fidarci del testo che abbiamo."
+    },
+    "order": 3,
+    "minLevel": 2,
+    "prerequisites": [
+     "apologetics",
+     "bibliology"
+    ],
+    "topics": [
+     {
+      "id": "ot-reliability",
+      "name": {
+       "pt-BR": "Confiabilidade do AT",
+       "en": "Reliability of the OT",
+       "es": "Fiabilidad del AT",
+       "it": "Affidabilità dell'AT"
+      },
+      "minLevel": 2,
+      "verses": [
+       "ISA.40.8"
+      ],
+      "keywords": [
+       "Qumran",
+       "texto massorético"
+      ],
+      "subtopics": []
+     },
+     {
+      "id": "nt-reliability",
+      "name": {
+       "pt-BR": "Confiabilidade do NT",
+       "en": "Reliability of the NT",
+       "es": "Fiabilidad del NT",
+       "it": "Affidabilità del NT"
+      },
+      "minLevel": 2,
+      "verses": [
+       "LUK.1.3",
+       "2PE.1.16"
+      ],
+      "keywords": [
+       "manuscritos",
+       "manuscripts"
+      ],
+      "subtopics": []
+     }
+    ]
+   },
+   {
+    "id": "problem-of-evil",
+    "name": {
+     "pt-BR": "Problema do mal (teodiceia)",
+     "en": "Problem of evil (theodicy)",
+     "es": "Problema del mal (teodicea)",
+     "it": "Problema del male (teodicea)"
+    },
+    "summary": {
+     "pt-BR": "Como falar de um Deus bom diante do sofrimento.",
+     "en": "How to speak of a good God in the face of suffering.",
+     "es": "Cómo hablar de un Dios bueno ante el sufrimiento.",
+     "it": "Come parlare di un Dio buono di fronte alla sofferenza."
+    },
+    "order": 4,
+    "minLevel": 2,
+    "prerequisites": [
+     "apologetics",
+     "theology-proper"
+    ],
+    "topics": [
+     {
+      "id": "theodicy-views",
+      "name": {
+       "pt-BR": "Respostas à teodiceia",
+       "en": "Theodicy responses",
+       "es": "Respuestas a la teodicea",
+       "it": "Risposte alla teodicea"
+      },
+      "minLevel": 3,
+      "verses": [
+       "ROM.8.28",
+       "GEN.50.20",
+       "JOB.38.1"
+      ],
+      "keywords": [
+       "livre-arbítrio",
+       "free will defense"
+      ],
+      "subtopics": []
+     },
+     {
+      "id": "suffering-pastoral",
+      "name": {
+       "pt-BR": "Sofrimento e consolo",
+       "en": "Suffering and comfort",
+       "es": "Sufrimiento y consuelo",
+       "it": "Sofferenza e consolazione"
+      },
+      "minLevel": 1,
+      "verses": [
+       "2CO.1.3",
+       "PSA.34.18"
+      ],
+      "keywords": [
+       "consolo",
+       "comfort"
+      ],
+      "subtopics": []
+     }
+    ]
+   },
+   {
+    "id": "faith-and-science",
+    "name": {
+     "pt-BR": "Fé e ciência",
+     "en": "Faith and science",
+     "es": "Fe y ciencia",
+     "it": "Fede e scienza"
+    },
+    "summary": {
+     "pt-BR": "Bíblia, criação e investigação científica.",
+     "en": "The Bible, creation and scientific inquiry.",
+     "es": "La Biblia, la creación y la investigación científica.",
+     "it": "La Bibbia, la creazione e la ricerca scientifica."
+    },
+    "order": 5,
+    "minLevel": 2,
+    "prerequisites": [
+     "apologetics",
+     "cosmology-creation"
+    ],
+    "topics": [
+     {
+      "id": "creation-evolution-debate",
+      "name": {
+       "pt-BR": "Criação e evolução: o debate",
+       "en": "Creation and evolution: the debate",
+       "es": "Creación y evolución: el debate",
+       "it": "Creazione ed evoluzione: il dibattito"
+      },
+      "minLevel": 3,
+      "verses": [
+       "GEN.1.1",
+       "PSA.19.1"
+      ],
+      "keywords": [
+       "criacionismo",
+       "evolução",
+       "evolution"
+      ],
+      "subtopics": []
+     }
+    ]
+   },
+   {
+    "id": "philosophy-of-religion",
+    "name": {
+     "pt-BR": "Filosofia da religião",
+     "en": "Philosophy of religion",
+     "es": "Filosofía de la religión",
+     "it": "Filosofia della religione"
+    },
+    "summary": {
+     "pt-BR": "Razão, fé e as grandes perguntas.",
+     "en": "Reason, faith and the great questions.",
+     "es": "Razón, fe y las grandes preguntas.",
+     "it": "Ragione, fede e le grandi domande."
+    },
+    "order": 6,
+    "minLevel": 1,
+    "prerequisites": [],
+    "topics": [
+     {
+      "id": "faith-and-reason",
+      "name": {
+       "pt-BR": "Fé e razão",
+       "en": "Faith and reason",
+       "es": "Fe y razón",
+       "it": "Fede e ragione"
+      },
+      "minLevel": 3,
+      "verses": [
+       "ISA.1.18",
+       "HEB.11.1"
+      ],
+      "keywords": [
+       "fé",
+       "razão",
+       "reason"
+      ],
+      "subtopics": []
+     }
+    ]
+   },
+   {
+    "id": "comparative-religions",
+    "name": {
+     "pt-BR": "Religiões comparadas",
+     "en": "Comparative religions",
+     "es": "Religiones comparadas",
+     "it": "Religioni comparate"
+    },
+    "summary": {
+     "pt-BR": "O cristianismo diante de outras religiões.",
+     "en": "Christianity in front of other religions.",
+     "es": "El cristianismo frente a otras religiones.",
+     "it": "Il cristianesimo di fronte alle altre religioni."
+    },
+    "order": 7,
+    "minLevel": 2,
+    "prerequisites": [
+     "apologetics"
+    ],
+    "topics": [
+     {
+      "id": "judaism-islam-christianity",
+      "name": {
+       "pt-BR": "Judaísmo, islamismo e cristianismo",
+       "en": "Judaism, Islam and Christianity",
+       "es": "Judaísmo, islamismo y cristianismo",
+       "it": "Giudaismo, islam e cristianesimo"
+      },
+      "minLevel": 2,
+      "verses": [
+       "JHN.14.6",
+       "ACT.4.12"
+      ],
+      "keywords": [
+       "monoteísmo",
+       "monotheism"
+      ],
+      "subtopics": []
+     },
+     {
+      "id": "eastern-religions",
+      "name": {
+       "pt-BR": "Religiões orientais",
+       "en": "Eastern religions",
+       "es": "Religiones orientales",
+       "it": "Religioni orientali"
+      },
+      "minLevel": 2,
+      "verses": [
+       "ACT.17.23"
+      ],
+      "keywords": [
+       "budismo",
+       "hinduísmo",
+       "Buddhism"
+      ],
+      "subtopics": []
+     }
+    ]
+   },
+   {
+    "id": "contemporary-sects",
+    "name": {
+     "pt-BR": "Seitas e heresias contemporâneas",
+     "en": "Contemporary sects and heresies",
+     "es": "Sectas y herejías contemporáneas",
+     "it": "Sette ed eresie contemporanee"
+    },
+    "summary": {
+     "pt-BR": "Como reconhecer e dialogar com desvios modernos.",
+     "en": "How to recognize and dialogue with modern deviations.",
+     "es": "Cómo reconocer y dialogar con desviaciones modernas.",
+     "it": "Come riconoscere e dialogare con deviazioni moderne."
+    },
+    "order": 8,
+    "minLevel": 2,
+    "prerequisites": [
+     "apologetics",
+     "trinity"
+    ],
+    "topics": [
+     {
+      "id": "jehovahs-witnesses",
+      "name": {
+       "pt-BR": "Testemunhas de Jeová",
+       "en": "Jehovah's Witnesses",
+       "es": "Testigos de Jehová",
+       "it": "Testimoni di Geova"
+      },
+      "minLevel": 2,
+      "verses": [
+       "JHN.1.1",
+       "COL.1.15"
+      ],
+      "keywords": [
+       "arianismo moderno"
+      ],
+      "subtopics": []
+     },
+     {
+      "id": "prosperity-gospel",
+      "name": {
+       "pt-BR": "Teologia da prosperidade",
+       "en": "Prosperity theology",
+       "es": "Teología de la prosperidad",
+       "it": "Teologia della prosperità"
+      },
+      "minLevel": 2,
+      "verses": [
+       "3JN.1.2",
+       "1TI.6.5",
+       "2CO.8.9"
+      ],
+      "keywords": [
+       "prosperidade",
+       "prosperity"
+      ],
+      "subtopics": []
+     }
+    ]
+   }
+  ]
+ }
+}

@@ -1,0 +1,703 @@
+{
+ "version": "2026-11-28",
+ "group": {
+  "id": "D",
+  "name": {
+   "pt-BR": "Exegese, Hermenêutica e Línguas",
+   "en": "Exegesis, Hermeneutics and Languages",
+   "es": "Exégesis, Hermenéutica y Lenguas",
+   "it": "Esegesi, Ermeneutica e Lingue"
+  },
+  "subjects": [
+   {
+    "id": "hermeneutics",
+    "name": {
+     "pt-BR": "Hermenêutica",
+     "en": "Hermeneutics",
+     "es": "Hermenéutica",
+     "it": "Ermeneutica"
+    },
+    "summary": {
+     "pt-BR": "Como interpretar a Bíblia com fidelidade.",
+     "en": "How to interpret the Bible faithfully.",
+     "es": "Cómo interpretar la Biblia con fidelidad.",
+     "it": "Come interpretare la Bibbia con fedeltà."
+    },
+    "order": 1,
+    "minLevel": 1,
+    "prerequisites": [],
+    "topics": [
+     {
+      "id": "hermeneutic-principles",
+      "name": {
+       "pt-BR": "Princípios de interpretação",
+       "en": "Principles of interpretation",
+       "es": "Principios de interpretación",
+       "it": "Principi di interpretazione"
+      },
+      "minLevel": 1,
+      "verses": [
+       "2TI.2.15",
+       "NEH.8.8",
+       "ACT.8.30"
+      ],
+      "keywords": [
+       "interpretação",
+       "contexto",
+       "interpretation"
+      ],
+      "subtopics": []
+     },
+     {
+      "id": "literary-genres",
+      "name": {
+       "pt-BR": "Gêneros literários",
+       "en": "Literary genres",
+       "es": "Géneros literarios",
+       "it": "Generi letterari"
+      },
+      "minLevel": 2,
+      "verses": [
+       "2TI.3.16"
+      ],
+      "keywords": [
+       "narrativa",
+       "poesia",
+       "profecia",
+       "genre"
+      ],
+      "subtopics": []
+     },
+     {
+      "id": "context",
+      "name": {
+       "pt-BR": "Contexto histórico e literário",
+       "en": "Historical and literary context",
+       "es": "Contexto histórico y literario",
+       "it": "Contesto storico e letterario"
+      },
+      "minLevel": 1,
+      "verses": [
+       "ACT.17.22",
+       "GAL.4.4"
+      ],
+      "keywords": [
+       "contexto",
+       "context"
+      ],
+      "subtopics": []
+     },
+     {
+      "id": "analogy-of-faith",
+      "name": {
+       "pt-BR": "Analogia da fé",
+       "en": "Analogy of faith",
+       "es": "Analogía de la fe",
+       "it": "Analogia della fede"
+      },
+      "minLevel": 2,
+      "verses": [
+       "2PE.1.20",
+       "ISA.28.10"
+      ],
+      "keywords": [
+       "analogia",
+       "scriptura scripturae interpres"
+      ],
+      "subtopics": []
+     },
+     {
+      "id": "allegory-literal",
+      "name": {
+       "pt-BR": "Sentido literal e alegórico",
+       "en": "Literal and allegorical senses",
+       "es": "Sentido literal y alegórico",
+       "it": "Senso letterale e allegorico"
+      },
+      "minLevel": 3,
+      "verses": [
+       "GAL.4.24",
+       "1CO.9.9"
+      ],
+      "keywords": [
+       "alegoria",
+       "literal",
+       "allegory"
+      ],
+      "subtopics": []
+     }
+    ]
+   },
+   {
+    "id": "exegesis",
+    "name": {
+     "pt-BR": "Exegese do AT e do NT",
+     "en": "Exegesis of the OT and NT",
+     "es": "Exégesis del AT y del NT",
+     "it": "Esegesi dell'AT e del NT"
+    },
+    "summary": {
+     "pt-BR": "O método passo a passo de estudar um texto.",
+     "en": "The step-by-step method of studying a text.",
+     "es": "El método paso a paso de estudiar un texto.",
+     "it": "Il metodo passo dopo passo per studiare un testo."
+    },
+    "order": 2,
+    "minLevel": 2,
+    "prerequisites": [
+     "hermeneutics"
+    ],
+    "topics": [
+     {
+      "id": "exegesis-method",
+      "name": {
+       "pt-BR": "Método exegético",
+       "en": "Exegetical method",
+       "es": "Método exegético",
+       "it": "Metodo esegetico"
+      },
+      "minLevel": 2,
+      "verses": [
+       "NEH.8.8",
+       "ACT.17.11"
+      ],
+      "keywords": [
+       "exegese",
+       "observação",
+       "exegesis"
+      ],
+      "subtopics": []
+     },
+     {
+      "id": "ot-exegesis",
+      "name": {
+       "pt-BR": "Exegese do AT",
+       "en": "OT exegesis",
+       "es": "Exégesis del AT",
+       "it": "Esegesi dell'AT"
+      },
+      "minLevel": 3,
+      "verses": [
+       "PSA.1.1",
+       "GEN.1.1"
+      ],
+      "keywords": [
+       "exegese",
+       "AT"
+      ],
+      "subtopics": []
+     },
+     {
+      "id": "nt-exegesis",
+      "name": {
+       "pt-BR": "Exegese do NT",
+       "en": "NT exegesis",
+       "es": "Exégesis del NT",
+       "it": "Esegesi del NT"
+      },
+      "minLevel": 3,
+      "verses": [
+       "ROM.1.16",
+       "JHN.1.1"
+      ],
+      "keywords": [
+       "exegese",
+       "NT"
+      ],
+      "subtopics": []
+     }
+    ]
+   },
+   {
+    "id": "biblical-hebrew",
+    "name": {
+     "pt-BR": "Hebraico bíblico",
+     "en": "Biblical Hebrew",
+     "es": "Hebreo bíblico",
+     "it": "Ebraico biblico"
+    },
+    "summary": {
+     "pt-BR": "O idioma do Antigo Testamento.",
+     "en": "The language of the Old Testament.",
+     "es": "El idioma del Antiguo Testamento.",
+     "it": "La lingua dell'Antico Testamento."
+    },
+    "order": 3,
+    "minLevel": 1,
+    "prerequisites": [],
+    "topics": [
+     {
+      "id": "hebrew-alphabet-roots",
+      "name": {
+       "pt-BR": "Alfabeto e raízes",
+       "en": "Alphabet and roots",
+       "es": "Alfabeto y raíces",
+       "it": "Alfabeto e radici"
+      },
+      "minLevel": 2,
+      "verses": [
+       "PSA.119.1"
+      ],
+      "keywords": [
+       "alefbet",
+       "raízes",
+       "roots"
+      ],
+      "subtopics": []
+     },
+     {
+      "id": "hebrew-key-words",
+      "name": {
+       "pt-BR": "Palavras-chave em hebraico",
+       "en": "Key Hebrew words",
+       "es": "Palabras clave en hebreo",
+       "it": "Parole chiave in ebraico"
+      },
+      "minLevel": 3,
+      "verses": [
+       "GEN.1.1",
+       "PSA.23.1",
+       "EXO.34.6"
+      ],
+      "keywords": [
+       "hesed",
+       "shalom",
+       "ruach"
+      ],
+      "subtopics": []
+     }
+    ]
+   },
+   {
+    "id": "biblical-aramaic",
+    "name": {
+     "pt-BR": "Aramaico bíblico",
+     "en": "Biblical Aramaic",
+     "es": "Arameo bíblico",
+     "it": "Aramaico biblico"
+    },
+    "summary": {
+     "pt-BR": "As partes do AT escritas em aramaico.",
+     "en": "The parts of the OT written in Aramaic.",
+     "es": "Las partes del AT escritas en arameo.",
+     "it": "Le parti dell'AT scritte in aramaico."
+    },
+    "order": 4,
+    "minLevel": 1,
+    "prerequisites": [],
+    "topics": [
+     {
+      "id": "aramaic-in-daniel-ezra",
+      "name": {
+       "pt-BR": "Aramaico em Daniel e Esdras",
+       "en": "Aramaic in Daniel and Ezra",
+       "es": "Arameo en Daniel y Esdras",
+       "it": "Aramaico in Daniele ed Esdra"
+      },
+      "minLevel": 3,
+      "verses": [
+       "DAN.2.4",
+       "EZR.4.8"
+      ],
+      "keywords": [
+       "Daniel 2-7",
+       "Aramaic"
+      ],
+      "subtopics": []
+     }
+    ]
+   },
+   {
+    "id": "koine-greek",
+    "name": {
+     "pt-BR": "Grego koiné",
+     "en": "Koine Greek",
+     "es": "Griego koiné",
+     "it": "Greco koinè"
+    },
+    "summary": {
+     "pt-BR": "O idioma do Novo Testamento.",
+     "en": "The language of the New Testament.",
+     "es": "El idioma del Nuevo Testamento.",
+     "it": "La lingua del Nuovo Testamento."
+    },
+    "order": 5,
+    "minLevel": 1,
+    "prerequisites": [],
+    "topics": [
+     {
+      "id": "greek-alphabet-grammar",
+      "name": {
+       "pt-BR": "Alfabeto e gramática básica",
+       "en": "Alphabet and basic grammar",
+       "es": "Alfabeto y gramática básica",
+       "it": "Alfabeto e grammatica di base"
+      },
+      "minLevel": 2,
+      "verses": [
+       "JHN.1.1"
+      ],
+      "keywords": [
+       "alfabeto",
+       "verbos",
+       "alphabet"
+      ],
+      "subtopics": []
+     },
+     {
+      "id": "greek-key-words",
+      "name": {
+       "pt-BR": "Palavras-chave em grego",
+       "en": "Key Greek words",
+       "es": "Palabras clave en griego",
+       "it": "Parole chiave in greco"
+      },
+      "minLevel": 3,
+      "verses": [
+       "JHN.1.1",
+       "ROM.3.24",
+       "1JN.4.8"
+      ],
+      "keywords": [
+       "agape",
+       "logos",
+       "charis"
+      ],
+      "subtopics": []
+     }
+    ]
+   },
+   {
+    "id": "textual-criticism",
+    "name": {
+     "pt-BR": "Crítica textual",
+     "en": "Textual criticism",
+     "es": "Crítica textual",
+     "it": "Critica testuale"
+    },
+    "summary": {
+     "pt-BR": "Como chegamos ao texto que lemos.",
+     "en": "How we arrived at the text we read.",
+     "es": "Cómo llegamos al texto que leemos.",
+     "it": "Come siamo arrivati al testo che leggiamo."
+    },
+    "order": 6,
+    "minLevel": 3,
+    "prerequisites": [
+     "koine-greek"
+    ],
+    "topics": [
+     {
+      "id": "nt-manuscripts",
+      "name": {
+       "pt-BR": "Manuscritos do NT",
+       "en": "NT manuscripts",
+       "es": "Manuscritos del NT",
+       "it": "Manoscritti del NT"
+      },
+      "minLevel": 3,
+      "verses": [
+       "2TI.3.16"
+      ],
+      "keywords": [
+       "papiros",
+       "códices",
+       "papyri"
+      ],
+      "subtopics": []
+     },
+     {
+      "id": "textual-variants",
+      "name": {
+       "pt-BR": "Variantes textuais",
+       "en": "Textual variants",
+       "es": "Variantes textuales",
+       "it": "Varianti testuali"
+      },
+      "minLevel": 3,
+      "verses": [
+       "MRK.16.9",
+       "JHN.7.53"
+      ],
+      "keywords": [
+       "variantes",
+       "Marcos 16",
+       "variants"
+      ],
+      "subtopics": []
+     }
+    ]
+   },
+   {
+    "id": "ot-introduction",
+    "name": {
+     "pt-BR": "Introdução ao Antigo Testamento",
+     "en": "Introduction to the Old Testament",
+     "es": "Introducción al Antiguo Testamento",
+     "it": "Introduzione all'Antico Testamento"
+    },
+    "summary": {
+     "pt-BR": "Autoria, data, destinatários e propósito de cada livro do AT.",
+     "en": "Authorship, date, audience and purpose of each OT book.",
+     "es": "Autoría, fecha, destinatarios y propósito de cada libro del AT.",
+     "it": "Autore, data, destinatari e scopo di ogni libro dell'AT."
+    },
+    "order": 7,
+    "minLevel": 1,
+    "prerequisites": [],
+    "topics": [
+     {
+      "id": "pentateuch-intro",
+      "name": {
+       "pt-BR": "Pentateuco",
+       "en": "Pentateuch",
+       "es": "Pentateuco",
+       "it": "Pentateuco"
+      },
+      "minLevel": 2,
+      "verses": [
+       "GEN.1.1",
+       "LUK.24.44"
+      ],
+      "keywords": [
+       "Moisés",
+       "autoria",
+       "Moses"
+      ],
+      "subtopics": []
+     },
+     {
+      "id": "historical-books-intro",
+      "name": {
+       "pt-BR": "Livros históricos",
+       "en": "Historical books",
+       "es": "Libros históricos",
+       "it": "Libri storici"
+      },
+      "minLevel": 2,
+      "verses": [
+       "JOS.1.1",
+       "1SA.1.1"
+      ],
+      "keywords": [
+       "história",
+       "history"
+      ],
+      "subtopics": []
+     },
+     {
+      "id": "poetic-books-intro",
+      "name": {
+       "pt-BR": "Livros poéticos",
+       "en": "Poetic books",
+       "es": "Libros poéticos",
+       "it": "Libri poetici"
+      },
+      "minLevel": 2,
+      "verses": [
+       "PSA.1.1",
+       "JOB.1.1"
+      ],
+      "keywords": [
+       "poesia",
+       "poetry"
+      ],
+      "subtopics": []
+     },
+     {
+      "id": "prophets-intro",
+      "name": {
+       "pt-BR": "Livros proféticos",
+       "en": "Prophetic books",
+       "es": "Libros proféticos",
+       "it": "Libri profetici"
+      },
+      "minLevel": 2,
+      "verses": [
+       "ISA.1.1",
+       "JER.1.1"
+      ],
+      "keywords": [
+       "profetas maiores e menores",
+       "prophets"
+      ],
+      "subtopics": []
+     }
+    ]
+   },
+   {
+    "id": "nt-introduction",
+    "name": {
+     "pt-BR": "Introdução ao Novo Testamento",
+     "en": "Introduction to the New Testament",
+     "es": "Introducción al Nuevo Testamento",
+     "it": "Introduzione al Nuovo Testamento"
+    },
+    "summary": {
+     "pt-BR": "Autoria, data, destinatários e propósito de cada livro do NT.",
+     "en": "Authorship, date, audience and purpose of each NT book.",
+     "es": "Autoría, fecha, destinatarios y propósito de cada libro del NT.",
+     "it": "Autore, data, destinatari e scopo di ogni libro del NT."
+    },
+    "order": 8,
+    "minLevel": 1,
+    "prerequisites": [],
+    "topics": [
+     {
+      "id": "gospels-intro",
+      "name": {
+       "pt-BR": "Evangelhos",
+       "en": "Gospels",
+       "es": "Evangelios",
+       "it": "Vangeli"
+      },
+      "minLevel": 1,
+      "verses": [
+       "MAT.1.1",
+       "MRK.1.1",
+       "LUK.1.1",
+       "JHN.1.1"
+      ],
+      "keywords": [
+       "evangelhos",
+       "gospels"
+      ],
+      "subtopics": []
+     },
+     {
+      "id": "acts-intro",
+      "name": {
+       "pt-BR": "Atos",
+       "en": "Acts",
+       "es": "Hechos",
+       "it": "Atti"
+      },
+      "minLevel": 1,
+      "verses": [
+       "ACT.1.1"
+      ],
+      "keywords": [
+       "Lucas",
+       "Atos"
+      ],
+      "subtopics": []
+     },
+     {
+      "id": "epistles-intro",
+      "name": {
+       "pt-BR": "Epístolas",
+       "en": "Epistles",
+       "es": "Epístolas",
+       "it": "Lettere"
+      },
+      "minLevel": 2,
+      "verses": [
+       "ROM.1.1",
+       "HEB.1.1"
+      ],
+      "keywords": [
+       "cartas",
+       "epistles"
+      ],
+      "subtopics": []
+     },
+     {
+      "id": "revelation-intro",
+      "name": {
+       "pt-BR": "Apocalipse",
+       "en": "Revelation",
+       "es": "Apocalipsis",
+       "it": "Apocalisse"
+      },
+      "minLevel": 2,
+      "verses": [
+       "REV.1.1"
+      ],
+      "keywords": [
+       "Apocalipse",
+       "Revelation"
+      ],
+      "subtopics": []
+     }
+    ]
+   },
+   {
+    "id": "septuagint",
+    "name": {
+     "pt-BR": "Septuaginta",
+     "en": "Septuagint",
+     "es": "Septuaginta",
+     "it": "Settanta"
+    },
+    "summary": {
+     "pt-BR": "A Bíblia grega de Jesus e dos apóstolos.",
+     "en": "The Greek Bible of Jesus and the apostles.",
+     "es": "La Biblia griega de Jesús y los apóstoles.",
+     "it": "La Bibbia greca di Gesù e degli apostoli."
+    },
+    "order": 9,
+    "minLevel": 1,
+    "prerequisites": [],
+    "topics": [
+     {
+      "id": "lxx-origin",
+      "name": {
+       "pt-BR": "Origem da Septuaginta",
+       "en": "Origin of the Septuagint",
+       "es": "Origen de la Septuaginta",
+       "it": "Origine della Settanta"
+      },
+      "minLevel": 3,
+      "verses": [
+       "ACT.8.32",
+       "MAT.1.23"
+      ],
+      "keywords": [
+       "LXX",
+       "Aristeias"
+      ],
+      "subtopics": []
+     }
+    ]
+   },
+   {
+    "id": "dead-sea-scrolls",
+    "name": {
+     "pt-BR": "Manuscritos do Mar Morto",
+     "en": "Dead Sea Scrolls",
+     "es": "Manuscritos del Mar Muerto",
+     "it": "Manoscritti del Mar Morto"
+    },
+    "summary": {
+     "pt-BR": "Qumran e o que os rolos nos dizem sobre o AT.",
+     "en": "Qumran and what the scrolls tell us about the OT.",
+     "es": "Qumrán y lo que los rollos nos dicen sobre el AT.",
+     "it": "Qumran e ciò che i rotoli ci dicono sull'AT."
+    },
+    "order": 10,
+    "minLevel": 1,
+    "prerequisites": [],
+    "topics": [
+     {
+      "id": "qumran-isaiah-scroll",
+      "name": {
+       "pt-BR": "O rolo de Isaías",
+       "en": "The Isaiah scroll",
+       "es": "El rollo de Isaías",
+       "it": "Il rotolo di Isaia"
+      },
+      "minLevel": 3,
+      "verses": [
+       "ISA.53.1"
+      ],
+      "keywords": [
+       "Isaías",
+       "Qumran"
+      ],
+      "subtopics": []
+     }
+    ]
+   }
+  ]
+ }
+}

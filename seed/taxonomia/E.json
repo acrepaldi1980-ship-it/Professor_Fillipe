@@ -1,0 +1,665 @@
+{
+ "version": "2026-11-28",
+ "group": {
+  "id": "E",
+  "name": {
+   "pt-BR": "Contexto do Mundo Bíblico",
+   "en": "World of the Bible",
+   "es": "Contexto del Mundo Bíblico",
+   "it": "Contesto del mondo biblico"
+  },
+  "subjects": [
+   {
+    "id": "biblical-geography",
+    "name": {
+     "pt-BR": "Geografia bíblica",
+     "en": "Biblical geography",
+     "es": "Geografía bíblica",
+     "it": "Geografia biblica"
+    },
+    "summary": {
+     "pt-BR": "A terra onde a Bíblia aconteceu.",
+     "en": "The land where the Bible took place.",
+     "es": "La tierra donde ocurrió la Biblia.",
+     "it": "La terra in cui è accaduta la Bibbia."
+    },
+    "order": 1,
+    "minLevel": 1,
+    "prerequisites": [],
+    "topics": [
+     {
+      "id": "holy-land-regions",
+      "name": {
+       "pt-BR": "Regiões da Terra Santa",
+       "en": "Regions of the Holy Land",
+       "es": "Regiones de Tierra Santa",
+       "it": "Regioni della Terra Santa"
+      },
+      "minLevel": 1,
+      "verses": [
+       "DEU.8.7",
+       "GEN.12.1"
+      ],
+      "keywords": [
+       "Galileia",
+       "Judeia",
+       "Samaria",
+       "Galilee"
+      ],
+      "subtopics": []
+     },
+     {
+      "id": "journeys-routes",
+      "name": {
+       "pt-BR": "Rotas e viagens bíblicas",
+       "en": "Biblical routes and journeys",
+       "es": "Rutas y viajes bíblicos",
+       "it": "Itinerari e viaggi biblici"
+      },
+      "minLevel": 1,
+      "verses": [
+       "ACT.13.2",
+       "EXO.13.17"
+      ],
+      "keywords": [
+       "viagens de Paulo",
+       "êxodo",
+       "journeys"
+      ],
+      "subtopics": []
+     }
+    ]
+   },
+   {
+    "id": "biblical-archaeology",
+    "name": {
+     "pt-BR": "Arqueologia bíblica",
+     "en": "Biblical archaeology",
+     "es": "Arqueología bíblica",
+     "it": "Archeologia biblica"
+    },
+    "summary": {
+     "pt-BR": "O que a pá do arqueólogo confirma e ilumina.",
+     "en": "What the archaeologist's spade confirms and illuminates.",
+     "es": "Lo que la pala del arqueólogo confirma e ilumina.",
+     "it": "Ciò che la vanga dell'archeologo conferma e illumina."
+    },
+    "order": 2,
+    "minLevel": 1,
+    "prerequisites": [],
+    "topics": [
+     {
+      "id": "tel-dan-pool-siloam",
+      "name": {
+       "pt-BR": "Descobertas-chave",
+       "en": "Key discoveries",
+       "es": "Descubrimientos clave",
+       "it": "Scoperte chiave"
+      },
+      "minLevel": 2,
+      "verses": [
+       "2SA.7.16",
+       "JHN.9.7"
+      ],
+      "keywords": [
+       "Tel Dan",
+       "Siloé",
+       "Siloam"
+      ],
+      "subtopics": []
+     }
+    ]
+   },
+   {
+    "id": "history-of-israel",
+    "name": {
+     "pt-BR": "História de Israel",
+     "en": "History of Israel",
+     "es": "Historia de Israel",
+     "it": "Storia di Israele"
+    },
+    "summary": {
+     "pt-BR": "Dos patriarcas ao Segundo Templo.",
+     "en": "From the patriarchs to the Second Temple.",
+     "es": "De los patriarcas al Segundo Templo.",
+     "it": "Dai patriarchi al Secondo Tempio."
+    },
+    "order": 3,
+    "minLevel": 1,
+    "prerequisites": [],
+    "topics": [
+     {
+      "id": "patriarchs-period",
+      "name": {
+       "pt-BR": "Período patriarcal",
+       "en": "Patriarchal period",
+       "es": "Período patriarcal",
+       "it": "Periodo patriarcale"
+      },
+      "minLevel": 1,
+      "verses": [
+       "GEN.12.1"
+      ],
+      "keywords": [
+       "Abraão",
+       "Isaque",
+       "Jacó"
+      ],
+      "subtopics": []
+     },
+     {
+      "id": "united-divided-kingdom",
+      "name": {
+       "pt-BR": "Reino unido e dividido",
+       "en": "United and divided kingdom",
+       "es": "Reino unido y dividido",
+       "it": "Regno unito e diviso"
+      },
+      "minLevel": 2,
+      "verses": [
+       "1KI.12.16"
+      ],
+      "keywords": [
+       "Davi",
+       "Salomão",
+       "Cisma"
+      ],
+      "subtopics": []
+     },
+     {
+      "id": "exile-return",
+      "name": {
+       "pt-BR": "Exílio e retorno",
+       "en": "Exile and return",
+       "es": "Exilio y regreso",
+       "it": "Esilio e ritorno"
+      },
+      "minLevel": 2,
+      "verses": [
+       "2KI.25.1",
+       "EZR.1.1"
+      ],
+      "keywords": [
+       "Babilônia",
+       "Ciro",
+       "Babylon"
+      ],
+      "subtopics": []
+     }
+    ]
+   },
+   {
+    "id": "intertestamental-period",
+    "name": {
+     "pt-BR": "Período Interbíblico",
+     "en": "Intertestamental Period",
+     "es": "Período Intertestamentario",
+     "it": "Periodo intertestamentario"
+    },
+    "summary": {
+     "pt-BR": "Os 400 anos entre Malaquias e Mateus.",
+     "en": "The 400 years between Malachi and Matthew.",
+     "es": "Los 400 años entre Malaquías y Mateo.",
+     "it": "I 400 anni tra Malachia e Matteo."
+    },
+    "order": 4,
+    "minLevel": 2,
+    "prerequisites": [
+     "history-of-israel"
+    ],
+    "topics": [
+     {
+      "id": "maccabees",
+      "name": {
+       "pt-BR": "Macabeus",
+       "en": "Maccabees",
+       "es": "Macabeos",
+       "it": "Maccabei"
+      },
+      "minLevel": 2,
+      "verses": [
+       "DAN.11.31"
+      ],
+      "keywords": [
+       "Antíoco",
+       "Hanucá",
+       "Hanukkah"
+      ],
+      "subtopics": []
+     },
+     {
+      "id": "hellenism-judaism",
+      "name": {
+       "pt-BR": "Helenismo e judaísmo",
+       "en": "Hellenism and Judaism",
+       "es": "Helenismo y judaísmo",
+       "it": "Ellenismo e giudaismo"
+      },
+      "minLevel": 2,
+      "verses": [
+       "ACT.6.1"
+      ],
+      "keywords": [
+       "helenistas",
+       "Hellenists"
+      ],
+      "subtopics": []
+     }
+    ]
+   },
+   {
+    "id": "second-temple-judaism",
+    "name": {
+     "pt-BR": "Judaísmo do Segundo Templo",
+     "en": "Second Temple Judaism",
+     "es": "Judaísmo del Segundo Templo",
+     "it": "Giudaismo del Secondo Tempio"
+    },
+    "summary": {
+     "pt-BR": "Os grupos e ideias do tempo de Jesus.",
+     "en": "The groups and ideas of Jesus' time.",
+     "es": "Los grupos e ideas del tiempo de Jesús.",
+     "it": "I gruppi e le idee del tempo di Gesù."
+    },
+    "order": 5,
+    "minLevel": 2,
+    "prerequisites": [
+     "intertestamental-period"
+    ],
+    "topics": [
+     {
+      "id": "pharisees-sadducees",
+      "name": {
+       "pt-BR": "Fariseus e saduceus",
+       "en": "Pharisees and Sadducees",
+       "es": "Fariseos y saduceos",
+       "it": "Farisei e sadducei"
+      },
+      "minLevel": 1,
+      "verses": [
+       "MAT.3.7",
+       "ACT.23.8"
+      ],
+      "keywords": [
+       "fariseus",
+       "saduceus",
+       "Pharisees"
+      ],
+      "subtopics": []
+     },
+     {
+      "id": "essenes-zealots",
+      "name": {
+       "pt-BR": "Essênios e zelotes",
+       "en": "Essenes and Zealots",
+       "es": "Esenios y zelotes",
+       "it": "Esseni e zeloti"
+      },
+      "minLevel": 2,
+      "verses": [
+       "LUK.6.15"
+      ],
+      "keywords": [
+       "Qumran",
+       "zelotes"
+      ],
+      "subtopics": []
+     }
+    ]
+   },
+   {
+    "id": "roman-world",
+    "name": {
+     "pt-BR": "Império Romano e mundo greco-romano",
+     "en": "Roman Empire and the Greco-Roman world",
+     "es": "Imperio Romano y mundo grecorromano",
+     "it": "Impero romano e mondo greco-romano"
+    },
+    "summary": {
+     "pt-BR": "O cenário político e cultural do NT.",
+     "en": "The political and cultural setting of the NT.",
+     "es": "El escenario político y cultural del NT.",
+     "it": "Lo scenario politico e culturale del NT."
+    },
+    "order": 6,
+    "minLevel": 1,
+    "prerequisites": [],
+    "topics": [
+     {
+      "id": "roman-government-taxes",
+      "name": {
+       "pt-BR": "Governo romano e impostos",
+       "en": "Roman government and taxes",
+       "es": "Gobierno romano e impuestos",
+       "it": "Governo romano e tasse"
+      },
+      "minLevel": 2,
+      "verses": [
+       "LUK.2.1",
+       "MAT.22.21"
+      ],
+      "keywords": [
+       "César",
+       "censo",
+       "Caesar"
+      ],
+      "subtopics": []
+     },
+     {
+      "id": "greco-roman-religion",
+      "name": {
+       "pt-BR": "Religião greco-romana",
+       "en": "Greco-Roman religion",
+       "es": "Religión grecorromana",
+       "it": "Religione greco-romana"
+      },
+      "minLevel": 2,
+      "verses": [
+       "ACT.17.16",
+       "ACT.19.28"
+      ],
+      "keywords": [
+       "Ártemis",
+       "cultos",
+       "Artemis"
+      ],
+      "subtopics": []
+     }
+    ]
+   },
+   {
+    "id": "customs-culture",
+    "name": {
+     "pt-BR": "Usos e costumes",
+     "en": "Customs and culture",
+     "es": "Usos y costumbres",
+     "it": "Usi e costumi"
+    },
+    "summary": {
+     "pt-BR": "A vida diária no mundo bíblico.",
+     "en": "Daily life in the biblical world.",
+     "es": "La vida diaria en el mundo bíblico.",
+     "it": "La vita quotidiana nel mondo biblico."
+    },
+    "order": 7,
+    "minLevel": 1,
+    "prerequisites": [],
+    "topics": [
+     {
+      "id": "marriage-family-customs",
+      "name": {
+       "pt-BR": "Casamento e família",
+       "en": "Marriage and family",
+       "es": "Matrimonio y familia",
+       "it": "Matrimonio e famiglia"
+      },
+      "minLevel": 1,
+      "verses": [
+       "GEN.24.1",
+       "JHN.2.1"
+      ],
+      "keywords": [
+       "casamento",
+       "wedding"
+      ],
+      "subtopics": []
+     },
+     {
+      "id": "hospitality-honor",
+      "name": {
+       "pt-BR": "Hospitalidade e honra",
+       "en": "Hospitality and honor",
+       "es": "Hospitalidad y honor",
+       "it": "Ospitalità e onore"
+      },
+      "minLevel": 1,
+      "verses": [
+       "GEN.18.1",
+       "LUK.7.44"
+      ],
+      "keywords": [
+       "hospitalidade",
+       "hospitality"
+      ],
+      "subtopics": []
+     }
+    ]
+   },
+   {
+    "id": "calendar-feasts",
+    "name": {
+     "pt-BR": "Calendário e festas judaicas",
+     "en": "Calendar and Jewish feasts",
+     "es": "Calendario y fiestas judías",
+     "it": "Calendario e feste ebraiche"
+    },
+    "summary": {
+     "pt-BR": "O ano festivo de Israel e seu cumprimento em Cristo.",
+     "en": "Israel's festal year and its fulfillment in Christ.",
+     "es": "El año festivo de Israel y su cumplimiento en Cristo.",
+     "it": "L'anno festivo di Israele e il suo compimento in Cristo."
+    },
+    "order": 8,
+    "minLevel": 1,
+    "prerequisites": [],
+    "topics": [
+     {
+      "id": "passover-pentecost-tabernacles",
+      "name": {
+       "pt-BR": "Páscoa, Pentecostes e Tabernáculos",
+       "en": "Passover, Pentecost and Tabernacles",
+       "es": "Pascua, Pentecostés y Tabernáculos",
+       "it": "Pasqua, Pentecoste e Capanne"
+      },
+      "minLevel": 2,
+      "verses": [
+       "LEV.23.4",
+       "ACT.2.1",
+       "JHN.7.37"
+      ],
+      "keywords": [
+       "festas",
+       "feasts"
+      ],
+      "subtopics": []
+     },
+     {
+      "id": "day-of-atonement",
+      "name": {
+       "pt-BR": "Dia da Expiação",
+       "en": "Day of Atonement",
+       "es": "Día de la Expiación",
+       "it": "Giorno dell'Espiazione"
+      },
+      "minLevel": 2,
+      "verses": [
+       "LEV.16.1",
+       "HEB.9.7"
+      ],
+      "keywords": [
+       "Yom Kippur"
+      ],
+      "subtopics": []
+     }
+    ]
+   },
+   {
+    "id": "tabernacle-temple",
+    "name": {
+     "pt-BR": "Tabernáculo e Templo",
+     "en": "Tabernacle and Temple",
+     "es": "Tabernáculo y Templo",
+     "it": "Tabernacolo e Tempio"
+    },
+    "summary": {
+     "pt-BR": "A casa de Deus entre o povo.",
+     "en": "God's house among his people.",
+     "es": "La casa de Dios entre el pueblo.",
+     "it": "La casa di Dio in mezzo al popolo."
+    },
+    "order": 9,
+    "minLevel": 1,
+    "prerequisites": [],
+    "topics": [
+     {
+      "id": "tabernacle-furniture",
+      "name": {
+       "pt-BR": "O Tabernáculo e seus móveis",
+       "en": "The Tabernacle and its furniture",
+       "es": "El Tabernáculo y sus muebles",
+       "it": "Il Tabernacolo e i suoi arredi"
+      },
+      "minLevel": 1,
+      "verses": [
+       "EXO.25.8",
+       "EXO.26.1"
+      ],
+      "keywords": [
+       "arca",
+       "candelabro",
+       "ark"
+      ],
+      "subtopics": []
+     },
+     {
+      "id": "solomons-temple",
+      "name": {
+       "pt-BR": "Templo de Salomão",
+       "en": "Solomon's Temple",
+       "es": "Templo de Salomón",
+       "it": "Tempio di Salomone"
+      },
+      "minLevel": 1,
+      "verses": [
+       "1KI.6.1",
+       "1KI.8.10"
+      ],
+      "keywords": [
+       "Templo",
+       "temple"
+      ],
+      "subtopics": []
+     },
+     {
+      "id": "second-herods-temple",
+      "name": {
+       "pt-BR": "Segundo Templo e Templo de Herodes",
+       "en": "Second Temple and Herod's Temple",
+       "es": "Segundo Templo y Templo de Herodes",
+       "it": "Secondo Tempio e Tempio di Erode"
+      },
+      "minLevel": 2,
+      "verses": [
+       "EZR.6.15",
+       "JHN.2.20"
+      ],
+      "keywords": [
+       "Herodes",
+       "Herod"
+      ],
+      "subtopics": []
+     }
+    ]
+   },
+   {
+    "id": "weights-measures",
+    "name": {
+     "pt-BR": "Pesos, medidas e moedas",
+     "en": "Weights, measures and coins",
+     "es": "Pesos, medidas y monedas",
+     "it": "Pesi, misure e monete"
+    },
+    "summary": {
+     "pt-BR": "Para entender os números da Bíblia.",
+     "en": "To understand the numbers of the Bible.",
+     "es": "Para entender los números de la Biblia.",
+     "it": "Per capire i numeri della Bibbia."
+    },
+    "order": 10,
+    "minLevel": 1,
+    "prerequisites": [],
+    "topics": [
+     {
+      "id": "biblical-measures",
+      "name": {
+       "pt-BR": "Medidas e moedas bíblicas",
+       "en": "Biblical measures and coins",
+       "es": "Medidas y monedas bíblicas",
+       "it": "Misure e monete bibliche"
+      },
+      "minLevel": 1,
+      "verses": [
+       "MAT.18.24",
+       "LUK.21.2"
+      ],
+      "keywords": [
+       "talento",
+       "denário",
+       "denarius"
+      ],
+      "subtopics": []
+     }
+    ]
+   },
+   {
+    "id": "josephus-source",
+    "name": {
+     "pt-BR": "Flávio Josefo como fonte histórica",
+     "en": "Flavius Josephus as a historical source",
+     "es": "Flavio Josefo como fuente histórica",
+     "it": "Flavio Giuseppe come fonte storica"
+    },
+    "summary": {
+     "pt-BR": "O historiador do século I e o que ele diz sobre o mundo da Bíblia.",
+     "en": "The first-century historian and what he says about the biblical world.",
+     "es": "El historiador del siglo I y lo que dice sobre el mundo bíblico.",
+     "it": "Lo storico del I secolo e ciò che dice sul mondo biblico."
+    },
+    "order": 11,
+    "minLevel": 2,
+    "prerequisites": [
+     "second-temple-judaism"
+    ],
+    "topics": [
+     {
+      "id": "josephus-works",
+      "name": {
+       "pt-BR": "Obras de Josefo",
+       "en": "Works of Josephus",
+       "es": "Obras de Josefo",
+       "it": "Opere di Giuseppe Flavio"
+      },
+      "minLevel": 2,
+      "verses": [
+       "LUK.2.1"
+      ],
+      "keywords": [
+       "Antiguidades",
+       "Guerra dos Judeus",
+       "Antiquities"
+      ],
+      "subtopics": []
+     },
+     {
+      "id": "josephus-testimonium",
+      "name": {
+       "pt-BR": "O Testimonium Flavianum",
+       "en": "The Testimonium Flavianum",
+       "es": "El Testimonium Flavianum",
+       "it": "Il Testimonium Flavianum"
+      },
+      "minLevel": 3,
+      "verses": [
+       "MAT.27.2"
+      ],
+      "keywords": [
+       "Jesus em Josefo",
+       "Jesus in Josephus"
+      ],
+      "subtopics": []
+     }
+    ]
+   }
+  ]
+ }
+}

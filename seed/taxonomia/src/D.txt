@@ -1,0 +1,36 @@
+@group D | Exegese, Hermenêutica e Línguas | Exegesis, Hermeneutics and Languages | Exégesis, Hermenéutica y Lenguas | Esegesi, Ermeneutica e Lingue
+# hermeneutics | Hermenêutica | Hermeneutics | Hermenéutica | Ermeneutica | Como interpretar a Bíblia com fidelidade. | How to interpret the Bible faithfully. | Cómo interpretar la Biblia con fidelidad. | Come interpretare la Bibbia con fedeltà. | 1 |
+- hermeneutic-principles | Princípios de interpretação | Principles of interpretation | Principios de interpretación | Principi di interpretazione | 1 | 2TI.2.15; NEH.8.8; ACT.8.30 | interpretação, contexto, interpretation
+- literary-genres | Gêneros literários | Literary genres | Géneros literarios | Generi letterari | 2 | 2TI.3.16 | narrativa, poesia, profecia, genre
+- context | Contexto histórico e literário | Historical and literary context | Contexto histórico y literario | Contesto storico e letterario | 1 | ACT.17.22; GAL.4.4 | contexto, context
+- analogy-of-faith | Analogia da fé | Analogy of faith | Analogía de la fe | Analogia della fede | 2 | 2PE.1.20; ISA.28.10 | analogia, scriptura scripturae interpres
+- allegory-literal | Sentido literal e alegórico | Literal and allegorical senses | Sentido literal y alegórico | Senso letterale e allegorico | 3 | GAL.4.24; 1CO.9.9 | alegoria, literal, allegory
+# exegesis | Exegese do AT e do NT | Exegesis of the OT and NT | Exégesis del AT y del NT | Esegesi dell'AT e del NT | O método passo a passo de estudar um texto. | The step-by-step method of studying a text. | El método paso a paso de estudiar un texto. | Il metodo passo dopo passo per studiare un testo. | 2 | hermeneutics
+- exegesis-method | Método exegético | Exegetical method | Método exegético | Metodo esegetico | 2 | NEH.8.8; ACT.17.11 | exegese, observação, exegesis
+- ot-exegesis | Exegese do AT | OT exegesis | Exégesis del AT | Esegesi dell'AT | 3 | PSA.1.1; GEN.1.1 | exegese, AT
+- nt-exegesis | Exegese do NT | NT exegesis | Exégesis del NT | Esegesi del NT | 3 | ROM.1.16; JHN.1.1 | exegese, NT
+# biblical-hebrew | Hebraico bíblico | Biblical Hebrew | Hebreo bíblico | Ebraico biblico | O idioma do Antigo Testamento. | The language of the Old Testament. | El idioma del Antiguo Testamento. | La lingua dell'Antico Testamento. | 3 |
+- hebrew-alphabet-roots | Alfabeto e raízes | Alphabet and roots | Alfabeto y raíces | Alfabeto e radici | 2 | PSA.119.1 | alefbet, raízes, roots
+- hebrew-key-words | Palavras-chave em hebraico | Key Hebrew words | Palabras clave en hebreo | Parole chiave in ebraico | 3 | GEN.1.1; PSA.23.1; EXO.34.6 | hesed, shalom, ruach
+# biblical-aramaic | Aramaico bíblico | Biblical Aramaic | Arameo bíblico | Aramaico biblico | As partes do AT escritas em aramaico. | The parts of the OT written in Aramaic. | Las partes del AT escritas en arameo. | Le parti dell'AT scritte in aramaico. | 3 |
+- aramaic-in-daniel-ezra | Aramaico em Daniel e Esdras | Aramaic in Daniel and Ezra | Arameo en Daniel y Esdras | Aramaico in Daniele ed Esdra | 3 | DAN.2.4; EZR.4.8 | Daniel 2-7, Aramaic
+# koine-greek | Grego koiné | Koine Greek | Griego koiné | Greco koinè | O idioma do Novo Testamento. | The language of the New Testament. | El idioma del Nuevo Testamento. | La lingua del Nuovo Testamento. | 3 |
+- greek-alphabet-grammar | Alfabeto e gramática básica | Alphabet and basic grammar | Alfabeto y gramática básica | Alfabeto e grammatica di base | 2 | JHN.1.1 | alfabeto, verbos, alphabet
+- greek-key-words | Palavras-chave em grego | Key Greek words | Palabras clave en griego | Parole chiave in greco | 3 | JHN.1.1; ROM.3.24; 1JN.4.8 | agape, logos, charis
+# textual-criticism | Crítica textual | Textual criticism | Crítica textual | Critica testuale | Como chegamos ao texto que lemos. | How we arrived at the text we read. | Cómo llegamos al texto que leemos. | Come siamo arrivati al testo che leggiamo. | 3 | koine-greek
+- nt-manuscripts | Manuscritos do NT | NT manuscripts | Manuscritos del NT | Manoscritti del NT | 3 | 2TI.3.16 | papiros, códices, papyri
+- textual-variants | Variantes textuais | Textual variants | Variantes textuales | Varianti testuali | 3 | MRK.16.9; JHN.7.53 | variantes, Marcos 16, variants
+# ot-introduction | Introdução ao Antigo Testamento | Introduction to the Old Testament | Introducción al Antiguo Testamento | Introduzione all'Antico Testamento | Autoria, data, destinatários e propósito de cada livro do AT. | Authorship, date, audience and purpose of each OT book. | Autoría, fecha, destinatarios y propósito de cada libro del AT. | Autore, data, destinatari e scopo di ogni libro dell'AT. | 2 |
+- pentateuch-intro | Pentateuco | Pentateuch | Pentateuco | Pentateuco | 2 | GEN.1.1; LUK.24.44 | Moisés, autoria, Moses
+- historical-books-intro | Livros históricos | Historical books | Libros históricos | Libri storici | 2 | JOS.1.1; 1SA.1.1 | história, history
+- poetic-books-intro | Livros poéticos | Poetic books | Libros poéticos | Libri poetici | 2 | PSA.1.1; JOB.1.1 | poesia, poetry
+- prophets-intro | Livros proféticos | Prophetic books | Libros proféticos | Libri profetici | 2 | ISA.1.1; JER.1.1 | profetas maiores e menores, prophets
+# nt-introduction | Introdução ao Novo Testamento | Introduction to the New Testament | Introducción al Nuevo Testamento | Introduzione al Nuovo Testamento | Autoria, data, destinatários e propósito de cada livro do NT. | Authorship, date, audience and purpose of each NT book. | Autoría, fecha, destinatarios y propósito de cada libro del NT. | Autore, data, destinatari e scopo di ogni libro del NT. | 2 |
+- gospels-intro | Evangelhos | Gospels | Evangelios | Vangeli | 1 | MAT.1.1; MRK.1.1; LUK.1.1; JHN.1.1 | evangelhos, gospels
+- acts-intro | Atos | Acts | Hechos | Atti | 1 | ACT.1.1 | Lucas, Atos
+- epistles-intro | Epístolas | Epistles | Epístolas | Lettere | 2 | ROM.1.1; HEB.1.1 | cartas, epistles
+- revelation-intro | Apocalipse | Revelation | Apocalipsis | Apocalisse | 2 | REV.1.1 | Apocalipse, Revelation
+# septuagint | Septuaginta | Septuagint | Septuaginta | Settanta | A Bíblia grega de Jesus e dos apóstolos. | The Greek Bible of Jesus and the apostles. | La Biblia griega de Jesús y los apóstoles. | La Bibbia greca di Gesù e degli apostoli. | 3 |
+- lxx-origin | Origem da Septuaginta | Origin of the Septuagint | Origen de la Septuaginta | Origine della Settanta | 3 | ACT.8.32; MAT.1.23 | LXX, Aristeias
+# dead-sea-scrolls | Manuscritos do Mar Morto | Dead Sea Scrolls | Manuscritos del Mar Muerto | Manoscritti del Mar Morto | Qumran e o que os rolos nos dizem sobre o AT. | Qumran and what the scrolls tell us about the OT. | Qumrán y lo que los rollos nos dicen sobre el AT. | Qumran e ciò che i rotoli ci dicono sull'AT. | 3 |
+- qumran-isaiah-scroll | O rolo de Isaías | The Isaiah scroll | El rollo de Isaías | Il rotolo di Isaia | 3 | ISA.53.1 | Isaías, Qumran

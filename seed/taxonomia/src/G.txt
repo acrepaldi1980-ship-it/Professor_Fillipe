@@ -1,0 +1,41 @@
+@group G | Teologia Prática e Pastoral | Practical and Pastoral Theology | Teología Práctica y Pastoral | Teologia pratica e pastorale
+# homiletics | Homilética | Homiletics | Homilética | Omiletica | A arte de pregar a Palavra. | The art of preaching the Word. | El arte de predicar la Palabra. | L'arte di predicare la Parola. | 2 |
+- expository-preaching | Sermão expositivo | Expository sermon | Sermón expositivo | Sermone espositivo | 2 | NEH.8.8; 2TI.4.2 | expositivo, expository
+- topical-preaching | Sermão temático | Topical sermon | Sermón temático | Sermone tematico | 2 | ACT.17.22 | temático, topical
+- textual-preaching | Sermão textual | Textual sermon | Sermón textual | Sermone testuale | 2 | 1CO.2.2 | textual
+- sermon-structure | Estrutura do sermão | Sermon structure | Estructura del sermón | Struttura del sermone | 2 | 2TI.2.15 | introdução, pontos, conclusão, outline
+# liturgy-worship | Liturgia e Culto | Liturgy and Worship | Liturgia y Culto | Liturgia e Culto | Como a igreja se reúne para adorar. | How the church gathers to worship. | Cómo se reúne la iglesia para adorar. | Come la chiesa si riunisce per adorare. | 1 |
+- worship-biblical | Culto na Bíblia | Worship in the Bible | Culto en la Biblia | Culto nella Bibbia | 1 | JHN.4.24; ROM.12.1 | adoração, worship
+- order-of-service | Ordem do culto | Order of service | Orden del culto | Ordine del culto | 2 | 1CO.14.26; ACT.2.42 | liturgia, liturgy
+# hymnology | Hinologia | Hymnology | Himnología | Innologia | Os cânticos da Igreja ao longo dos séculos. | The Church's songs through the centuries. | Los cantos de la Iglesia a lo largo de los siglos. | I canti della Chiesa nel corso dei secoli. | 1 |
+- psalms-hymns-songs | Salmos, hinos e cânticos espirituais | Psalms, hymns and spiritual songs | Salmos, himnos y cánticos espirituales | Salmi, inni e cantici spirituali | 1 | EPH.5.19; COL.3.16 | hinos, hymns
+# pastoral-counseling | Aconselhamento pastoral | Pastoral counseling | Consejería pastoral | Consulenza pastorale | Cuidar de pessoas com a Palavra e com limites claros. | Caring for people with the Word and clear boundaries. | Cuidar de las personas con la Palabra y límites claros. | Prendersi cura delle persone con la Parola e confini chiari. | 2 |
+- counseling-principles | Princípios do aconselhamento | Counseling principles | Principios de la consejería | Principi della consulenza | 2 | GAL.6.1; PRO.11.14 | aconselhar, counsel
+- when-to-refer | Quando encaminhar | When to refer | Cuándo derivar | Quando indirizzare | 2 | PRO.15.22 | encaminhar, referral
+# missiology | Missiologia | Missiology | Misionología | Missiologia | A missão de Deus e o chamado da Igreja. | God's mission and the calling of the Church. | La misión de Dios y el llamado de la Iglesia. | La missione di Dio e la chiamata della Chiesa. | 1 |
+- mission-in-bible | A missão na Bíblia | Mission in the Bible | La misión en la Biblia | La missione nella Bibbia | 1 | GEN.12.3; MAT.28.19; ACT.1.8 | missão, mission
+- cross-cultural-mission | Missões transculturais | Cross-cultural missions | Misiones transculturales | Missioni interculturali | 2 | ACT.17.22; 1CO.9.22 | cultura, culture
+# evangelism | Evangelismo | Evangelism | Evangelismo | Evangelizzazione | Como compartilhar o evangelho. | How to share the gospel. | Cómo compartir el evangelio. | Come condividere il vangelo. | 1 |
+- sharing-gospel | Compartilhar o evangelho | Sharing the gospel | Compartir el evangelio | Condividere il vangelo | 1 | ROM.10.14; 1PE.3.15 | evangelho, gospel
+# christian-education | Educação Cristã e Escola Dominical | Christian Education and Sunday School | Educación Cristiana y Escuela Dominical | Educazione cristiana e Scuola domenicale | Ensinar a Bíblia a cada idade. | Teaching the Bible to every age. | Enseñar la Biblia a cada edad. | Insegnare la Bibbia a ogni età. | 1 |
+- lesson-planning | Planejamento de aula | Lesson planning | Planificación de la clase | Pianificazione della lezione | 1 | DEU.6.7; 2TI.2.2 | EBD, aula, lesson
+- teaching-by-age | Ensinar por faixa etária | Teaching by age group | Enseñar por grupo de edad | Insegnare per fascia d'età | 1 | PRO.22.6; MRK.10.14 | crianças, jovens, children
+# discipleship | Discipulado | Discipleship | Discipulado | Discepolato | Fazer discípulos e crescer em Cristo. | Making disciples and growing in Christ. | Hacer discípulos y crecer en Cristo. | Fare discepoli e crescere in Cristo. | 1 |
+- making-disciples | Fazer discípulos | Making disciples | Hacer discípulos | Fare discepoli | 1 | MAT.28.19; 2TI.2.2 | discípulo, disciple
+# christian-leadership | Liderança cristã | Christian leadership | Liderazgo cristiano | Leadership cristiana | Liderar como servo. | Leading as a servant. | Liderar como siervo. | Guidare da servo. | 2 |
+- servant-leadership | Liderança serva | Servant leadership | Liderazgo de siervo | Leadership di servizio | 2 | MRK.10.43; JHN.13.14 | servo, servant
+# church-administration | Administração eclesiástica | Church administration | Administración eclesiástica | Amministrazione ecclesiastica | Cuidar da casa com ordem e transparência. | Caring for the house with order and transparency. | Cuidar la casa con orden y transparencia. | Prendersi cura della casa con ordine e trasparenza. | 2 |
+- church-finances-order | Finanças e ordem | Finances and order | Finanzas y orden | Finanze e ordine | 2 | 1CO.14.40; 2CO.8.20 | finanças, finances
+# christian-ethics | Ética cristã | Christian ethics | Ética cristiana | Etica cristiana | Viver e decidir à luz da Palavra. | Living and deciding in the light of the Word. | Vivir y decidir a la luz de la Palabra. | Vivere e decidere alla luce della Parola. | 2 |
+- personal-ethics | Ética pessoal | Personal ethics | Ética personal | Etica personale | 1 | MIC.6.8; ROM.12.2 | caráter, character
+- social-ethics | Ética social | Social ethics | Ética social | Etica sociale | 2 | MIC.6.8; MAT.25.40 | justiça, justice
+- bioethics | Bioética | Bioethics | Bioética | Bioetica | 3 | PSA.139.13; GEN.9.6 | vida, life
+# theology-of-family | Teologia da Família | Theology of the Family | Teología de la Familia | Teologia della famiglia | Casamento, filhos e lar à luz da Escritura. | Marriage, children and home in light of Scripture. | Matrimonio, hijos y hogar a la luz de la Escritura. | Matrimonio, figli e casa alla luce della Scrittura. | 1 |
+- marriage | Casamento | Marriage | Matrimonio | Matrimonio | 1 | GEN.2.24; EPH.5.22; MAT.19.6 | casamento, marriage
+- parenting | Criação de filhos | Raising children | Crianza de los hijos | Educazione dei figli | 1 | EPH.6.4; PRO.22.6; DEU.6.7 | filhos, children
+# spirituality | Espiritualidade e disciplinas espirituais | Spirituality and spiritual disciplines | Espiritualidad y disciplinas espirituales | Spiritualità e discipline spirituali | Oração, jejum e meditação na Palavra. | Prayer, fasting and meditation on the Word. | Oración, ayuno y meditación en la Palabra. | Preghiera, digiuno e meditazione sulla Parola. | 1 |
+- prayer | Oração | Prayer | Oración | Preghiera | 1 | MAT.6.9; LUK.11.1; 1TH.5.17 | pai-nosso, Lord's Prayer
+- fasting | Jejum | Fasting | Ayuno | Digiuno | 1 | MAT.6.16; ISA.58.6 | jejum, fasting
+- meditation | Meditação na Palavra | Meditation on the Word | Meditación en la Palabra | Meditazione sulla Parola | 1 | PSA.1.2; JOS.1.8 | meditar, meditate
+# stewardship | Mordomia cristã | Christian stewardship | Mayordomía cristiana | Amministrazione cristiana | Tempo, talentos e bens a serviço de Deus. | Time, talents and possessions in God's service. | Tiempo, talentos y bienes al servicio de Dios. | Tempo, talenti e beni al servizio di Dio. | 1 |
+- tithes-offerings | Dízimos e ofertas | Tithes and offerings | Diezmos y ofrendas | Decime e offerte | 1 | MAL.3.10; 2CO.9.7 | dízimo, tithe

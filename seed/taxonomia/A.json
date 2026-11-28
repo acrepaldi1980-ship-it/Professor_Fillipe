@@ -1,0 +1,3530 @@
+{
+ "version": "2026-11-28",
+ "group": {
+  "id": "A",
+  "name": {
+   "pt-BR": "Teologia Sistemática",
+   "en": "Systematic Theology",
+   "es": "Teología Sistemática",
+   "it": "Teologia Sistematica"
+  },
+  "subjects": [
+   {
+    "id": "prolegomena",
+    "name": {
+     "pt-BR": "Prolegômenos",
+     "en": "Prolegomena",
+     "es": "Prolegómenos",
+     "it": "Prolegomeni"
+    },
+    "summary": {
+     "pt-BR": "O que é teologia, como se faz e de onde vem o conhecimento de Deus.",
+     "en": "What theology is, how it is done and where the knowledge of God comes from.",
+     "es": "Qué es la teología, cómo se hace y de dónde viene el conocimiento de Dios.",
+     "it": "Che cos'è la teologia, come si fa e da dove viene la conoscenza di Dio."
+    },
+    "order": 1,
+    "minLevel": 1,
+    "prerequisites": [],
+    "topics": [
+     {
+      "id": "what-is-theology",
+      "name": {
+       "pt-BR": "O que é teologia",
+       "en": "What is theology",
+       "es": "Qué es la teología",
+       "it": "Che cos'è la teologia"
+      },
+      "minLevel": 1,
+      "verses": [
+       "PSA.19.1",
+       "ROM.1.20",
+       "2TI.3.16"
+      ],
+      "keywords": [
+       "teologia",
+       "theos logos",
+       "doutrina",
+       "theology"
+      ],
+      "subtopics": []
+     },
+     {
+      "id": "theological-method",
+      "name": {
+       "pt-BR": "Método teológico",
+       "en": "Theological method",
+       "es": "Método teológico",
+       "it": "Metodo teologico"
+      },
+      "minLevel": 2,
+      "verses": [
+       "ACT.17.11",
+       "2TI.2.15",
+       "ISA.8.20"
+      ],
+      "keywords": [
+       "método",
+       "exegese",
+       "sistematização",
+       "method"
+      ],
+      "subtopics": []
+     },
+     {
+      "id": "sources-of-theology",
+      "name": {
+       "pt-BR": "Fontes: Escritura, tradição, razão e experiência",
+       "en": "Sources: Scripture, tradition, reason and experience",
+       "es": "Fuentes: Escritura, tradición, razón y experiencia",
+       "it": "Fonti: Scrittura, tradizione, ragione ed esperienza"
+      },
+      "minLevel": 2,
+      "verses": [
+       "2TI.3.16",
+       "2TH.2.15",
+       "ISA.1.18",
+       "ACT.17.11"
+      ],
+      "keywords": [
+       "quadrilátero wesleyano",
+       "sola scriptura",
+       "tradição",
+       "tradition"
+      ],
+      "subtopics": []
+     },
+     {
+      "id": "general-revelation",
+      "name": {
+       "pt-BR": "Revelação geral",
+       "en": "General revelation",
+       "es": "Revelación general",
+       "it": "Rivelazione generale"
+      },
+      "minLevel": 1,
+      "verses": [
+       "PSA.19.1",
+       "ROM.1.19",
+       "ROM.2.14",
+       "ACT.14.17"
+      ],
+      "keywords": [
+       "criação",
+       "consciência",
+       "natureza",
+       "creation"
+      ],
+      "subtopics": []
+     },
+     {
+      "id": "special-revelation",
+      "name": {
+       "pt-BR": "Revelação especial",
+       "en": "Special revelation",
+       "es": "Revelación especial",
+       "it": "Rivelazione speciale"
+      },
+      "minLevel": 1,
+      "verses": [
+       "HEB.1.1",
+       "2PE.1.21",
+       "JHN.1.18"
+      ],
+      "keywords": [
+       "profetas",
+       "Cristo",
+       "Escritura",
+       "prophets"
+      ],
+      "subtopics": []
+     }
+    ]
+   },
+   {
+    "id": "bibliology",
+    "name": {
+     "pt-BR": "Bibliologia",
+     "en": "Bibliology",
+     "es": "Bibliología",
+     "it": "Bibliologia"
+    },
+    "summary": {
+     "pt-BR": "A doutrina da Bíblia: inspiração, autoridade, cânon e transmissão do texto.",
+     "en": "The doctrine of the Bible: inspiration, authority, canon and transmission of the text.",
+     "es": "La doctrina de la Biblia: inspiración, autoridad, canon y transmisión del texto.",
+     "it": "La dottrina della Bibbia: ispirazione, autorità, canone e trasmissione del testo."
+    },
+    "order": 2,
+    "minLevel": 1,
+    "prerequisites": [
+     "prolegomena"
+    ],
+    "topics": [
+     {
+      "id": "inspiration",
+      "name": {
+       "pt-BR": "Inspiração",
+       "en": "Inspiration",
+       "es": "Inspiración",
+       "it": "Ispirazione"
+      },
+      "minLevel": 1,
+      "verses": [
+       "2TI.3.16",
+       "2PE.1.21"
+      ],
+      "keywords": [
+       "theopneustos",
+       "inspiração verbal",
+       "plenária",
+       "inspiration"
+      ],
+      "subtopics": []
+     },
+     {
+      "id": "inerrancy-infallibility",
+      "name": {
+       "pt-BR": "Inerrância e infalibilidade",
+       "en": "Inerrancy and infallibility",
+       "es": "Inerrancia e infalibilidad",
+       "it": "Inerranza e infallibilità"
+      },
+      "minLevel": 2,
+      "verses": [
+       "JHN.17.17",
+       "PSA.119.160",
+       "MAT.5.18"
+      ],
+      "keywords": [
+       "erro",
+       "verdade",
+       "Chicago",
+       "inerrancy"
+      ],
+      "subtopics": []
+     },
+     {
+      "id": "authority",
+      "name": {
+       "pt-BR": "Autoridade da Escritura",
+       "en": "Authority of Scripture",
+       "es": "Autoridad de la Escritura",
+       "it": "Autorità della Scrittura"
+      },
+      "minLevel": 1,
+      "verses": [
+       "ISA.40.8",
+       "MAT.4.4",
+       "2TI.3.16"
+      ],
+      "keywords": [
+       "autoridade",
+       "sola scriptura",
+       "authority"
+      ],
+      "subtopics": []
+     },
+     {
+      "id": "sufficiency-clarity",
+      "name": {
+       "pt-BR": "Suficiência e clareza",
+       "en": "Sufficiency and clarity",
+       "es": "Suficiencia y claridad",
+       "it": "Sufficienza e chiarezza"
+      },
+      "minLevel": 2,
+      "verses": [
+       "PSA.19.7",
+       "PSA.119.105",
+       "2TI.3.17"
+      ],
+      "keywords": [
+       "suficiência",
+       "perspicuidade",
+       "sufficiency"
+      ],
+      "subtopics": []
+     },
+     {
+      "id": "ot-canon",
+      "name": {
+       "pt-BR": "Cânon do Antigo Testamento",
+       "en": "Old Testament canon",
+       "es": "Canon del Antiguo Testamento",
+       "it": "Canone dell'Antico Testamento"
+      },
+      "minLevel": 2,
+      "verses": [
+       "LUK.24.44",
+       "ROM.3.2"
+      ],
+      "keywords": [
+       "cânon",
+       "Tanakh",
+       "Lei Profetas Escritos",
+       "canon"
+      ],
+      "subtopics": []
+     },
+     {
+      "id": "nt-canon",
+      "name": {
+       "pt-BR": "Cânon do Novo Testamento",
+       "en": "New Testament canon",
+       "es": "Canon del Nuevo Testamento",
+       "it": "Canone del Nuovo Testamento"
+      },
+      "minLevel": 2,
+      "verses": [
+       "2PE.3.15",
+       "1TH.5.27",
+       "COL.4.16"
+      ],
+      "keywords": [
+       "cânon",
+       "Atanásio",
+       "Muratori",
+       "canon"
+      ],
+      "subtopics": []
+     },
+     {
+      "id": "apocrypha-deuterocanon",
+      "name": {
+       "pt-BR": "Apócrifos e deuterocanônicos",
+       "en": "Apocrypha and deuterocanonical books",
+       "es": "Apócrifos y deuterocanónicos",
+       "it": "Apocrifi e deuterocanonici"
+      },
+      "minLevel": 2,
+      "verses": [
+       "2MA.12.45",
+       "LUK.24.44"
+      ],
+      "keywords": [
+       "apócrifos",
+       "Macabeus",
+       "Sirácida",
+       "apocrypha"
+      ],
+      "subtopics": []
+     },
+     {
+      "id": "illumination",
+      "name": {
+       "pt-BR": "Iluminação do Espírito",
+       "en": "Illumination by the Spirit",
+       "es": "Iluminación del Espíritu",
+       "it": "Illuminazione dello Spirito"
+      },
+      "minLevel": 2,
+      "verses": [
+       "1CO.2.12",
+       "EPH.1.18",
+       "JHN.16.13"
+      ],
+      "keywords": [
+       "iluminação",
+       "entendimento",
+       "illumination"
+      ],
+      "subtopics": []
+     },
+     {
+      "id": "transmission-textual-criticism",
+      "name": {
+       "pt-BR": "Transmissão e crítica textual",
+       "en": "Transmission and textual criticism",
+       "es": "Transmisión y crítica textual",
+       "it": "Trasmissione e critica testuale"
+      },
+      "minLevel": 3,
+      "verses": [
+       "MAT.5.18",
+       "ISA.40.8"
+      ],
+      "keywords": [
+       "manuscritos",
+       "variantes",
+       "Textus Receptus",
+       "manuscripts"
+      ],
+      "subtopics": []
+     }
+    ]
+   },
+   {
+    "id": "theology-proper",
+    "name": {
+     "pt-BR": "Teologia Própria (Teontologia)",
+     "en": "Theology Proper",
+     "es": "Teología Propia (Teontología)",
+     "it": "Teologia propria (Teontologia)"
+    },
+    "summary": {
+     "pt-BR": "Quem é Deus: sua existência, nomes, atributos, decretos e providência.",
+     "en": "Who God is: his existence, names, attributes, decrees and providence.",
+     "es": "Quién es Dios: su existencia, nombres, atributos, decretos y providencia.",
+     "it": "Chi è Dio: la sua esistenza, i nomi, gli attributi, i decreti e la provvidenza."
+    },
+    "order": 3,
+    "minLevel": 1,
+    "prerequisites": [],
+    "topics": [
+     {
+      "id": "existence-of-god",
+      "name": {
+       "pt-BR": "Existência de Deus e argumentos",
+       "en": "Existence of God and arguments",
+       "es": "Existencia de Dios y argumentos",
+       "it": "Esistenza di Dio e argomenti"
+      },
+      "minLevel": 2,
+      "verses": [
+       "GEN.1.1",
+       "HEB.11.6",
+       "PSA.14.1"
+      ],
+      "keywords": [
+       "argumento cosmológico",
+       "teleológico",
+       "ontológico",
+       "cosmological"
+      ],
+      "subtopics": []
+     },
+     {
+      "id": "names-of-god",
+      "name": {
+       "pt-BR": "Nomes de Deus",
+       "en": "Names of God",
+       "es": "Nombres de Dios",
+       "it": "Nomi di Dio"
+      },
+      "minLevel": 1,
+      "verses": [
+       "EXO.3.14",
+       "GEN.17.1",
+       "PSA.83.18"
+      ],
+      "keywords": [
+       "Yahweh",
+       "Elohim",
+       "Adonai",
+       "El Shaddai",
+       "names"
+      ],
+      "subtopics": []
+     },
+     {
+      "id": "incommunicable-attributes",
+      "name": {
+       "pt-BR": "Atributos incomunicáveis",
+       "en": "Incommunicable attributes",
+       "es": "Atributos incomunicables",
+       "it": "Attributi incomunicabili"
+      },
+      "minLevel": 2,
+      "verses": [
+       "PSA.90.2",
+       "MAL.3.6",
+       "PSA.139.7"
+      ],
+      "keywords": [
+       "eternidade",
+       "imutabilidade",
+       "onipresença",
+       "immutability"
+      ],
+      "subtopics": []
+     },
+     {
+      "id": "communicable-attributes",
+      "name": {
+       "pt-BR": "Atributos comunicáveis",
+       "en": "Communicable attributes",
+       "es": "Atributos comunicables",
+       "it": "Attributi comunicabili"
+      },
+      "minLevel": 1,
+      "verses": [
+       "1JN.4.8",
+       "ISA.6.3",
+       "EXO.34.6"
+      ],
+      "keywords": [
+       "amor",
+       "santidade",
+       "justiça",
+       "bondade",
+       "love"
+      ],
+      "subtopics": []
+     },
+     {
+      "id": "decrees-sovereignty",
+      "name": {
+       "pt-BR": "Decretos e soberania de Deus",
+       "en": "Decrees and sovereignty of God",
+       "es": "Decretos y soberanía de Dios",
+       "it": "Decreti e sovranità di Dio"
+      },
+      "minLevel": 3,
+      "verses": [
+       "EPH.1.11",
+       "ISA.46.10",
+       "DAN.4.35"
+      ],
+      "keywords": [
+       "decreto",
+       "soberania",
+       "predestinação",
+       "sovereignty"
+      ],
+      "subtopics": []
+     },
+     {
+      "id": "providence",
+      "name": {
+       "pt-BR": "Providência",
+       "en": "Providence",
+       "es": "Providencia",
+       "it": "Provvidenza"
+      },
+      "minLevel": 2,
+      "verses": [
+       "ROM.8.28",
+       "MAT.6.26",
+       "COL.1.17"
+      ],
+      "keywords": [
+       "cuidado",
+       "governo",
+       "concurso",
+       "providence"
+      ],
+      "subtopics": []
+     },
+     {
+      "id": "freedom-and-sovereignty",
+      "name": {
+       "pt-BR": "Soberania divina e liberdade humana",
+       "en": "Divine sovereignty and human freedom",
+       "es": "Soberanía divina y libertad humana",
+       "it": "Sovranità divina e libertà umana"
+      },
+      "minLevel": 3,
+      "verses": [
+       "PRO.16.9",
+       "PHP.2.12",
+       "ACT.2.23"
+      ],
+      "keywords": [
+       "livre-arbítrio",
+       "compatibilismo",
+       "free will"
+      ],
+      "subtopics": []
+     },
+     {
+      "id": "open-theism",
+      "name": {
+       "pt-BR": "Teísmo aberto (debate)",
+       "en": "Open theism (debate)",
+       "es": "Teísmo abierto (debate)",
+       "it": "Teismo aperto (dibattito)"
+      },
+      "minLevel": 3,
+      "verses": [
+       "ISA.46.10",
+       "GEN.22.12"
+      ],
+      "keywords": [
+       "presciência",
+       "abertismo",
+       "foreknowledge"
+      ],
+      "subtopics": []
+     }
+    ]
+   },
+   {
+    "id": "trinity",
+    "name": {
+     "pt-BR": "Trindade",
+     "en": "Trinity",
+     "es": "Trinidad",
+     "it": "Trinità"
+    },
+    "summary": {
+     "pt-BR": "Um só Deus em três pessoas: o que a Bíblia ensina e como a Igreja confessou.",
+     "en": "One God in three persons: what the Bible teaches and how the Church confessed it.",
+     "es": "Un solo Dios en tres personas: lo que enseña la Biblia y cómo lo confesó la Iglesia.",
+     "it": "Un solo Dio in tre persone: ciò che insegna la Bibbia e come la Chiesa l'ha confessato."
+    },
+    "order": 4,
+    "minLevel": 1,
+    "prerequisites": [
+     "theology-proper"
+    ],
+    "topics": [
+     {
+      "id": "trinity-biblical-basis",
+      "name": {
+       "pt-BR": "Fundamento bíblico da Trindade",
+       "en": "Biblical basis of the Trinity",
+       "es": "Fundamento bíblico de la Trinidad",
+       "it": "Fondamento biblico della Trinità"
+      },
+      "minLevel": 1,
+      "verses": [
+       "MAT.28.19",
+       "2CO.13.14",
+       "DEU.6.4",
+       "JHN.1.1"
+      ],
+      "keywords": [
+       "Pai Filho Espírito",
+       "shema",
+       "Trinity"
+      ],
+      "subtopics": []
+     },
+     {
+      "id": "trinity-history",
+      "name": {
+       "pt-BR": "Desenvolvimento histórico: Niceia e Constantinopla",
+       "en": "Historical development: Nicaea and Constantinople",
+       "es": "Desarrollo histórico: Nicea y Constantinopla",
+       "it": "Sviluppo storico: Nicea e Costantinopoli"
+      },
+      "minLevel": 2,
+      "verses": [
+       "JHN.1.1",
+       "JHN.10.30"
+      ],
+      "keywords": [
+       "Niceia",
+       "homoousios",
+       "credo niceno",
+       "Nicaea"
+      ],
+      "subtopics": []
+     },
+     {
+      "id": "intratrinitarian-relations",
+      "name": {
+       "pt-BR": "Relações intratrinitárias",
+       "en": "Intra-Trinitarian relations",
+       "es": "Relaciones intratrinitarias",
+       "it": "Relazioni intratrinitarie"
+      },
+      "minLevel": 3,
+      "verses": [
+       "JHN.5.19",
+       "JHN.15.26",
+       "JHN.14.16"
+      ],
+      "keywords": [
+       "geração eterna",
+       "processão",
+       "filioque",
+       "procession"
+      ],
+      "subtopics": []
+     },
+     {
+      "id": "trinity-heresies",
+      "name": {
+       "pt-BR": "Heresias: modalismo, arianismo e triteísmo",
+       "en": "Heresies: modalism, Arianism and tritheism",
+       "es": "Herejías: modalismo, arrianismo y triteísmo",
+       "it": "Eresie: modalismo, arianesimo e triteismo"
+      },
+      "minLevel": 2,
+      "verses": [
+       "JHN.1.1",
+       "COL.2.9"
+      ],
+      "keywords": [
+       "Sabélio",
+       "Ário",
+       "modalismo",
+       "Arius"
+      ],
+      "subtopics": []
+     },
+     {
+      "id": "oneness-vs-trinitarian",
+      "name": {
+       "pt-BR": "Unicismo e trinitarianismo",
+       "en": "Oneness and Trinitarianism",
+       "es": "Unicismo y trinitarismo",
+       "it": "Unicismo e trinitarismo"
+      },
+      "minLevel": 3,
+      "verses": [
+       "MAT.28.19",
+       "ACT.2.38",
+       "JHN.14.9"
+      ],
+      "keywords": [
+       "Jesus Only",
+       "unicismo",
+       "oneness"
+      ],
+      "subtopics": []
+     }
+    ]
+   },
+   {
+    "id": "christology",
+    "name": {
+     "pt-BR": "Cristologia",
+     "en": "Christology",
+     "es": "Cristología",
+     "it": "Cristologia"
+    },
+    "summary": {
+     "pt-BR": "Quem é Jesus Cristo, o que fez e o que faz: pessoa, obra e ofícios.",
+     "en": "Who Jesus Christ is, what he did and what he does: person, work and offices.",
+     "es": "Quién es Jesucristo, qué hizo y qué hace: persona, obra y oficios.",
+     "it": "Chi è Gesù Cristo, che cosa ha fatto e che cosa fa: persona, opera e uffici."
+    },
+    "order": 5,
+    "minLevel": 1,
+    "prerequisites": [
+     "trinity"
+    ],
+    "topics": [
+     {
+      "id": "preexistence-of-christ",
+      "name": {
+       "pt-BR": "Preexistência de Cristo",
+       "en": "Pre-existence of Christ",
+       "es": "Preexistencia de Cristo",
+       "it": "Preesistenza di Cristo"
+      },
+      "minLevel": 2,
+      "verses": [
+       "JHN.1.1",
+       "JHN.8.58",
+       "COL.1.17"
+      ],
+      "keywords": [
+       "Logos",
+       "preexistência",
+       "pre-existence"
+      ],
+      "subtopics": []
+     },
+     {
+      "id": "incarnation",
+      "name": {
+       "pt-BR": "Encarnação",
+       "en": "Incarnation",
+       "es": "Encarnación",
+       "it": "Incarnazione"
+      },
+      "minLevel": 1,
+      "verses": [
+       "JHN.1.14",
+       "PHP.2.6",
+       "GAL.4.4"
+      ],
+      "keywords": [
+       "encarnação",
+       "Verbo",
+       "incarnation"
+      ],
+      "subtopics": []
+     },
+     {
+      "id": "virgin-birth",
+      "name": {
+       "pt-BR": "Nascimento virginal",
+       "en": "Virgin birth",
+       "es": "Nacimiento virginal",
+       "it": "Nascita verginale"
+      },
+      "minLevel": 1,
+      "verses": [
+       "ISA.7.14",
+       "MAT.1.23",
+       "LUK.1.35"
+      ],
+      "keywords": [
+       "virgem",
+       "almah",
+       "parthenos",
+       "virgin"
+      ],
+      "subtopics": []
+     },
+     {
+      "id": "hypostatic-union",
+      "name": {
+       "pt-BR": "União hipostática e Calcedônia",
+       "en": "Hypostatic union and Chalcedon",
+       "es": "Unión hipostática y Calcedonia",
+       "it": "Unione ipostatica e Calcedonia"
+      },
+      "minLevel": 3,
+      "verses": [
+       "COL.2.9",
+       "JHN.1.14",
+       "HEB.2.17"
+      ],
+      "keywords": [
+       "duas naturezas",
+       "Calcedônia",
+       "Chalcedon"
+      ],
+      "subtopics": []
+     },
+     {
+      "id": "kenosis",
+      "name": {
+       "pt-BR": "Kenosis",
+       "en": "Kenosis",
+       "es": "Kenosis",
+       "it": "Kenosis"
+      },
+      "minLevel": 3,
+      "verses": [
+       "PHP.2.7",
+       "2CO.8.9"
+      ],
+      "keywords": [
+       "esvaziamento",
+       "kenosis",
+       "self-emptying"
+      ],
+      "subtopics": []
+     },
+     {
+      "id": "offices-of-christ",
+      "name": {
+       "pt-BR": "Ofícios de Cristo: profeta, sacerdote e rei",
+       "en": "Offices of Christ: prophet, priest and king",
+       "es": "Oficios de Cristo: profeta, sacerdote y rey",
+       "it": "Uffici di Cristo: profeta, sacerdote e re"
+      },
+      "minLevel": 2,
+      "verses": [
+       "DEU.18.15",
+       "HEB.4.14",
+       "REV.19.16"
+      ],
+      "keywords": [
+       "profeta sacerdote rei",
+       "offices"
+      ],
+      "subtopics": []
+     },
+     {
+      "id": "life-and-ministry-of-christ",
+      "name": {
+       "pt-BR": "Vida e ministério de Cristo",
+       "en": "Life and ministry of Christ",
+       "es": "Vida y ministerio de Cristo",
+       "it": "Vita e ministero di Cristo"
+      },
+      "minLevel": 1,
+      "verses": [
+       "LUK.4.18",
+       "MAT.4.23",
+       "ACT.10.38"
+      ],
+      "keywords": [
+       "ministério",
+       "milagres",
+       "ministry"
+      ],
+      "subtopics": []
+     },
+     {
+      "id": "death-of-christ",
+      "name": {
+       "pt-BR": "Morte de Cristo",
+       "en": "Death of Christ",
+       "es": "Muerte de Cristo",
+       "it": "Morte di Cristo"
+      },
+      "minLevel": 1,
+      "verses": [
+       "ISA.53.5",
+       "ROM.5.8",
+       "1CO.15.3"
+      ],
+      "keywords": [
+       "cruz",
+       "sacrifício",
+       "cross"
+      ],
+      "subtopics": []
+     },
+     {
+      "id": "resurrection-of-christ",
+      "name": {
+       "pt-BR": "Ressurreição de Cristo",
+       "en": "Resurrection of Christ",
+       "es": "Resurrección de Cristo",
+       "it": "Risurrezione di Cristo"
+      },
+      "minLevel": 1,
+      "verses": [
+       "1CO.15.3",
+       "ROM.1.4",
+       "LUK.24.39"
+      ],
+      "keywords": [
+       "ressurreição",
+       "túmulo vazio",
+       "resurrection"
+      ],
+      "subtopics": []
+     },
+     {
+      "id": "ascension-and-intercession",
+      "name": {
+       "pt-BR": "Ascensão e intercessão",
+       "en": "Ascension and intercession",
+       "es": "Ascensión e intercesión",
+       "it": "Ascensione e intercessione"
+      },
+      "minLevel": 2,
+      "verses": [
+       "ACT.1.9",
+       "HEB.7.25",
+       "ROM.8.34"
+      ],
+      "keywords": [
+       "ascensão",
+       "sumo sacerdote",
+       "ascension"
+      ],
+      "subtopics": []
+     },
+     {
+      "id": "atonement-theories",
+      "name": {
+       "pt-BR": "Teorias da expiação",
+       "en": "Theories of the atonement",
+       "es": "Teorías de la expiación",
+       "it": "Teorie dell'espiazione"
+      },
+      "minLevel": 3,
+      "verses": [
+       "ISA.53.5",
+       "ROM.3.25",
+       "MRK.10.45",
+       "1PE.2.24"
+      ],
+      "keywords": [
+       "substituição penal",
+       "Christus Victor",
+       "resgate",
+       "substitution"
+      ],
+      "subtopics": []
+     },
+     {
+      "id": "christological-heresies",
+      "name": {
+       "pt-BR": "Heresias cristológicas",
+       "en": "Christological heresies",
+       "es": "Herejías cristológicas",
+       "it": "Eresie cristologiche"
+      },
+      "minLevel": 3,
+      "verses": [
+       "1JN.4.2",
+       "COL.2.9"
+      ],
+      "keywords": [
+       "docetismo",
+       "nestorianismo",
+       "eutiquianismo",
+       "docetism"
+      ],
+      "subtopics": []
+     }
+    ]
+   },
+   {
+    "id": "pneumatology",
+    "name": {
+     "pt-BR": "Pneumatologia (Paracletologia)",
+     "en": "Pneumatology (Paracletology)",
+     "es": "Pneumatología (Paracletología)",
+     "it": "Pneumatologia (Paracletologia)"
+    },
+    "summary": {
+     "pt-BR": "Quem é o Espírito Santo e o que faz na vida do crente e da Igreja.",
+     "en": "Who the Holy Spirit is and what he does in the life of the believer and the Church.",
+     "es": "Quién es el Espíritu Santo y qué hace en la vida del creyente y de la Iglesia.",
+     "it": "Chi è lo Spirito Santo e che cosa fa nella vita del credente e della Chiesa."
+    },
+    "order": 6,
+    "minLevel": 1,
+    "prerequisites": [
+     "trinity"
+    ],
+    "topics": [
+     {
+      "id": "personality-deity-of-spirit",
+      "name": {
+       "pt-BR": "Personalidade e divindade do Espírito",
+       "en": "Personality and deity of the Spirit",
+       "es": "Personalidad y deidad del Espíritu",
+       "it": "Personalità e divinità dello Spirito"
+      },
+      "minLevel": 1,
+      "verses": [
+       "ACT.5.3",
+       "JHN.14.26",
+       "1CO.2.10"
+      ],
+      "keywords": [
+       "Espírito Santo",
+       "pessoa",
+       "Holy Spirit",
+       "person"
+      ],
+      "subtopics": []
+     },
+     {
+      "id": "names-symbols-of-spirit",
+      "name": {
+       "pt-BR": "Nomes e símbolos do Espírito",
+       "en": "Names and symbols of the Spirit",
+       "es": "Nombres y símbolos del Espíritu",
+       "it": "Nomi e simboli dello Spirito"
+      },
+      "minLevel": 1,
+      "verses": [
+       "JHN.14.16",
+       "ACT.2.3",
+       "JHN.3.8"
+      ],
+      "keywords": [
+       "pomba",
+       "fogo",
+       "vento",
+       "óleo",
+       "dove"
+      ],
+      "subtopics": []
+     },
+     {
+      "id": "spirit-in-ot",
+      "name": {
+       "pt-BR": "O Espírito no Antigo Testamento",
+       "en": "The Spirit in the Old Testament",
+       "es": "El Espíritu en el Antiguo Testamento",
+       "it": "Lo Spirito nell'Antico Testamento"
+      },
+      "minLevel": 2,
+      "verses": [
+       "GEN.1.2",
+       "JDG.6.34",
+       "JOL.2.28"
+      ],
+      "keywords": [
+       "ruach",
+       "unção",
+       "ruach"
+      ],
+      "subtopics": []
+     },
+     {
+      "id": "spirit-in-christ",
+      "name": {
+       "pt-BR": "O Espírito na vida de Cristo",
+       "en": "The Spirit in the life of Christ",
+       "es": "El Espíritu en la vida de Cristo",
+       "it": "Lo Spirito nella vita di Cristo"
+      },
+      "minLevel": 2,
+      "verses": [
+       "LUK.3.22",
+       "LUK.4.1",
+       "LUK.4.18"
+      ],
+      "keywords": [
+       "batismo de Jesus",
+       "unção",
+       "anointing"
+      ],
+      "subtopics": []
+     },
+     {
+      "id": "spirit-in-church",
+      "name": {
+       "pt-BR": "O Espírito na Igreja",
+       "en": "The Spirit in the Church",
+       "es": "El Espíritu en la Iglesia",
+       "it": "Lo Spirito nella Chiesa"
+      },
+      "minLevel": 1,
+      "verses": [
+       "ACT.2.1",
+       "1CO.12.13",
+       "EPH.2.22"
+      ],
+      "keywords": [
+       "Pentecostes",
+       "Pentecost"
+      ],
+      "subtopics": []
+     },
+     {
+      "id": "regeneration-indwelling",
+      "name": {
+       "pt-BR": "Regeneração e habitação do Espírito",
+       "en": "Regeneration and indwelling of the Spirit",
+       "es": "Regeneración y habitación del Espíritu",
+       "it": "Rigenerazione e inabitazione dello Spirito"
+      },
+      "minLevel": 2,
+      "verses": [
+       "JHN.3.5",
+       "ROM.8.9",
+       "1CO.6.19"
+      ],
+      "keywords": [
+       "novo nascimento",
+       "habitação",
+       "new birth"
+      ],
+      "subtopics": []
+     },
+     {
+      "id": "sealing-and-guarantee",
+      "name": {
+       "pt-BR": "Selo e penhor do Espírito",
+       "en": "Sealing and guarantee of the Spirit",
+       "es": "Sello y garantía del Espíritu",
+       "it": "Sigillo e caparra dello Spirito"
+      },
+      "minLevel": 2,
+      "verses": [
+       "EPH.1.13",
+       "EPH.4.30",
+       "2CO.1.22"
+      ],
+      "keywords": [
+       "selo",
+       "penhor",
+       "arrabon",
+       "seal"
+      ],
+      "subtopics": []
+     },
+     {
+      "id": "filling-of-spirit",
+      "name": {
+       "pt-BR": "Enchimento do Espírito",
+       "en": "Filling of the Spirit",
+       "es": "Llenura del Espíritu",
+       "it": "Riempimento dello Spirito"
+      },
+      "minLevel": 1,
+      "verses": [
+       "EPH.5.18",
+       "ACT.4.31"
+      ],
+      "keywords": [
+       "cheio do Espírito",
+       "plenitude",
+       "filling"
+      ],
+      "subtopics": []
+     },
+     {
+      "id": "baptism-in-spirit",
+      "name": {
+       "pt-BR": "Batismo no Espírito Santo",
+       "en": "Baptism in the Holy Spirit",
+       "es": "Bautismo en el Espíritu Santo",
+       "it": "Battesimo nello Spirito Santo"
+      },
+      "minLevel": 2,
+      "verses": [
+       "ACT.1.5",
+       "ACT.2.4",
+       "ACT.8.17",
+       "ACT.10.44",
+       "ACT.19.6",
+       "1CO.12.13"
+      ],
+      "keywords": [
+       "batismo no Espírito",
+       "subsequência",
+       "evidência inicial",
+       "Spirit baptism"
+      ],
+      "subtopics": [
+       {
+        "id": "bsh-pentecostal-view",
+        "name": {
+         "pt-BR": "Visão pentecostal",
+         "en": "Pentecostal view",
+         "es": "Visión pentecostal",
+         "it": "Visione pentecostale"
+        },
+        "minLevel": 2,
+        "verses": [
+         "ACT.2.4",
+         "ACT.19.6"
+        ],
+        "keywords": [
+         "experiência subsequente",
+         "línguas",
+         "subsequent"
+        ]
+       },
+       {
+        "id": "bsh-charismatic-view",
+        "name": {
+         "pt-BR": "Visão carismática",
+         "en": "Charismatic view",
+         "es": "Visión carismática",
+         "it": "Visione carismatica"
+        },
+        "minLevel": 2,
+        "verses": [
+         "ACT.1.8",
+         "ACT.8.17"
+        ],
+        "keywords": [
+         "carismático",
+         "renovação",
+         "charismatic"
+        ]
+       },
+       {
+        "id": "bsh-reformed-view",
+        "name": {
+         "pt-BR": "Visão reformada",
+         "en": "Reformed view",
+         "es": "Visión reformada",
+         "it": "Visione riformata"
+        },
+        "minLevel": 2,
+        "verses": [
+         "1CO.12.13",
+         "ROM.8.9"
+        ],
+        "keywords": [
+         "conversão-iniciação",
+         "Lloyd-Jones",
+         "initiation"
+        ]
+       },
+       {
+        "id": "bsh-wesleyan-view",
+        "name": {
+         "pt-BR": "Visão wesleyana e de santidade",
+         "en": "Wesleyan and holiness view",
+         "es": "Visión wesleyana y de santidad",
+         "it": "Visione wesleyana e della santità"
+        },
+        "minLevel": 2,
+        "verses": [
+         "ACT.15.8",
+         "ACT.15.9"
+        ],
+        "keywords": [
+         "segunda bênção",
+         "santidade",
+         "second blessing"
+        ]
+       }
+      ]
+     },
+     {
+      "id": "spiritual-gifts",
+      "name": {
+       "pt-BR": "Dons espirituais",
+       "en": "Spiritual gifts",
+       "es": "Dones espirituales",
+       "it": "Doni spirituali"
+      },
+      "minLevel": 1,
+      "verses": [
+       "1CO.12.4",
+       "ROM.12.6",
+       "EPH.4.11"
+      ],
+      "keywords": [
+       "charismata",
+       "dons",
+       "gifts"
+      ],
+      "subtopics": []
+     },
+     {
+      "id": "continuationism-cessationism",
+      "name": {
+       "pt-BR": "Continuísmo e cessacionismo",
+       "en": "Continuationism and cessationism",
+       "es": "Continuismo y cesacionismo",
+       "it": "Continuismo e cessazionismo"
+      },
+      "minLevel": 3,
+      "verses": [
+       "1CO.13.8",
+       "EPH.2.20",
+       "HEB.2.4"
+      ],
+      "keywords": [
+       "cessacionismo",
+       "continuísmo",
+       "cessationism"
+      ],
+      "subtopics": []
+     },
+     {
+      "id": "fruit-of-spirit",
+      "name": {
+       "pt-BR": "Fruto do Espírito",
+       "en": "Fruit of the Spirit",
+       "es": "Fruto del Espíritu",
+       "it": "Frutto dello Spirito"
+      },
+      "minLevel": 1,
+      "verses": [
+       "GAL.5.22",
+       "GAL.5.23"
+      ],
+      "keywords": [
+       "fruto",
+       "amor",
+       "alegria",
+       "paz",
+       "fruit"
+      ],
+      "subtopics": []
+     },
+     {
+      "id": "tongues",
+      "name": {
+       "pt-BR": "Línguas",
+       "en": "Tongues",
+       "es": "Lenguas",
+       "it": "Lingue"
+      },
+      "minLevel": 2,
+      "verses": [
+       "ACT.2.4",
+       "1CO.14.2",
+       "1CO.12.10"
+      ],
+      "keywords": [
+       "glossolalia",
+       "línguas",
+       "glossolalia"
+      ],
+      "subtopics": []
+     },
+     {
+      "id": "prophecy-gift",
+      "name": {
+       "pt-BR": "Profecia",
+       "en": "Prophecy",
+       "es": "Profecía",
+       "it": "Profezia"
+      },
+      "minLevel": 2,
+      "verses": [
+       "1CO.14.3",
+       "1TH.5.20",
+       "ACT.21.10"
+      ],
+      "keywords": [
+       "profecia",
+       "discernimento",
+       "prophecy"
+      ],
+      "subtopics": []
+     },
+     {
+      "id": "healing-gift",
+      "name": {
+       "pt-BR": "Cura",
+       "en": "Healing",
+       "es": "Sanidad",
+       "it": "Guarigione"
+      },
+      "minLevel": 2,
+      "verses": [
+       "JAS.5.14",
+       "1CO.12.9",
+       "EXO.15.26"
+      ],
+      "keywords": [
+       "cura divina",
+       "sanidade",
+       "divine healing"
+      ],
+      "subtopics": []
+     },
+     {
+      "id": "blasphemy-against-spirit",
+      "name": {
+       "pt-BR": "Blasfêmia contra o Espírito",
+       "en": "Blasphemy against the Spirit",
+       "es": "Blasfemia contra el Espíritu",
+       "it": "Bestemmia contro lo Spirito"
+      },
+      "minLevel": 2,
+      "verses": [
+       "MAT.12.31",
+       "MRK.3.29"
+      ],
+      "keywords": [
+       "pecado imperdoável",
+       "unpardonable sin"
+      ],
+      "subtopics": []
+     }
+    ]
+   },
+   {
+    "id": "angelology",
+    "name": {
+     "pt-BR": "Angelologia",
+     "en": "Angelology",
+     "es": "Angelología",
+     "it": "Angelologia"
+    },
+    "summary": {
+     "pt-BR": "Os anjos: natureza, ordens e ministério.",
+     "en": "Angels: nature, orders and ministry.",
+     "es": "Los ángeles: naturaleza, órdenes y ministerio.",
+     "it": "Gli angeli: natura, ordini e ministero."
+    },
+    "order": 7,
+    "minLevel": 1,
+    "prerequisites": [],
+    "topics": [
+     {
+      "id": "nature-of-angels",
+      "name": {
+       "pt-BR": "Natureza dos anjos",
+       "en": "Nature of angels",
+       "es": "Naturaleza de los ángeles",
+       "it": "Natura degli angeli"
+      },
+      "minLevel": 1,
+      "verses": [
+       "HEB.1.14",
+       "PSA.104.4",
+       "COL.1.16"
+      ],
+      "keywords": [
+       "anjos",
+       "espíritos",
+       "angels"
+      ],
+      "subtopics": []
+     },
+     {
+      "id": "angelic-hierarchy",
+      "name": {
+       "pt-BR": "Hierarquia angelical",
+       "en": "Angelic hierarchy",
+       "es": "Jerarquía angelical",
+       "it": "Gerarchia angelica"
+      },
+      "minLevel": 2,
+      "verses": [
+       "DAN.10.13",
+       "JUD.1.9",
+       "1TH.4.16"
+      ],
+      "keywords": [
+       "Miguel",
+       "Gabriel",
+       "arcanjo",
+       "archangel"
+      ],
+      "subtopics": []
+     },
+     {
+      "id": "ministry-of-angels",
+      "name": {
+       "pt-BR": "Ministério dos anjos",
+       "en": "Ministry of angels",
+       "es": "Ministerio de los ángeles",
+       "it": "Ministero degli angeli"
+      },
+      "minLevel": 1,
+      "verses": [
+       "HEB.1.14",
+       "PSA.91.11",
+       "LUK.2.10"
+      ],
+      "keywords": [
+       "anjos guardiães",
+       "mensageiros",
+       "messengers"
+      ],
+      "subtopics": []
+     },
+     {
+      "id": "angel-of-the-lord",
+      "name": {
+       "pt-BR": "O Anjo do Senhor",
+       "en": "The Angel of the Lord",
+       "es": "El Ángel del Señor",
+       "it": "L'Angelo del Signore"
+      },
+      "minLevel": 3,
+      "verses": [
+       "GEN.16.7",
+       "EXO.3.2",
+       "JDG.13.18"
+      ],
+      "keywords": [
+       "teofania",
+       "cristofania",
+       "theophany"
+      ],
+      "subtopics": []
+     },
+     {
+      "id": "cherubim-seraphim",
+      "name": {
+       "pt-BR": "Querubins e serafins",
+       "en": "Cherubim and seraphim",
+       "es": "Querubines y serafines",
+       "it": "Cherubini e serafini"
+      },
+      "minLevel": 2,
+      "verses": [
+       "EZK.10.1",
+       "ISA.6.2",
+       "GEN.3.24"
+      ],
+      "keywords": [
+       "querubim",
+       "serafim",
+       "cherubim"
+      ],
+      "subtopics": []
+     }
+    ]
+   },
+   {
+    "id": "satanology-demonology",
+    "name": {
+     "pt-BR": "Satanologia e Demonologia",
+     "en": "Satanology and Demonology",
+     "es": "Satanología y Demonología",
+     "it": "Satanologia e Demonologia"
+    },
+    "summary": {
+     "pt-BR": "Satanás e os demônios: origem, ação e derrota final.",
+     "en": "Satan and the demons: origin, activity and final defeat.",
+     "es": "Satanás y los demonios: origen, acción y derrota final.",
+     "it": "Satana e i demoni: origine, azione e sconfitta finale."
+    },
+    "order": 8,
+    "minLevel": 2,
+    "prerequisites": [
+     "angelology"
+    ],
+    "topics": [
+     {
+      "id": "origin-fall-of-satan",
+      "name": {
+       "pt-BR": "Origem e queda de Satanás",
+       "en": "Origin and fall of Satan",
+       "es": "Origen y caída de Satanás",
+       "it": "Origine e caduta di Satana"
+      },
+      "minLevel": 2,
+      "verses": [
+       "ISA.14.12",
+       "EZK.28.12",
+       "LUK.10.18"
+      ],
+      "keywords": [
+       "queda",
+       "Lúcifer",
+       "Lucifer"
+      ],
+      "subtopics": []
+     },
+     {
+      "id": "names-of-satan",
+      "name": {
+       "pt-BR": "Nomes de Satanás",
+       "en": "Names of Satan",
+       "es": "Nombres de Satanás",
+       "it": "Nomi di Satana"
+      },
+      "minLevel": 1,
+      "verses": [
+       "JHN.8.44",
+       "REV.12.9",
+       "1PE.5.8"
+      ],
+      "keywords": [
+       "diabo",
+       "acusador",
+       "serpente",
+       "devil"
+      ],
+      "subtopics": []
+     },
+     {
+      "id": "demons",
+      "name": {
+       "pt-BR": "Demônios",
+       "en": "Demons",
+       "es": "Demonios",
+       "it": "Demoni"
+      },
+      "minLevel": 2,
+      "verses": [
+       "MAT.12.43",
+       "MRK.5.9",
+       "JAS.2.19"
+      ],
+      "keywords": [
+       "demônios",
+       "espíritos imundos",
+       "demons"
+      ],
+      "subtopics": []
+     },
+     {
+      "id": "possession-oppression",
+      "name": {
+       "pt-BR": "Possessão e opressão",
+       "en": "Possession and oppression",
+       "es": "Posesión y opresión",
+       "it": "Possessione e oppressione"
+      },
+      "minLevel": 3,
+      "verses": [
+       "MRK.5.1",
+       "ACT.10.38",
+       "1JN.4.4"
+      ],
+      "keywords": [
+       "possessão",
+       "opressão",
+       "possession"
+      ],
+      "subtopics": []
+     },
+     {
+      "id": "spiritual-warfare",
+      "name": {
+       "pt-BR": "Batalha espiritual",
+       "en": "Spiritual warfare",
+       "es": "Guerra espiritual",
+       "it": "Battaglia spirituale"
+      },
+      "minLevel": 2,
+      "verses": [
+       "EPH.6.12",
+       "2CO.10.4",
+       "JAS.4.7"
+      ],
+      "keywords": [
+       "armadura",
+       "guerra espiritual",
+       "armor"
+      ],
+      "subtopics": []
+     },
+     {
+      "id": "deliverance",
+      "name": {
+       "pt-BR": "Libertação",
+       "en": "Deliverance",
+       "es": "Liberación",
+       "it": "Liberazione"
+      },
+      "minLevel": 2,
+      "verses": [
+       "MRK.16.17",
+       "LUK.11.20",
+       "ACT.16.18"
+      ],
+      "keywords": [
+       "libertação",
+       "exorcismo",
+       "deliverance"
+      ],
+      "subtopics": []
+     },
+     {
+      "id": "final-destiny-of-satan",
+      "name": {
+       "pt-BR": "Destino final de Satanás",
+       "en": "Final destiny of Satan",
+       "es": "Destino final de Satanás",
+       "it": "Destino finale di Satana"
+      },
+      "minLevel": 2,
+      "verses": [
+       "REV.20.10",
+       "MAT.25.41"
+      ],
+      "keywords": [
+       "lago de fogo",
+       "derrota",
+       "lake of fire"
+      ],
+      "subtopics": []
+     }
+    ]
+   },
+   {
+    "id": "anthropology",
+    "name": {
+     "pt-BR": "Antropologia",
+     "en": "Anthropology",
+     "es": "Antropología",
+     "it": "Antropologia"
+    },
+    "summary": {
+     "pt-BR": "O ser humano: criação, imagem de Deus, constituição e dignidade.",
+     "en": "The human being: creation, image of God, constitution and dignity.",
+     "es": "El ser humano: creación, imagen de Dios, constitución y dignidad.",
+     "it": "L'essere umano: creazione, immagine di Dio, costituzione e dignità."
+    },
+    "order": 9,
+    "minLevel": 1,
+    "prerequisites": [],
+    "topics": [
+     {
+      "id": "creation-of-man",
+      "name": {
+       "pt-BR": "Criação do homem",
+       "en": "Creation of man",
+       "es": "Creación del hombre",
+       "it": "Creazione dell'uomo"
+      },
+      "minLevel": 1,
+      "verses": [
+       "GEN.1.27",
+       "GEN.2.7",
+       "PSA.139.14"
+      ],
+      "keywords": [
+       "criação",
+       "Adão",
+       "Adam"
+      ],
+      "subtopics": []
+     },
+     {
+      "id": "image-of-god",
+      "name": {
+       "pt-BR": "Imagem de Deus",
+       "en": "Image of God",
+       "es": "Imagen de Dios",
+       "it": "Immagine di Dio"
+      },
+      "minLevel": 1,
+      "verses": [
+       "GEN.1.26",
+       "GEN.9.6",
+       "JAS.3.9"
+      ],
+      "keywords": [
+       "imago Dei",
+       "imagem e semelhança",
+       "imago Dei"
+      ],
+      "subtopics": []
+     },
+     {
+      "id": "dichotomy-trichotomy",
+      "name": {
+       "pt-BR": "Dicotomia e tricotomia",
+       "en": "Dichotomy and trichotomy",
+       "es": "Dicotomía y tricotomía",
+       "it": "Dicotomia e tricotomia"
+      },
+      "minLevel": 2,
+      "verses": [
+       "1TH.5.23",
+       "HEB.4.12",
+       "MAT.10.28"
+      ],
+      "keywords": [
+       "corpo alma espírito",
+       "body soul spirit"
+      ],
+      "subtopics": []
+     },
+     {
+      "id": "origin-of-soul",
+      "name": {
+       "pt-BR": "Origem da alma",
+       "en": "Origin of the soul",
+       "es": "Origen del alma",
+       "it": "Origine dell'anima"
+      },
+      "minLevel": 3,
+      "verses": [
+       "ECC.12.7",
+       "ZEC.12.1",
+       "HEB.12.9"
+      ],
+      "keywords": [
+       "criacionismo",
+       "traducianismo",
+       "traducianism"
+      ],
+      "subtopics": []
+     },
+     {
+      "id": "sexuality-gender-creation",
+      "name": {
+       "pt-BR": "Sexualidade e gênero na Criação",
+       "en": "Sexuality and gender in Creation",
+       "es": "Sexualidad y género en la Creación",
+       "it": "Sessualità e genere nella Creazione"
+      },
+      "minLevel": 2,
+      "verses": [
+       "GEN.1.27",
+       "GEN.2.24",
+       "MAT.19.4"
+      ],
+      "keywords": [
+       "homem e mulher",
+       "casamento",
+       "male and female"
+      ],
+      "subtopics": []
+     },
+     {
+      "id": "human-dignity",
+      "name": {
+       "pt-BR": "Dignidade humana",
+       "en": "Human dignity",
+       "es": "Dignidad humana",
+       "it": "Dignità umana"
+      },
+      "minLevel": 1,
+      "verses": [
+       "PSA.8.4",
+       "GEN.9.6",
+       "MAT.6.26"
+      ],
+      "keywords": [
+       "dignidade",
+       "valor",
+       "dignity"
+      ],
+      "subtopics": []
+     }
+    ]
+   },
+   {
+    "id": "hamartiology",
+    "name": {
+     "pt-BR": "Hamartiologia",
+     "en": "Hamartiology",
+     "es": "Hamartiología",
+     "it": "Amartiologia"
+    },
+    "summary": {
+     "pt-BR": "O pecado: origem, natureza, consequências e alcance.",
+     "en": "Sin: its origin, nature, consequences and reach.",
+     "es": "El pecado: origen, naturaleza, consecuencias y alcance.",
+     "it": "Il peccato: origine, natura, conseguenze e portata."
+    },
+    "order": 10,
+    "minLevel": 1,
+    "prerequisites": [
+     "anthropology"
+    ],
+    "topics": [
+     {
+      "id": "origin-of-evil",
+      "name": {
+       "pt-BR": "Origem do mal",
+       "en": "Origin of evil",
+       "es": "Origen del mal",
+       "it": "Origine del male"
+      },
+      "minLevel": 2,
+      "verses": [
+       "GEN.3.1",
+       "EZK.28.15",
+       "JAS.1.13"
+      ],
+      "keywords": [
+       "mal",
+       "teodiceia",
+       "evil"
+      ],
+      "subtopics": []
+     },
+     {
+      "id": "the-fall",
+      "name": {
+       "pt-BR": "A queda",
+       "en": "The Fall",
+       "es": "La caída",
+       "it": "La caduta"
+      },
+      "minLevel": 1,
+      "verses": [
+       "GEN.3.6",
+       "ROM.5.12"
+      ],
+      "keywords": [
+       "queda",
+       "Éden",
+       "Eden"
+      ],
+      "subtopics": []
+     },
+     {
+      "id": "original-sin",
+      "name": {
+       "pt-BR": "Pecado original",
+       "en": "Original sin",
+       "es": "Pecado original",
+       "it": "Peccato originale"
+      },
+      "minLevel": 2,
+      "verses": [
+       "ROM.5.12",
+       "PSA.51.5",
+       "EPH.2.3"
+      ],
+      "keywords": [
+       "pecado original",
+       "herança",
+       "original sin"
+      ],
+      "subtopics": []
+     },
+     {
+      "id": "total-depravity",
+      "name": {
+       "pt-BR": "Depravação total",
+       "en": "Total depravity",
+       "es": "Depravación total",
+       "it": "Depravazione totale"
+      },
+      "minLevel": 3,
+      "verses": [
+       "JER.17.9",
+       "ROM.3.10",
+       "EPH.2.1"
+      ],
+      "keywords": [
+       "depravação",
+       "inabilidade",
+       "depravity"
+      ],
+      "subtopics": []
+     },
+     {
+      "id": "imputation",
+      "name": {
+       "pt-BR": "Imputação",
+       "en": "Imputation",
+       "es": "Imputación",
+       "it": "Imputazione"
+      },
+      "minLevel": 3,
+      "verses": [
+       "ROM.5.19",
+       "1CO.15.22"
+      ],
+      "keywords": [
+       "imputação",
+       "federalismo",
+       "imputation"
+      ],
+      "subtopics": []
+     },
+     {
+      "id": "nature-types-of-sin",
+      "name": {
+       "pt-BR": "Natureza e tipos de pecado",
+       "en": "Nature and types of sin",
+       "es": "Naturaleza y tipos de pecado",
+       "it": "Natura e tipi di peccato"
+      },
+      "minLevel": 1,
+      "verses": [
+       "1JN.3.4",
+       "ROM.14.23",
+       "JAS.4.17"
+      ],
+      "keywords": [
+       "pecado",
+       "transgressão",
+       "sin"
+      ],
+      "subtopics": []
+     },
+     {
+      "id": "consequences-of-sin",
+      "name": {
+       "pt-BR": "Consequências do pecado",
+       "en": "Consequences of sin",
+       "es": "Consecuencias del pecado",
+       "it": "Conseguenze del peccato"
+      },
+      "minLevel": 1,
+      "verses": [
+       "ROM.6.23",
+       "ISA.59.2",
+       "GEN.3.16"
+      ],
+      "keywords": [
+       "morte",
+       "separação",
+       "death"
+      ],
+      "subtopics": []
+     },
+     {
+      "id": "unpardonable-sin",
+      "name": {
+       "pt-BR": "Pecado imperdoável",
+       "en": "Unpardonable sin",
+       "es": "Pecado imperdonable",
+       "it": "Peccato imperdonabile"
+      },
+      "minLevel": 2,
+      "verses": [
+       "MAT.12.31",
+       "HEB.6.4",
+       "HEB.10.26"
+      ],
+      "keywords": [
+       "imperdoável",
+       "unpardonable"
+      ],
+      "subtopics": []
+     }
+    ]
+   },
+   {
+    "id": "soteriology",
+    "name": {
+     "pt-BR": "Soteriologia",
+     "en": "Soteriology",
+     "es": "Soteriología",
+     "it": "Soteriologia"
+    },
+    "summary": {
+     "pt-BR": "A salvação: da graça e da eleição até a glorificação.",
+     "en": "Salvation: from grace and election to glorification.",
+     "es": "La salvación: desde la gracia y la elección hasta la glorificación.",
+     "it": "La salvezza: dalla grazia e dall'elezione fino alla glorificazione."
+    },
+    "order": 11,
+    "minLevel": 1,
+    "prerequisites": [
+     "hamartiology",
+     "christology"
+    ],
+    "topics": [
+     {
+      "id": "grace",
+      "name": {
+       "pt-BR": "Graça",
+       "en": "Grace",
+       "es": "Gracia",
+       "it": "Grazia"
+      },
+      "minLevel": 1,
+      "verses": [
+       "EPH.2.8",
+       "TIT.2.11",
+       "ROM.3.24"
+      ],
+      "keywords": [
+       "graça",
+       "charis",
+       "grace"
+      ],
+      "subtopics": []
+     },
+     {
+      "id": "election-predestination",
+      "name": {
+       "pt-BR": "Eleição e predestinação",
+       "en": "Election and predestination",
+       "es": "Elección y predestinación",
+       "it": "Elezione e predestinazione"
+      },
+      "minLevel": 3,
+      "verses": [
+       "EPH.1.4",
+       "ROM.8.29",
+       "ROM.9.11"
+      ],
+      "keywords": [
+       "eleição",
+       "predestinação",
+       "election"
+      ],
+      "subtopics": [
+       {
+        "id": "calvinism-five-points",
+        "name": {
+         "pt-BR": "Calvinismo: os 5 pontos",
+         "en": "Calvinism: the five points",
+         "es": "Calvinismo: los 5 puntos",
+         "it": "Calvinismo: i 5 punti"
+        },
+        "minLevel": 3,
+        "verses": [
+         "JHN.6.44",
+         "ROM.9.16"
+        ],
+        "keywords": [
+         "TULIP",
+         "Dort",
+         "TULIP"
+        ]
+       },
+       {
+        "id": "arminianism-remonstrance",
+        "name": {
+         "pt-BR": "Arminianismo e a Remonstrância",
+         "en": "Arminianism and the Remonstrance",
+         "es": "Arminianismo y la Remonstrancia",
+         "it": "Arminianismo e la Rimostranza"
+        },
+        "minLevel": 3,
+        "verses": [
+         "1TI.2.4",
+         "2PE.3.9"
+        ],
+        "keywords": [
+         "Armínio",
+         "remonstrantes",
+         "Arminius"
+        ]
+       }
+      ]
+     },
+     {
+      "id": "calling",
+      "name": {
+       "pt-BR": "Chamado",
+       "en": "Calling",
+       "es": "Llamamiento",
+       "it": "Chiamata"
+      },
+      "minLevel": 2,
+      "verses": [
+       "ROM.8.30",
+       "2TI.1.9",
+       "MAT.22.14"
+      ],
+      "keywords": [
+       "chamado eficaz",
+       "vocação",
+       "calling"
+      ],
+      "subtopics": []
+     },
+     {
+      "id": "regeneration",
+      "name": {
+       "pt-BR": "Regeneração",
+       "en": "Regeneration",
+       "es": "Regeneración",
+       "it": "Rigenerazione"
+      },
+      "minLevel": 1,
+      "verses": [
+       "JHN.3.3",
+       "TIT.3.5",
+       "2CO.5.17"
+      ],
+      "keywords": [
+       "novo nascimento",
+       "born again"
+      ],
+      "subtopics": []
+     },
+     {
+      "id": "conversion",
+      "name": {
+       "pt-BR": "Conversão: arrependimento e fé",
+       "en": "Conversion: repentance and faith",
+       "es": "Conversión: arrepentimiento y fe",
+       "it": "Conversione: pentimento e fede"
+      },
+      "minLevel": 1,
+      "verses": [
+       "MRK.1.15",
+       "ACT.20.21",
+       "ACT.3.19"
+      ],
+      "keywords": [
+       "arrependimento",
+       "fé",
+       "repentance"
+      ],
+      "subtopics": []
+     },
+     {
+      "id": "justification",
+      "name": {
+       "pt-BR": "Justificação",
+       "en": "Justification",
+       "es": "Justificación",
+       "it": "Giustificazione"
+      },
+      "minLevel": 2,
+      "verses": [
+       "ROM.3.28",
+       "ROM.5.1",
+       "GAL.2.16",
+       "JAS.2.24"
+      ],
+      "keywords": [
+       "justificação pela fé",
+       "justification"
+      ],
+      "subtopics": []
+     },
+     {
+      "id": "adoption",
+      "name": {
+       "pt-BR": "Adoção",
+       "en": "Adoption",
+       "es": "Adopción",
+       "it": "Adozione"
+      },
+      "minLevel": 1,
+      "verses": [
+       "ROM.8.15",
+       "GAL.4.5",
+       "EPH.1.5"
+      ],
+      "keywords": [
+       "filhos de Deus",
+       "adoption"
+      ],
+      "subtopics": []
+     },
+     {
+      "id": "union-with-christ",
+      "name": {
+       "pt-BR": "União com Cristo",
+       "en": "Union with Christ",
+       "es": "Unión con Cristo",
+       "it": "Unione con Cristo"
+      },
+      "minLevel": 2,
+      "verses": [
+       "JHN.15.5",
+       "ROM.6.5",
+       "GAL.2.20"
+      ],
+      "keywords": [
+       "em Cristo",
+       "union"
+      ],
+      "subtopics": []
+     },
+     {
+      "id": "sanctification",
+      "name": {
+       "pt-BR": "Santificação",
+       "en": "Sanctification",
+       "es": "Santificación",
+       "it": "Santificazione"
+      },
+      "minLevel": 2,
+      "verses": [
+       "1TH.4.3",
+       "HEB.12.14",
+       "1TH.5.23"
+      ],
+      "keywords": [
+       "santidade",
+       "santificação",
+       "holiness"
+      ],
+      "subtopics": [
+       {
+        "id": "sanct-reformed",
+        "name": {
+         "pt-BR": "Santificação: visão reformada",
+         "en": "Sanctification: Reformed view",
+         "es": "Santificación: visión reformada",
+         "it": "Santificazione: visione riformata"
+        },
+        "minLevel": 3,
+        "verses": [
+         "PHP.2.12",
+         "ROM.7.19"
+        ],
+        "keywords": [
+         "progressiva",
+         "Reformed"
+        ]
+       },
+       {
+        "id": "sanct-wesleyan-holiness",
+        "name": {
+         "pt-BR": "Santificação: wesleyana e de santidade",
+         "en": "Sanctification: Wesleyan and holiness",
+         "es": "Santificación: wesleyana y de santidad",
+         "it": "Santificazione: wesleyana e della santità"
+        },
+        "minLevel": 3,
+        "verses": [
+         "1TH.5.23",
+         "MAT.5.48"
+        ],
+        "keywords": [
+         "perfeição cristã",
+         "inteira santificação",
+         "entire sanctification"
+        ]
+       },
+       {
+        "id": "sanct-pentecostal",
+        "name": {
+         "pt-BR": "Santificação: visão pentecostal",
+         "en": "Sanctification: Pentecostal view",
+         "es": "Santificación: visión pentecostal",
+         "it": "Santificazione: visione pentecostale"
+        },
+        "minLevel": 3,
+        "verses": [
+         "HEB.12.14",
+         "ROM.6.22"
+        ],
+        "keywords": [
+         "obra consumada",
+         "Pentecostal"
+        ]
+       },
+       {
+        "id": "sanct-keswick",
+        "name": {
+         "pt-BR": "Santificação: Keswick",
+         "en": "Sanctification: Keswick",
+         "es": "Santificación: Keswick",
+         "it": "Santificazione: Keswick"
+        },
+        "minLevel": 3,
+        "verses": [
+         "GAL.2.20",
+         "ROM.6.11"
+        ],
+        "keywords": [
+         "vida mais elevada",
+         "Keswick"
+        ]
+       }
+      ]
+     },
+     {
+      "id": "perseverance-apostasy",
+      "name": {
+       "pt-BR": "Perseverança e possibilidade de apostasia",
+       "en": "Perseverance and the possibility of apostasy",
+       "es": "Perseverancia y posibilidad de apostasía",
+       "it": "Perseveranza e possibilità di apostasia"
+      },
+      "minLevel": 3,
+      "verses": [
+       "JHN.10.28",
+       "HEB.6.4",
+       "PHP.1.6",
+       "HEB.10.26"
+      ],
+      "keywords": [
+       "perseverança dos santos",
+       "apostasia",
+       "perseverance"
+      ],
+      "subtopics": []
+     },
+     {
+      "id": "glorification",
+      "name": {
+       "pt-BR": "Glorificação",
+       "en": "Glorification",
+       "es": "Glorificación",
+       "it": "Glorificazione"
+      },
+      "minLevel": 2,
+      "verses": [
+       "ROM.8.30",
+       "PHP.3.21",
+       "1JN.3.2"
+      ],
+      "keywords": [
+       "glorificação",
+       "glorification"
+      ],
+      "subtopics": []
+     }
+    ]
+   },
+   {
+    "id": "ecclesiology",
+    "name": {
+     "pt-BR": "Eclesiologia",
+     "en": "Ecclesiology",
+     "es": "Eclesiología",
+     "it": "Ecclesiologia"
+    },
+    "summary": {
+     "pt-BR": "A Igreja: natureza, marcas, governo, ministérios e missão.",
+     "en": "The Church: nature, marks, government, ministries and mission.",
+     "es": "La Iglesia: naturaleza, marcas, gobierno, ministerios y misión.",
+     "it": "La Chiesa: natura, note, governo, ministeri e missione."
+    },
+    "order": 12,
+    "minLevel": 1,
+    "prerequisites": [],
+    "topics": [
+     {
+      "id": "nature-metaphors-church",
+      "name": {
+       "pt-BR": "Natureza e metáforas da Igreja",
+       "en": "Nature and metaphors of the Church",
+       "es": "Naturaleza y metáforas de la Iglesia",
+       "it": "Natura e metafore della Chiesa"
+      },
+      "minLevel": 1,
+      "verses": [
+       "EPH.1.22",
+       "1CO.12.27",
+       "1PE.2.9"
+      ],
+      "keywords": [
+       "corpo de Cristo",
+       "noiva",
+       "ekklesia",
+       "body of Christ"
+      ],
+      "subtopics": []
+     },
+     {
+      "id": "universal-local-church",
+      "name": {
+       "pt-BR": "Igreja universal e local",
+       "en": "Universal and local church",
+       "es": "Iglesia universal y local",
+       "it": "Chiesa universale e locale"
+      },
+      "minLevel": 2,
+      "verses": [
+       "MAT.16.18",
+       "1CO.1.2",
+       "HEB.12.23"
+      ],
+      "keywords": [
+       "igreja visível",
+       "invisível",
+       "local"
+      ],
+      "subtopics": []
+     },
+     {
+      "id": "marks-of-church",
+      "name": {
+       "pt-BR": "Marcas da Igreja",
+       "en": "Marks of the Church",
+       "es": "Marcas de la Iglesia",
+       "it": "Note della Chiesa"
+      },
+      "minLevel": 2,
+      "verses": [
+       "ACT.2.42",
+       "EPH.4.4"
+      ],
+      "keywords": [
+       "una santa católica apostólica",
+       "marks"
+      ],
+      "subtopics": []
+     },
+     {
+      "id": "church-government",
+      "name": {
+       "pt-BR": "Governo da Igreja",
+       "en": "Church government",
+       "es": "Gobierno de la Iglesia",
+       "it": "Governo della Chiesa"
+      },
+      "minLevel": 3,
+      "verses": [
+       "ACT.14.23",
+       "TIT.1.5",
+       "1TI.3.1"
+      ],
+      "keywords": [
+       "episcopal",
+       "presbiteriano",
+       "congregacional",
+       "episcopal"
+      ],
+      "subtopics": []
+     },
+     {
+      "id": "offices-ministries",
+      "name": {
+       "pt-BR": "Ofícios e ministérios",
+       "en": "Offices and ministries",
+       "es": "Oficios y ministerios",
+       "it": "Uffici e ministeri"
+      },
+      "minLevel": 2,
+      "verses": [
+       "EPH.4.11",
+       "1TI.3.8",
+       "1PE.5.2"
+      ],
+      "keywords": [
+       "cinco ministérios",
+       "presbíteros",
+       "diáconos",
+       "deacons"
+      ],
+      "subtopics": []
+     },
+     {
+      "id": "church-discipline",
+      "name": {
+       "pt-BR": "Disciplina eclesiástica",
+       "en": "Church discipline",
+       "es": "Disciplina eclesiástica",
+       "it": "Disciplina ecclesiastica"
+      },
+      "minLevel": 2,
+      "verses": [
+       "MAT.18.15",
+       "1CO.5.5",
+       "GAL.6.1"
+      ],
+      "keywords": [
+       "disciplina",
+       "restauração",
+       "discipline"
+      ],
+      "subtopics": []
+     },
+     {
+      "id": "mission-of-church",
+      "name": {
+       "pt-BR": "Missão da Igreja",
+       "en": "Mission of the Church",
+       "es": "Misión de la Iglesia",
+       "it": "Missione della Chiesa"
+      },
+      "minLevel": 1,
+      "verses": [
+       "MAT.28.19",
+       "ACT.1.8",
+       "2CO.5.20"
+      ],
+      "keywords": [
+       "missão",
+       "grande comissão",
+       "great commission"
+      ],
+      "subtopics": []
+     },
+     {
+      "id": "church-and-israel",
+      "name": {
+       "pt-BR": "Igreja e Israel",
+       "en": "Church and Israel",
+       "es": "Iglesia e Israel",
+       "it": "Chiesa e Israele"
+      },
+      "minLevel": 3,
+      "verses": [
+       "ROM.11.26",
+       "GAL.6.16",
+       "EPH.2.14"
+      ],
+      "keywords": [
+       "Israel",
+       "substituição",
+       "Israel"
+      ],
+      "subtopics": []
+     }
+    ]
+   },
+   {
+    "id": "ordinances-sacraments",
+    "name": {
+     "pt-BR": "Ordenanças e Sacramentos",
+     "en": "Ordinances and Sacraments",
+     "es": "Ordenanzas y Sacramentos",
+     "it": "Ordinanze e Sacramenti"
+    },
+    "summary": {
+     "pt-BR": "Batismo, Ceia e outras práticas da Igreja.",
+     "en": "Baptism, the Lord's Supper and other practices of the Church.",
+     "es": "Bautismo, Cena y otras prácticas de la Iglesia.",
+     "it": "Battesimo, Cena e altre pratiche della Chiesa."
+    },
+    "order": 13,
+    "minLevel": 1,
+    "prerequisites": [
+     "ecclesiology"
+    ],
+    "topics": [
+     {
+      "id": "baptism-mode-subjects",
+      "name": {
+       "pt-BR": "Batismo: modo e sujeitos",
+       "en": "Baptism: mode and subjects",
+       "es": "Bautismo: modo y sujetos",
+       "it": "Battesimo: modo e soggetti"
+      },
+      "minLevel": 2,
+      "verses": [
+       "MAT.28.19",
+       "ACT.8.38",
+       "ROM.6.4",
+       "ACT.16.33"
+      ],
+      "keywords": [
+       "imersão",
+       "aspersão",
+       "batismo infantil",
+       "immersion"
+      ],
+      "subtopics": []
+     },
+     {
+      "id": "baptism-meaning",
+      "name": {
+       "pt-BR": "Significado do batismo",
+       "en": "Meaning of baptism",
+       "es": "Significado del bautismo",
+       "it": "Significato del battesimo"
+      },
+      "minLevel": 1,
+      "verses": [
+       "ROM.6.3",
+       "COL.2.12",
+       "1PE.3.21"
+      ],
+      "keywords": [
+       "batismo",
+       "regeneração batismal",
+       "baptism"
+      ],
+      "subtopics": []
+     },
+     {
+      "id": "lords-supper",
+      "name": {
+       "pt-BR": "Ceia do Senhor",
+       "en": "The Lord's Supper",
+       "es": "La Cena del Señor",
+       "it": "La Cena del Signore"
+      },
+      "minLevel": 1,
+      "verses": [
+       "1CO.11.23",
+       "MAT.26.26",
+       "LUK.22.19"
+      ],
+      "keywords": [
+       "Ceia",
+       "eucaristia",
+       "communion"
+      ],
+      "subtopics": [
+       {
+        "id": "supper-transubstantiation",
+        "name": {
+         "pt-BR": "Transubstanciação",
+         "en": "Transubstantiation",
+         "es": "Transubstanciación",
+         "it": "Transustanziazione"
+        },
+        "minLevel": 3,
+        "verses": [
+         "JHN.6.53",
+         "MAT.26.26"
+        ],
+        "keywords": [
+         "católica",
+         "transubstantiation"
+        ]
+       },
+       {
+        "id": "supper-consubstantiation",
+        "name": {
+         "pt-BR": "Consubstanciação",
+         "en": "Consubstantiation",
+         "es": "Consubstanciación",
+         "it": "Consostanziazione"
+        },
+        "minLevel": 3,
+        "verses": [
+         "1CO.10.16"
+        ],
+        "keywords": [
+         "luterana",
+         "consubstantiation"
+        ]
+       },
+       {
+        "id": "supper-spiritual-presence",
+        "name": {
+         "pt-BR": "Presença espiritual",
+         "en": "Spiritual presence",
+         "es": "Presencia espiritual",
+         "it": "Presenza spirituale"
+        },
+        "minLevel": 3,
+        "verses": [
+         "1CO.10.16",
+         "JHN.6.63"
+        ],
+        "keywords": [
+         "Calvino",
+         "spiritual presence"
+        ]
+       },
+       {
+        "id": "supper-memorial",
+        "name": {
+         "pt-BR": "Memorial",
+         "en": "Memorial view",
+         "es": "Memorial",
+         "it": "Memoriale"
+        },
+        "minLevel": 2,
+        "verses": [
+         "LUK.22.19",
+         "1CO.11.24"
+        ],
+        "keywords": [
+         "Zwinglio",
+         "memorial"
+        ]
+       }
+      ]
+     },
+     {
+      "id": "foot-washing",
+      "name": {
+       "pt-BR": "Lava-pés e outras práticas",
+       "en": "Foot washing and other practices",
+       "es": "Lavatorio de pies y otras prácticas",
+       "it": "Lavanda dei piedi e altre pratiche"
+      },
+      "minLevel": 2,
+      "verses": [
+       "JHN.13.14",
+       "1TI.5.10"
+      ],
+      "keywords": [
+       "lava-pés",
+       "foot washing"
+      ],
+      "subtopics": []
+     }
+    ]
+   },
+   {
+    "id": "eschatology",
+    "name": {
+     "pt-BR": "Escatologia",
+     "en": "Eschatology",
+     "es": "Escatología",
+     "it": "Escatologia"
+    },
+    "summary": {
+     "pt-BR": "As últimas coisas: morte, ressurreição, juízo, volta de Cristo e novos céus e nova terra.",
+     "en": "The last things: death, resurrection, judgment, the return of Christ and the new heavens and new earth.",
+     "es": "Las últimas cosas: muerte, resurrección, juicio, regreso de Cristo y nuevos cielos y nueva tierra.",
+     "it": "Le ultime cose: morte, risurrezione, giudizio, ritorno di Cristo e nuovi cieli e nuova terra."
+    },
+    "order": 14,
+    "minLevel": 1,
+    "prerequisites": [],
+    "topics": [
+     {
+      "id": "individual-eschatology",
+      "name": {
+       "pt-BR": "Escatologia individual",
+       "en": "Individual eschatology",
+       "es": "Escatología individual",
+       "it": "Escatologia individuale"
+      },
+      "minLevel": 1,
+      "verses": [
+       "HEB.9.27",
+       "2CO.5.8",
+       "LUK.16.22"
+      ],
+      "keywords": [
+       "morte",
+       "estado intermediário",
+       "death"
+      ],
+      "subtopics": [
+       {
+        "id": "intermediate-state",
+        "name": {
+         "pt-BR": "Estado intermediário",
+         "en": "Intermediate state",
+         "es": "Estado intermedio",
+         "it": "Stato intermedio"
+        },
+        "minLevel": 2,
+        "verses": [
+         "LUK.23.43",
+         "PHP.1.23",
+         "REV.6.9"
+        ],
+        "keywords": [
+         "sono da alma",
+         "hades",
+         "soul sleep"
+        ]
+       },
+       {
+        "id": "resurrection-of-dead",
+        "name": {
+         "pt-BR": "Ressurreição dos mortos",
+         "en": "Resurrection of the dead",
+         "es": "Resurrección de los muertos",
+         "it": "Risurrezione dei morti"
+        },
+        "minLevel": 2,
+        "verses": [
+         "1CO.15.52",
+         "JHN.5.28",
+         "DAN.12.2"
+        ],
+        "keywords": [
+         "ressurreição",
+         "resurrection"
+        ]
+       },
+       {
+        "id": "final-judgment",
+        "name": {
+         "pt-BR": "Juízo final",
+         "en": "Final judgment",
+         "es": "Juicio final",
+         "it": "Giudizio finale"
+        },
+        "minLevel": 2,
+        "verses": [
+         "REV.20.11",
+         "2CO.5.10",
+         "MAT.25.31"
+        ],
+        "keywords": [
+         "juízo",
+         "judgment"
+        ]
+       },
+       {
+        "id": "heaven",
+        "name": {
+         "pt-BR": "Céu",
+         "en": "Heaven",
+         "es": "Cielo",
+         "it": "Paradiso"
+        },
+        "minLevel": 1,
+        "verses": [
+         "JHN.14.2",
+         "REV.21.4"
+        ],
+        "keywords": [
+         "céu",
+         "paraíso",
+         "heaven"
+        ]
+       },
+       {
+        "id": "hell",
+        "name": {
+         "pt-BR": "Inferno",
+         "en": "Hell",
+         "es": "Infierno",
+         "it": "Inferno"
+        },
+        "minLevel": 2,
+        "verses": [
+         "MAT.25.46",
+         "MRK.9.48",
+         "LUK.16.23"
+        ],
+        "keywords": [
+         "inferno",
+         "geena",
+         "gehenna"
+        ]
+       },
+       {
+        "id": "annihilationism",
+        "name": {
+         "pt-BR": "Aniquilacionismo",
+         "en": "Annihilationism",
+         "es": "Aniquilacionismo",
+         "it": "Annichilazionismo"
+        },
+        "minLevel": 3,
+        "verses": [
+         "MAT.10.28",
+         "2TH.1.9"
+        ],
+        "keywords": [
+         "condicionalismo",
+         "annihilationism"
+        ]
+       },
+       {
+        "id": "universalism",
+        "name": {
+         "pt-BR": "Universalismo",
+         "en": "Universalism",
+         "es": "Universalismo",
+         "it": "Universalismo"
+        },
+        "minLevel": 3,
+        "verses": [
+         "1TI.2.4",
+         "COL.1.20",
+         "MAT.25.46"
+        ],
+        "keywords": [
+         "restauração",
+         "apocatástase",
+         "universalism"
+        ]
+       }
+      ]
+     },
+     {
+      "id": "signs-of-the-times",
+      "name": {
+       "pt-BR": "Sinais dos tempos",
+       "en": "Signs of the times",
+       "es": "Señales de los tiempos",
+       "it": "Segni dei tempi"
+      },
+      "minLevel": 2,
+      "verses": [
+       "MAT.24.3",
+       "LUK.21.25",
+       "2TI.3.1"
+      ],
+      "keywords": [
+       "sinais",
+       "guerras",
+       "signs"
+      ],
+      "subtopics": []
+     },
+     {
+      "id": "antichrist",
+      "name": {
+       "pt-BR": "Anticristo",
+       "en": "Antichrist",
+       "es": "Anticristo",
+       "it": "Anticristo"
+      },
+      "minLevel": 2,
+      "verses": [
+       "1JN.2.18",
+       "2TH.2.3",
+       "REV.13.1"
+      ],
+      "keywords": [
+       "anticristo",
+       "homem do pecado",
+       "man of lawlessness"
+      ],
+      "subtopics": []
+     },
+     {
+      "id": "great-tribulation",
+      "name": {
+       "pt-BR": "Grande Tribulação",
+       "en": "Great Tribulation",
+       "es": "Gran Tribulación",
+       "it": "Grande Tribolazione"
+      },
+      "minLevel": 2,
+      "verses": [
+       "MAT.24.21",
+       "REV.7.14",
+       "DAN.12.1"
+      ],
+      "keywords": [
+       "tribulação",
+       "great tribulation"
+      ],
+      "subtopics": []
+     },
+     {
+      "id": "rapture",
+      "name": {
+       "pt-BR": "Arrebatamento",
+       "en": "Rapture",
+       "es": "Arrebatamiento",
+       "it": "Rapimento"
+      },
+      "minLevel": 2,
+      "verses": [
+       "1TH.4.17",
+       "1CO.15.51",
+       "MAT.24.40"
+      ],
+      "keywords": [
+       "arrebatamento",
+       "harpazo",
+       "rapture"
+      ],
+      "subtopics": [
+       {
+        "id": "pretribulationism",
+        "name": {
+         "pt-BR": "Pré-tribulacionismo",
+         "en": "Pretribulationism",
+         "es": "Pretribulacionismo",
+         "it": "Pretribolazionismo"
+        },
+        "minLevel": 3,
+        "verses": [
+         "1TH.1.10",
+         "REV.3.10"
+        ],
+        "keywords": [
+         "pré-tribulacional",
+         "pretribulation"
+        ]
+       },
+       {
+        "id": "midtribulationism",
+        "name": {
+         "pt-BR": "Meso-tribulacionismo",
+         "en": "Midtribulationism",
+         "es": "Mesotribulacionismo",
+         "it": "Mesotribolazionismo"
+        },
+        "minLevel": 3,
+        "verses": [
+         "REV.11.15",
+         "1CO.15.52"
+        ],
+        "keywords": [
+         "meio da tribulação",
+         "midtribulation"
+        ]
+       },
+       {
+        "id": "posttribulationism",
+        "name": {
+         "pt-BR": "Pós-tribulacionismo",
+         "en": "Posttribulationism",
+         "es": "Postribulacionismo",
+         "it": "Posttribolazionismo"
+        },
+        "minLevel": 3,
+        "verses": [
+         "MAT.24.29",
+         "2TH.2.1"
+        ],
+        "keywords": [
+         "pós-tribulacional",
+         "posttribulation"
+        ]
+       }
+      ]
+     },
+     {
+      "id": "second-coming",
+      "name": {
+       "pt-BR": "Segunda vinda de Cristo",
+       "en": "Second coming of Christ",
+       "es": "Segunda venida de Cristo",
+       "it": "Seconda venuta di Cristo"
+      },
+      "minLevel": 1,
+      "verses": [
+       "ACT.1.11",
+       "MAT.24.30",
+       "TIT.2.13"
+      ],
+      "keywords": [
+       "parusia",
+       "volta de Cristo",
+       "parousia"
+      ],
+      "subtopics": []
+     },
+     {
+      "id": "millennium",
+      "name": {
+       "pt-BR": "Milênio",
+       "en": "Millennium",
+       "es": "Milenio",
+       "it": "Millennio"
+      },
+      "minLevel": 2,
+      "verses": [
+       "REV.20.1",
+       "REV.20.4",
+       "ISA.11.6"
+      ],
+      "keywords": [
+       "milênio",
+       "mil anos",
+       "millennium"
+      ],
+      "subtopics": [
+       {
+        "id": "dispensational-premillennialism",
+        "name": {
+         "pt-BR": "Pré-milenismo dispensacional",
+         "en": "Dispensational premillennialism",
+         "es": "Premilenarismo dispensacional",
+         "it": "Premillenarismo dispensazionalista"
+        },
+        "minLevel": 3,
+        "verses": [
+         "REV.20.4",
+         "ROM.11.26"
+        ],
+        "keywords": [
+         "dispensacional",
+         "dispensational"
+        ]
+       },
+       {
+        "id": "historic-premillennialism",
+        "name": {
+         "pt-BR": "Pré-milenismo histórico",
+         "en": "Historic premillennialism",
+         "es": "Premilenarismo histórico",
+         "it": "Premillenarismo storico"
+        },
+        "minLevel": 3,
+        "verses": [
+         "REV.20.4",
+         "LUK.22.30"
+        ],
+        "keywords": [
+         "pré-milenismo histórico",
+         "historic"
+        ]
+       },
+       {
+        "id": "amillennialism",
+        "name": {
+         "pt-BR": "Amilenismo",
+         "en": "Amillennialism",
+         "es": "Amilenarismo",
+         "it": "Amillenarismo"
+        },
+        "minLevel": 3,
+        "verses": [
+         "REV.20.1",
+         "JHN.5.28"
+        ],
+        "keywords": [
+         "amilenismo",
+         "amillennial"
+        ]
+       },
+       {
+        "id": "postmillennialism",
+        "name": {
+         "pt-BR": "Pós-milenismo",
+         "en": "Postmillennialism",
+         "es": "Posmilenarismo",
+         "it": "Postmillenarismo"
+        },
+        "minLevel": 3,
+        "verses": [
+         "MAT.28.19",
+         "PSA.2.8"
+        ],
+        "keywords": [
+         "pós-milenismo",
+         "postmillennial"
+        ]
+       }
+      ]
+     },
+     {
+      "id": "prophetic-interpretation-schools",
+      "name": {
+       "pt-BR": "Preterismo, futurismo, historicismo e idealismo",
+       "en": "Preterism, futurism, historicism and idealism",
+       "es": "Preterismo, futurismo, historicismo e idealismo",
+       "it": "Preterismo, futurismo, storicismo e idealismo"
+      },
+      "minLevel": 3,
+      "verses": [
+       "REV.1.19",
+       "MAT.24.34"
+      ],
+      "keywords": [
+       "preterismo",
+       "futurismo",
+       "historicismo",
+       "preterism"
+      ],
+      "subtopics": []
+     },
+     {
+      "id": "israel-in-prophecy",
+      "name": {
+       "pt-BR": "Israel na profecia",
+       "en": "Israel in prophecy",
+       "es": "Israel en la profecía",
+       "it": "Israele nella profezia"
+      },
+      "minLevel": 3,
+      "verses": [
+       "ROM.11.26",
+       "EZK.37.21",
+       "ZEC.12.10"
+      ],
+      "keywords": [
+       "Israel",
+       "restauração",
+       "restoration"
+      ],
+      "subtopics": []
+     },
+     {
+      "id": "seventy-weeks-daniel",
+      "name": {
+       "pt-BR": "As 70 semanas de Daniel",
+       "en": "Daniel's seventy weeks",
+       "es": "Las setenta semanas de Daniel",
+       "it": "Le settanta settimane di Daniele"
+      },
+      "minLevel": 3,
+      "verses": [
+       "DAN.9.24",
+       "DAN.9.27"
+      ],
+      "keywords": [
+       "setenta semanas",
+       "Daniel 9",
+       "seventy weeks"
+      ],
+      "subtopics": []
+     },
+     {
+      "id": "judgments",
+      "name": {
+       "pt-BR": "Juízos: tribunal de Cristo e trono branco",
+       "en": "Judgments: Judgment Seat of Christ and the Great White Throne",
+       "es": "Juicios: tribunal de Cristo y gran trono blanco",
+       "it": "Giudizi: tribunale di Cristo e grande trono bianco"
+      },
+      "minLevel": 2,
+      "verses": [
+       "2CO.5.10",
+       "ROM.14.10",
+       "REV.20.11"
+      ],
+      "keywords": [
+       "bema",
+       "trono branco",
+       "bema"
+      ],
+      "subtopics": []
+     },
+     {
+      "id": "new-heavens-new-earth",
+      "name": {
+       "pt-BR": "Novos céus e nova terra",
+       "en": "New heavens and new earth",
+       "es": "Nuevos cielos y nueva tierra",
+       "it": "Nuovi cieli e nuova terra"
+      },
+      "minLevel": 1,
+      "verses": [
+       "REV.21.1",
+       "2PE.3.13",
+       "ISA.65.17"
+      ],
+      "keywords": [
+       "nova Jerusalém",
+       "new Jerusalem"
+      ],
+      "subtopics": []
+     },
+     {
+      "id": "prophetic-books",
+      "name": {
+       "pt-BR": "Livros proféticos-chave",
+       "en": "Key prophetic books",
+       "es": "Libros proféticos clave",
+       "it": "Libri profetici chiave"
+      },
+      "minLevel": 3,
+      "verses": [
+       "DAN.7.13",
+       "EZK.37.1",
+       "ZEC.14.4",
+       "MAT.24.3",
+       "1TH.4.13",
+       "2TH.2.1",
+       "REV.1.1"
+      ],
+      "keywords": [
+       "Daniel",
+       "Ezequiel",
+       "Zacarias",
+       "Mateus 24",
+       "Apocalipse",
+       "Revelation"
+      ],
+      "subtopics": []
+     }
+    ]
+   },
+   {
+    "id": "cosmology-creation",
+    "name": {
+     "pt-BR": "Cosmologia e Criação",
+     "en": "Cosmology and Creation",
+     "es": "Cosmología y Creación",
+     "it": "Cosmologia e Creazione"
+    },
+    "summary": {
+     "pt-BR": "A criação do mundo e o governo de Deus sobre ela.",
+     "en": "The creation of the world and God's rule over it.",
+     "es": "La creación del mundo y el gobierno de Dios sobre ella.",
+     "it": "La creazione del mondo e il governo di Dio su di essa."
+    },
+    "order": 15,
+    "minLevel": 1,
+    "prerequisites": [
+     "theology-proper"
+    ],
+    "topics": [
+     {
+      "id": "creation-ex-nihilo",
+      "name": {
+       "pt-BR": "Criação ex nihilo",
+       "en": "Creation ex nihilo",
+       "es": "Creación ex nihilo",
+       "it": "Creazione ex nihilo"
+      },
+      "minLevel": 1,
+      "verses": [
+       "GEN.1.1",
+       "HEB.11.3",
+       "PSA.33.9"
+      ],
+      "keywords": [
+       "ex nihilo",
+       "criação",
+       "creation"
+      ],
+      "subtopics": []
+     },
+     {
+      "id": "genesis-one-views",
+      "name": {
+       "pt-BR": "Visões de Gênesis 1",
+       "en": "Views of Genesis 1",
+       "es": "Visiones de Génesis 1",
+       "it": "Visioni di Genesi 1"
+      },
+      "minLevel": 3,
+      "verses": [
+       "GEN.1.1",
+       "GEN.1.5",
+       "EXO.20.11"
+      ],
+      "keywords": [
+       "dias literais",
+       "dia-era",
+       "intervalo",
+       "day-age"
+      ],
+      "subtopics": []
+     },
+     {
+      "id": "creation-providence",
+      "name": {
+       "pt-BR": "Criação e providência",
+       "en": "Creation and providence",
+       "es": "Creación y providencia",
+       "it": "Creazione e provvidenza"
+      },
+      "minLevel": 2,
+      "verses": [
+       "COL.1.17",
+       "HEB.1.3",
+       "PSA.104.30"
+      ],
+      "keywords": [
+       "sustento",
+       "providence"
+      ],
+      "subtopics": []
+     },
+     {
+      "id": "miracles",
+      "name": {
+       "pt-BR": "Milagres",
+       "en": "Miracles",
+       "es": "Milagros",
+       "it": "Miracoli"
+      },
+      "minLevel": 2,
+      "verses": [
+       "EXO.14.21",
+       "JHN.2.11",
+       "ACT.2.22"
+      ],
+      "keywords": [
+       "milagres",
+       "sinais",
+       "miracles"
+      ],
+      "subtopics": []
+     }
+    ]
+   },
+   {
+    "id": "theological-systems",
+    "name": {
+     "pt-BR": "Sistemas teológicos",
+     "en": "Theological systems",
+     "es": "Sistemas teológicos",
+     "it": "Sistemi teologici"
+    },
+    "summary": {
+     "pt-BR": "Grandes sistemas que organizam a leitura da Bíblia.",
+     "en": "Major systems that organize the reading of the Bible.",
+     "es": "Grandes sistemas que organizan la lectura de la Biblia.",
+     "it": "Grandi sistemi che organizzano la lettura della Bibbia."
+    },
+    "order": 16,
+    "minLevel": 2,
+    "prerequisites": [
+     "soteriology",
+     "eschatology"
+    ],
+    "topics": [
+     {
+      "id": "covenant-theology",
+      "name": {
+       "pt-BR": "Teologia da Aliança",
+       "en": "Covenant theology",
+       "es": "Teología del Pacto",
+       "it": "Teologia del Patto"
+      },
+      "minLevel": 3,
+      "verses": [
+       "GEN.17.7",
+       "JER.31.31",
+       "HEB.8.6"
+      ],
+      "keywords": [
+       "aliança da graça",
+       "covenant"
+      ],
+      "subtopics": []
+     },
+     {
+      "id": "dispensationalism",
+      "name": {
+       "pt-BR": "Dispensacionalismo",
+       "en": "Dispensationalism",
+       "es": "Dispensacionalismo",
+       "it": "Dispensazionalismo"
+      },
+      "minLevel": 3,
+      "verses": [
+       "EPH.3.2",
+       "1CO.9.17",
+       "GAL.3.24"
+      ],
+      "keywords": [
+       "clássico",
+       "revisado",
+       "progressivo",
+       "dispensations"
+      ],
+      "subtopics": []
+     },
+     {
+      "id": "new-covenant-theology",
+      "name": {
+       "pt-BR": "Teologia do Novo Pacto",
+       "en": "New covenant theology",
+       "es": "Teología del Nuevo Pacto",
+       "it": "Teologia del Nuovo Patto"
+      },
+      "minLevel": 3,
+      "verses": [
+       "JER.31.31",
+       "HEB.8.13",
+       "LUK.22.20"
+      ],
+      "keywords": [
+       "novo pacto",
+       "new covenant"
+      ],
+      "subtopics": []
+     },
+     {
+      "id": "law-and-grace",
+      "name": {
+       "pt-BR": "Lei e Graça",
+       "en": "Law and Grace",
+       "es": "Ley y Gracia",
+       "it": "Legge e Grazia"
+      },
+      "minLevel": 2,
+      "verses": [
+       "ROM.6.14",
+       "GAL.3.24",
+       "MAT.5.17"
+      ],
+      "keywords": [
+       "lei",
+       "graça",
+       "antinomianismo",
+       "law"
+      ],
+      "subtopics": []
+     }
+    ]
+   }
+  ]
+ }
+}
