@@ -1,6 +1,7 @@
 // The 11 map routes of the MVP (spec 8.8, RF-M08-02). Each step has approximate coordinates (checked against the OpenBible
 // Geocoding / Theographic data by scripts/seed-routes.mts), the verses that tell it and a one-line note. Place names in Portuguese.
 import { ROUTES_EXTRA } from "./route-data-extra";
+import { ROUTES_EXTRA2 } from "./route-data-extra2";
 
 export interface RouteStep {
   id: string;
@@ -117,6 +118,6 @@ const CORE_ROUTES: RouteDef[] = [
   ] },
 ];
 
-export const ROUTES: RouteDef[] = [...CORE_ROUTES, ...ROUTES_EXTRA];
+export const ROUTES: RouteDef[] = [...CORE_ROUTES, ...ROUTES_EXTRA, ...ROUTES_EXTRA2];
 
 export const MAP_CREDITS = "Mapa-base: Natural Earth (domínio público). Lugares: OpenBible.info Geocoding (CC BY 4.0) e Theographic Bible Metadata (CC BY-SA 4.0). Coordenadas aproximadas; locais antigos como o Monte Sinai são debatidos.";

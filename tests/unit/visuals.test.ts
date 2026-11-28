@@ -7,9 +7,9 @@ import { findReferences } from "../../lib/knowledge/refs-parser";
 import { expandRefs } from "../../lib/knowledge/refs-parser";
 
 describe("route data", () => {
-  it("has the 30 routes (11 of the MVP and 19 of Prompt 2.6) with unique ids and plausible Mediterranean coordinates", () => {
-    expect(ROUTES).toHaveLength(30);
-    expect(new Set(ROUTES.map((r) => r.id)).size).toBe(30);
+  it("has the 44 routes (11 of the MVP, 19 of Prompt 2.6 and 14 generated from the atlas) with unique ids and plausible Mediterranean coordinates", () => {
+    expect(ROUTES).toHaveLength(44);
+    expect(new Set(ROUTES.map((r) => r.id)).size).toBe(44);
     for (const r of ROUTES) {
       expect(r.steps.length, r.id).toBeGreaterThanOrEqual(3);
       expect(new Set(r.steps.map((s) => s.id)).size, r.id).toBe(r.steps.length);

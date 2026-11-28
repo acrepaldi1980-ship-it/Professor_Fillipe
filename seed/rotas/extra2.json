@@ -1,0 +1,89 @@
+[
+ {"id":"gideon","name":"Gideão e a vitória sobre Midiã","era":"ot","text":"JDG.6.11-JDG.8.21","steps":[
+  ["Ophrah|Abiezrite","JDG.6.11-JDG.6.24","O anjo do Senhor chama Gideão na eira, em Ofra, e ele constrói o altar 'O Senhor é Paz'."],
+  ["Harod","JDG.7.1-JDG.7.8","Junto à fonte de Harode, Deus reduz o exército de 32 mil para 300 homens."],
+  ["#moreh_818","JDG.7.1","Os midianitas estavam acampados ao norte, no vale perto do monte Moré."],
+  ["Beth-shittah","JDG.7.22","Os midianitas fogem em direção a Bete-Sita, depois dos 300 tocarem as trombetas."],
+  ["Abel-meholah","JDG.7.22","A fuga chega perto de Abel-Meolá, a cidade de onde sairia Eliseu."],
+  ["Succoth","JDG.8.4-JDG.8.16","Os homens de Sucote recusam dar pão ao exército cansado; Gideão volta e os castiga."],
+  ["Penuel","JDG.8.8-JDG.8.17","O mesmo acontece em Peniel, cuja torre Gideão derruba."]]},
+ {"id":"samson","name":"A vida de Sansão","era":"ot","text":"JDG.13.1-JDG.16.31","steps":[
+  ["Zorah","JDG.13.2-JDG.13.25","Nascimento de Sansão, filho de Manoá, da tribo de Dã; ele cresce e o Espírito começa a movê-lo."],
+  ["Timnah","JDG.14.1-JDG.14.9","Sansão se interessa por uma mulher filisteia de Timna; no caminho mata um leão."],
+  ["Ashkelon","JDG.14.19","Para pagar a aposta do casamento, mata trinta homens de Ascalom."],
+  ["Hebron","JDG.16.3","Foge de Gaza carregando as portas da cidade até o alto do monte que está diante de Hebrom."],
+  ["Gaza","JDG.16.1-JDG.16.3","Passa a noite em Gaza e se levanta à meia-noite, arrancando as portas da cidade."],
+  ["Gaza","JDG.16.21-JDG.16.30","Cego e preso, move os moinhos; no templo de Dagom derruba as colunas e morre com os filisteus."]]},
+ {"id":"saul_donkeys","name":"Saul procura as jumentas e encontra um reino","era":"ot","text":"1SA.9.1-1SA.10.27","steps":[
+  ["Gibeah","1SA.9.1-1SA.9.4","Saul, filho de Quis, sai de Gibeá de Benjamim atrás das jumentas perdidas do pai."],
+  ["Zuph","1SA.9.5-1SA.9.6","No território de Zufe o servo lembra que ali mora um homem de Deus."],
+  ["Ramah","1SA.9.10-1SA.9.27","Samuel recebe Saul à mesa e, ao amanhecer, o unge em particular."],
+  ["Bethel","1SA.10.3","Samuel anuncia que no caminho Saul encontrará três homens que sobem a Betel."],
+  ["Gibeah","1SA.10.10-1SA.10.13","O Espírito de Deus desce sobre Saul e ele profetiza com um grupo de profetas."],
+  ["Mizpah","1SA.10.17-1SA.10.24","Em Mispá, Saul é escolhido por sorte diante de todo o povo."]]},
+ {"id":"david_goliath","name":"Davi e Golias","era":"ot","text":"1SA.17.1-1SA.17.58","steps":[
+  ["Bethlehem","1SA.17.12-1SA.17.15","Davi, o filho mais novo de Jessé, cuida das ovelhas em Belém e leva provisões aos irmãos."],
+  ["#socoh_1105","1SA.17.1","Os filisteus se juntam em Socó, de Judá, e Saul reúne o exército no vale."],
+  ["Azekah","1SA.17.1","O acampamento filisteu fica entre Socó e Azeca, em Efes-Damim."],
+  ["Gath","1SA.17.4","De Gate vem Golias, de quase três metros, e desafia o exército de Israel por quarenta dias."],
+  ["Ekron","1SA.17.52","Depois da vitória de Davi, os filisteus são perseguidos até Gate e Ecrom."]]},
+ {"id":"absalom","name":"A rebelião de Absalão","era":"ot","text":"2SA.15.1-2SA.18.33","steps":[
+  ["Hebron","2SA.15.7-2SA.15.12","Absalão pede licença para cumprir um voto em Hebrom e ali é proclamado rei."],
+  ["Jerusalem","2SA.15.13-2SA.15.14","Davi sai de Jerusalém com seus servos para não ser cercado."],
+  ["Mount of Olives","2SA.15.30-2SA.15.32","Davi sobe o monte das Oliveiras chorando, de cabeça coberta e descalço."],
+  ["Mahanaim","2SA.17.24-2SA.17.29","Davi chega a Maanaim, onde recebe mantimentos de amigos da Transjordânia."],
+  ["Mahanaim","2SA.18.1-2SA.18.5","Davi reparte o exército em três e ordena: 'tratem com brandura o jovem Absalão'."],
+  ["Mahanaim","2SA.18.33","Davi chora a morte do filho no quarto sobre a porta de Maanaim."]]},
+ {"id":"hezekiah_siege","name":"Senaqueribe invade Judá","era":"ot","text":"2KI.18.13-2KI.19.37","steps":[
+  ["Lachish","2KI.18.14-2KI.18.17","Senaqueribe toma Laquis e dali manda seus oficiais a Jerusalém; Ezequias lhe envia tributo."],
+  ["Jerusalem","2KI.18.17-2KI.18.37","O copeiro-mor fala em hebraico diante dos muros, para assustar o povo."],
+  ["Jerusalem","2KI.19.1-2KI.19.7","Ezequias vai ao templo e manda pedir a Isaías que ore."],
+  ["#libnah_729","2KI.19.8","Senaqueribe se retira de Laquis e luta contra Libna (a localização exata é debatida)."],
+  ["Jerusalem","2KI.19.35-2KI.19.36","O anjo do Senhor fere o acampamento assírio; Senaqueribe volta a Nínive."]]},
+ {"id":"ezra_return","name":"Esdras volta de Babilônia a Jerusalém","era":"ot","text":"EZR.7.1-EZR.8.36","steps":[
+  ["Babylon","EZR.7.6-EZR.7.9","Esdras, escriba versado na Lei, parte da Babilônia no primeiro dia do primeiro mês."],
+  ["Ahava","EZR.8.15-EZR.8.23","Junto ao rio Aava, o grupo acampa três dias; Esdras proclama um jejum pedindo proteção."],
+  ["Jerusalem","EZR.7.8-EZR.7.9","Chegam a Jerusalém no quinto mês, depois de uma viagem de cerca de quatro meses."],
+  ["Jerusalem","EZR.8.32-EZR.8.36","Depois de três dias, entregam no templo o ouro e a prata e oferecem sacrifícios."]]},
+ {"id":"nehemiah","name":"Neemias reconstrói os muros","era":"ot","text":"NEH.1.1-NEH.6.19","steps":[
+  ["Susa","NEH.1.1-NEH.2.8","Neemias, copeiro do rei Artaxerxes, ora e recebe autorização para voltar a Jerusalém."],
+  ["Jerusalem","NEH.2.11-NEH.2.16","Chega a Jerusalém e inspeciona os muros à noite, sem dizer nada a ninguém."],
+  ["Jerusalem","NEH.3.1-NEH.3.32","Todo o povo se divide por trechos e levanta os muros e as portas."],
+  ["Jerusalem","NEH.4.1-NEH.4.23","Diante das ameaças de Sambalate e Tobias, uns trabalham e outros ficam de guarda."],
+  ["Jerusalem","NEH.6.15","Os muros ficam prontos em 52 dias, no dia 25 do mês de elul."]]},
+ {"id":"elisha","name":"O ministério de Eliseu","era":"ot","text":"2KI.2.1-2KI.6.23","steps":[
+  ["Abel-meholah","1KI.19.16-1KI.19.21","Elias encontra Eliseu arando e lança sobre ele o seu manto."],
+  ["Gilgal","2KI.2.1-2KI.2.2","Eliseu acompanha Elias, que parte de Gilgal."],
+  ["Bethel","2KI.2.2-2KI.2.3","Os discípulos dos profetas de Betel anunciam que o Senhor levará Elias."],
+  ["Jericho","2KI.2.4-2KI.2.5","Em Jericó, Eliseu se recusa de novo a deixar o mestre."],
+  ["Jordan","2KI.2.6-2KI.2.14","Elias divide as águas do Jordão e é levado ao céu; Eliseu repete o milagre com o manto."],
+  ["Shunem","2KI.4.8-2KI.4.37","Uma mulher de Suném hospeda Eliseu; ele lhe promete um filho e depois o ressuscita."],
+  ["#mount_carmel_831","2KI.4.25","A mulher vai ao monte Carmelo procurar o homem de Deus."],
+  ["Dothan","2KI.6.13-2KI.6.18","Em Dotã, Eliseu pede que Deus abra os olhos do servo para ver os exércitos celestes."],
+  ["Samaria","2KI.6.19-2KI.6.23","Eliseu conduz os sírios cegos até Samaria e manda que sejam alimentados e soltos."]]},
+ {"id":"baptism_temptation","name":"O batismo e a tentação de Jesus","era":"nt","text":"MAT.3.13-MAT.4.11","steps":[
+  ["Nazareth","MAT.2.23","Jesus cresceu em Nazaré, na Galileia."],
+  ["Jordan","MAT.3.13-MAT.3.17","Jesus vai ao Jordão para ser batizado por João; o Espírito desce e o Pai fala."],
+  ["Jericho","MAT.4.1","O Espírito o leva ao deserto da Judeia, a oeste do Jordão, perto de Jericó (a tradição aponta o monte da Tentação)."],
+  ["Jerusalem","MAT.4.5-MAT.4.7","O diabo o leva à cidade santa, ao pináculo do templo."],
+  ["Capernaum","MAT.4.12-MAT.4.17","Depois da prisão de João, Jesus passa a viver em Cafarnaum e começa a pregar."]]},
+ {"id":"peter_lydda","name":"Pedro de Lida a Cesareia","era":"nt","text":"ACT.9.32-ACT.10.48","steps":[
+  ["Lydda","ACT.9.32-ACT.9.35","Em Lida, Pedro cura Eneias, paralítico havia oito anos."],
+  ["Joppa","ACT.9.36-ACT.9.43","Em Jope, Pedro ressuscita Tabita (Dorcas) e se hospeda com Simão, curtidor."],
+  ["Joppa","ACT.10.9-ACT.10.16","No terraço da casa, Pedro vê o lençol com os animais e ouve: 'o que Deus purificou, não chame de comum'."],
+  ["Caesarea|Maritima","ACT.10.24-ACT.10.48","Em Cesareia, na casa do centurião Cornélio, Pedro prega e o Espírito desce sobre os gentios."]]},
+ {"id":"council_jerusalem","name":"A discussão em Antioquia e o concílio de Jerusalém","era":"nt","text":"ACT.15.1-ACT.15.35","steps":[
+  ["Antioch|Syria","ACT.15.1-ACT.15.2","Alguns da Judeia ensinam que sem circuncisão não há salvação; Paulo e Barnabé discutem com eles."],
+  ["Jerusalem","ACT.15.4-ACT.15.21","No concílio, Pedro, Barnabé, Paulo e Tiago concluem que os gentios são salvos pela graça."],
+  ["Antioch|Syria","ACT.15.22-ACT.15.35","Judas e Silas levam a carta; a igreja de Antioquia se alegra."]]},
+ {"id":"paul_arrest","name":"A prisão de Paulo: de Jerusalém a Cesareia","era":"nt","text":"ACT.21.15-ACT.26.32","steps":[
+  ["Jerusalem","ACT.21.15-ACT.21.36","Paulo é preso no templo depois de um tumulto e quase linchado."],
+  ["Jerusalem","ACT.22.1-ACT.23.11","Fala ao povo e ao sinédrio; na noite seguinte o Senhor lhe diz: 'tenha ânimo, também em Roma darás testemunho'."],
+  ["Antipatris","ACT.23.31","Soldados o levam de noite, até Antipátride, por causa de uma conspiração."],
+  ["Caesarea|Maritima","ACT.23.33-ACT.25.12","Em Cesareia, diante de Félix e Festo, Paulo apela para César."],
+  ["Caesarea|Maritima","ACT.26.1-ACT.26.32","Fala diante do rei Agripa e de Berenice."]]},
+ {"id":"magi","name":"Os magos e a estrela","era":"nt","text":"MAT.2.1-MAT.2.12","steps":[
+  ["Babylon","MAT.2.1","'Magos do Oriente' chegam a Jerusalém; a Bíblia não diz de onde vieram (Babilônia e Pérsia são hipóteses antigas)."],
+  ["Jerusalem","MAT.2.1-MAT.2.8","Perguntam pelo rei dos judeus; os sacerdotes citam Miqueias 5:2."],
+  ["Bethlehem","MAT.2.9-MAT.2.11","A estrela os guia até a casa onde estava o menino; eles o adoram e oferecem ouro, incenso e mirra."]]}
+]
