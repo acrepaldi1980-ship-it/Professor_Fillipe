@@ -12,7 +12,7 @@ import { refQuery } from "../knowledge/reference-db";
 import { teacherResponseSchema, type TeacherResponse } from "./schema";
 
 /** Bump when the prompt, the rules or the library change enough that old answers should not be served. */
-export const ANSWER_CACHE_REV = "1";
+export const ANSWER_CACHE_REV = "2";
 export const NAME_TOKEN = "{{nome}}";
 const TTL_DAYS = 14;
 

@@ -10,7 +10,7 @@ export type Intent = (typeof INTENTS)[number];
 export const AVATAR_CUES = ["neutral", "happy", "surprised", "thoughtful", "empathetic", "pointing"] as const;
 
 const citation = z.discriminatedUnion("type", [
-  z.object({ type: z.literal("bible"), ref: z.string(), version_id: z.string() }),
+  z.object({ type: z.literal("bible"), ref: z.string(), version_id: z.string(), /** the passage quoted (optional: the verifier also finds quotations by their quotation marks) */ quote: z.string().optional(), /** set by the server after the check against the text: "exact" carries the seal "Conferido no texto" */ check: z.enum(["exact", "paraphrase", "corrected"]).optional() }),
   z.object({ type: z.literal("work"), work_id: z.string(), chunk_id: z.string(), label: z.string() }),
 ]);
 

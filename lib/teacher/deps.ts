@@ -2,6 +2,7 @@
 import { webSearchDetailed, webSearchEnabled } from "../websearch";
 import { getStore } from "../knowledge/db";
 import { getVerses, searchChunks } from "../knowledge/search";
+import { logVerification } from "../verify/log";
 import { AnthropicTeacherLlm } from "./anthropic";
 import { RouterTeacherLlm } from "../llm/teacher";
 import { buildEndpoints } from "../llm/registry";
@@ -38,6 +39,7 @@ export function createTurnDeps(): TurnDeps {
     rewriteQuery: buildEndpoints().length && process.env.QUERY_REWRITE !== "off" ? async (q: string) => (englishQuery(q) || findEntities(q, 1, false).length ? null : rewriteQueryToEnglish(q)) : undefined,
     getVerses: (versionId, refs) => getVerses(versionId, refs),
     loadLayers: loadActiveLayers,
+    logVerification: (entries, ctx) => logVerification(entries, ctx),
     async existingVerses(versionId, refs) {
       if (!refs.length) return new Set<string>();
       const rows = await getStore().bibleVerses(versionId, refs, []);

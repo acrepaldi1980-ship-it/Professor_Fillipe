@@ -11,6 +11,7 @@ import { buildSystemParts, DEFAULT_BIBLE, PROMPT_DB_VERSION, DEFAULT_STUDENT, ty
 import { countWords, teacherResponseSchema, type Intent, type TeacherResponse } from "./schema";
 import { sanitizeVisuals } from "../visuals/catalog";
 import { repairWorkCitations, verifyCitations } from "./citations";
+import { verifyQuotes, type LogEntry } from "../verify";
 import { findUngroundedNames, groundingNotice } from "./grounding";
 import { ensureClosingQuestion } from "./speech";
 import { normalizeRaw } from "./normalize";
@@ -52,6 +53,8 @@ export interface TurnDeps {
   /** Optional: English keywords for the question, to reach English works from a Portuguese question. */
   rewriteQuery?(question: string): Promise<string | null>;
   existingVerses(versionId: string, refs: string[]): Promise<Set<string>>;
+  /** Optional: records the result of the "Conferido no texto" check (no text, only counts). Never throws. */
+  logVerification?(entries: LogEntry[], ctx: { mode: string; lang: string; removed: number }): Promise<void>;
   /** Optional: research OUTSIDE the app (spec 8.23). Only called inside the biblical context, for adults, when the app's own sources do not answer. */
   webSearch?(req: WebRequest): Promise<WebResult>;
   /** Optional: active prompt layers from prompt_versions (falls back to the built-in version 1). */
@@ -93,6 +96,7 @@ export interface TurnResult {
     /** Version of the prompt layers used (prompt_versions). */
     promptVersion?: number;
     removedCitations: number;
+    verify?: { exact: number; paraphrased: number; corrected: number; ms: number };
     schemaRetries: number;
     speechRewrites: number;
     words: number;
@@ -417,6 +421,13 @@ export async function runTurn(input: TurnInput, deps: TurnDeps): Promise<TurnRes
     }
   }
 
+  // 7b) "Conferido no texto" (spec 4.1): each quotation is compared with the real verse BEFORE it is shown or spoken; wrong wording is replaced by the real text.
+  const tVerify = Date.now();
+  const checked = await verifyQuotes(ver.response, { getVerses: (v, r) => deps.getVerses(v, r), lang: student.locale });
+  ver = { ...ver, response: checked.response };
+  const verifyMs = Date.now() - tVerify;
+  if (deps.logVerification && (checked.entries.length || ver.removed.length)) void deps.logVerification(checked.entries, { mode: String(input.mode ?? "study"), lang: String(student.locale ?? "pt-BR"), removed: ver.removed.length }).catch(() => undefined);
+
   // 8) Memory (only what was said, never crisis text).
   // Visuals: only catalog ids reach the screen (max 2 per turn).
   // An answer that copies the internal instructions is replaced by the fixed reply.
@@ -447,6 +458,7 @@ export async function runTurn(input: TurnInput, deps: TurnDeps): Promise<TurnRes
       topic: gate,
       external: { tried: externalTried, sources: external.length, used: usedOutside, ms: externalMs, ...(externalTried && !external.length ? { reason: (externalErrors.length ? externalErrors.join("; ") : `no_pages ${externalNotes.join(" ")}`.trim()).slice(0, 240) } : {}) },
       removedCitations: ver.removed.length,
+      verify: { exact: checked.exact, paraphrased: checked.paraphrased, corrected: checked.corrected, ms: verifyMs },
       schemaRetries,
       speechRewrites: speechRewrites + lengthRewrites,
       words,

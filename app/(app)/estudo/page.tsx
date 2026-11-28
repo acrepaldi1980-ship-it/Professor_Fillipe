@@ -46,7 +46,7 @@ export default function StudyPage() {
   const [error, setError] = useState<string | null>(null);
   const [textOnly, setTextOnly] = useState(false);
   const [greeting, setGreeting] = useState(false);
-  const [verse, setVerse] = useState<{ title: string; ref?: string; lines: { ref: string; text: string }[] } | null>(null);
+  const [verse, setVerse] = useState<{ title: string; ref?: string; lines: { ref: string; text: string }[]; check?: "exact" | "paraphrase" | "corrected" } | null>(null);
   const [marked, setMarked] = useState(false);
   const [planBlock, setPlanBlock] = useState<{ plan?: string } | null>(null);
   const [fair, setFair] = useState(false);
@@ -298,14 +298,14 @@ export default function StudyPage() {
     }
   }, [recording, stopRecordingAndSend, stopSpeaking]);
 
-  const openRef = useCallback(async (ref: string) => {
+  const openRef = useCallback(async (ref: string, check?: "exact" | "paraphrase" | "corrected") => {
     // one automatic retry: a cold server or a brief network drop must not leave the student with an empty verse
     for (let attempt = 0; attempt < 2; attempt++) {
       try {
         const r = await getBibleVerses(defaultBibleVersion(), ref);
         if (r.verses.length === 0 && attempt === 0) throw new Error("empty");
         setMarked(false);
-        setVerse({ title: formatRefPt(ref), ref, lines: r.verses.length ? r.verses : [{ ref, text: t("study.verse.error") }] });
+        setVerse({ title: formatRefPt(ref), ref, check: r.verses.length ? check : undefined, lines: r.verses.length ? r.verses : [{ ref, text: t("study.verse.error") }] });
         return;
       } catch {
         if (attempt === 0) await new Promise((res) => setTimeout(res, 700));
@@ -407,6 +407,8 @@ export default function StudyPage() {
           {verse.lines.map((l) => (
             <p key={l.ref} className="mb-2 text-[17px]"><sup className="mr-1 text-muted">{l.ref.split(".").pop()}</sup>{l.text}</p>
           ))}
+          {verse.check === "exact" && <p className="mt-1 text-sm text-muted" data-testid="verify-note"><span aria-hidden>✓ </span>{t("verify.modal.note").replace("{version}", defaultBibleVersion())}</p>}
+          {verse.check && verse.check !== "exact" && <p className="mt-1 text-sm text-muted">{t("verify.modal.paraphrase")}</p>}
           <ShareCardButton text={verse.lines.map((l) => l.text).join(" ")} title={verse.title} credit={t("share.card.credit")} className="mt-2" />
           {verse.ref && <Button type="button" variant="ghost" onClick={() => void addBookmark(verse.ref!, defaultBibleVersion()).then(() => setMarked(true)).catch(() => undefined)} className="mt-2">{marked ? t("bookmark.done") : t("bookmark.add")}</Button>}
           <Button type="button" variant="ghost" onClick={() => setVerse(null)} className="mt-2">{t("study.verse.close")}</Button>
@@ -420,11 +422,13 @@ export default function StudyPage() {
   );
 }
 
-function TeacherExtras({ r, onRef, onVisual, onOption }: { r: TeacherResponse; onRef(ref: string): void; onVisual(v: TeacherResponse["visuals"][number]): void; onOption(label: string, intent: string): void }) {
+function TeacherExtras({ r, onRef, onVisual, onOption }: { r: TeacherResponse; onRef(ref: string, check?: "exact" | "paraphrase" | "corrected"): void; onVisual(v: TeacherResponse["visuals"][number]): void; onOption(label: string, intent: string): void }) {
   const refs = new Set<string>();
   for (const c of r.citations) if (c.type === "bible") refs.add(c.ref);
   for (const f of findReferences(`${r.speech} ${r.display_markdown}`, { strictCase: true })) if (!f.invalid) f.refs.forEach((x) => refs.add(x));
   const works = r.citations.filter((c) => c.type === "work");
+  const checks = new Map<string, "exact" | "paraphrase" | "corrected">();
+  for (const c of r.citations) if (c.type === "bible" && c.check) checks.set(c.ref, c.check);
   return (
     <div className="mt-2 space-y-2">
       {r.lens_divergence.present && (
@@ -441,7 +445,7 @@ function TeacherExtras({ r, onRef, onVisual, onOption }: { r: TeacherResponse; o
       {refs.size > 0 && (
         <div className="flex flex-wrap gap-2">
           {[...refs].slice(0, 6).map((ref) => (
-            <Chip key={ref} onClick={() => onRef(ref)}>{formatRefPt(ref)}</Chip>
+            <Chip key={ref} onClick={() => onRef(ref, checks.get(ref))} aria-label={checks.get(ref) === "exact" ? t("verify.seal.aria").replace("{ref}", formatRefPt(ref)) : undefined} title={checks.get(ref) === "exact" ? t("verify.seal") : undefined}>{formatRefPt(ref)}{checks.get(ref) === "exact" && <span aria-hidden className="ml-1 text-primary">✓</span>}</Chip>
           ))}
         </div>
       )}

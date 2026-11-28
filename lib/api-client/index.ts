@@ -610,6 +610,8 @@ export interface TheologyCoverage {
   totals: { topics: number; ok: number; thin: number; empty: number; passages: number };
   review: { chunk_id: string; topic_id: string; topic: string; score: number; title: string; excerpt: string }[];
 }
+export interface VerifyRow { week: string; mode: string; lang: string; total: number; exact: number; paraphrase: number; corrected: number; removed: number }
+export const getVerifyRates = () => apiJson<{ rows: VerifyRow[] }>("/admin/library?view=verify");
 export const getTheologyCoverage = (topic?: string) => apiJson<TheologyCoverage>(`/admin/library?view=theology${topic ? `&topic=${encodeURIComponent(topic)}` : ""}`);
 export const decideTheologyPassage = (chunkId: string, topicId: string, action: "approve" | "reject") => apiJson<{ ok: true }>("/admin/library", { method: "POST", body: JSON.stringify({ chunkId, topicId, action }) });
 export interface TheologyQuiz { questions: { question: string; answer: string; ref?: string }[]; added: number }

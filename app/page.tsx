@@ -56,6 +56,7 @@ export default function Landing() {
         <Link href="/termos" className="underline">Termos</Link>
         <Link href="/privacidade" className="underline">Privacidade</Link>
         <Link href="/fontes-e-licencas" className="underline">Fontes e licenças</Link>
+        <Link href="/como-citamos" className="underline">{t("verify.page.link")}</Link>
       </p>
     </main>
   );

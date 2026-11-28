@@ -104,3 +104,6 @@ Atualizar a cada módulo novo (regra de portabilidade f). Situação: **protóti
 - Dados públicos, sem dado pessoal: taxonomia (`seed/taxonomia`), `chunk_topics`, `chunk_translations`, `theology_glossary`, `lesson_cache`, `source_catalog`, `bible_versions_x`, `bible_verses_x` (Neon).
 - Dado do aluno: só o progresso por tema, em `path_progress` (`path_id = teologia:<matéria>`, Supabase, com RLS); a sessão de aula guarda `context.theology = {topic_id, level}`.
 - Acesso só pelo `lib/api-client` (`/study/theology/*`); nenhum recurso do aparelho novo.
+## Selo "Conferido no texto" (4.1)
+- Tabela `verification_log` (Neon, partição 2, papel `cache_rw`): modo, idioma, versão, resultado e similaridade de cada citação conferida. **Sem texto de pergunta, de resposta nem identificação do aluno.** Uso: painel de taxas semanais.
+- Nenhum recurso do aparelho novo; a tela só lê o campo `check` da resposta.

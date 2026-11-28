@@ -5,6 +5,7 @@ import { errorResponse, requireAdmin } from "@/lib/auth/server";
 import { z } from "zod";
 import { HttpError } from "@/lib/auth/server";
 import { coverage, reviewDecision, reviewQueue } from "@/lib/theology/admin";
+import { weeklyRates } from "@/lib/verify/log";
 import { refQuery } from "@/lib/knowledge/reference-db";
 
 export const runtime = "nodejs";
@@ -14,6 +15,8 @@ export async function GET(req: Request) {
     await requireAdmin(req);
     // Systematic Theology acervo (M25): ?view=theology -> coverage by topic and the review queue of the automatic classification
     const q = new URL(req.url).searchParams;
+    // "Conferido no texto" (4.1): weekly rates by mode and language
+    if (q.get("view") === "verify") return Response.json({ rows: await weeklyRates() });
     if (q.get("view") === "theology") return Response.json({ ...(await coverage()), review: await reviewQueue(Number(q.get("limit")) || 20, q.get("topic") ?? undefined) });
     const url = process.env.NEXT_PUBLIC_SUPABASE_URL!;
     const key = process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY!;
