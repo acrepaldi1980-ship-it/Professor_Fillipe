@@ -1375,5 +1375,10 @@
   "atlas.type.landmark": "Landmark or building",
   "atlas.type.place": "Other place",
   "home.atlas": "Bible atlas",
-  "home.atlas.help": "Every place of the Bible on the map, with search and verses."
+  "home.atlas.help": "Every place of the Bible on the map, with search and verses.",
+  "arch.era": "Era",
+  "arch.era.all": "All",
+  "arch.era.ot": "Old Testament",
+  "arch.era.nt": "New Testament",
+  "arch.count": "{n} items"
 }

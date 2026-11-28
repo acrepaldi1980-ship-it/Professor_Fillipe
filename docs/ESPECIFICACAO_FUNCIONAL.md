@@ -1015,6 +1015,14 @@ Aprovado pelo dono: filme = **mini-filme animado** (vídeo MP4 de 1 a 2 minutos 
 - **Planos:** a aula conta como mensagem de texto do dia; leitura de acervo e glossário são gratuitos.
 - **CA:** os critérios de aceite do pedido (botão nos 4 idiomas; navegação e trilhas; taxonomia completa; versículo↔tema nos dois sentidos; nenhuma obra NC/ND; busca multilíngue; citações trocadas pela versão do aluno; ver original; novas Bíblias com comparação; aula com a estrutura acima e áudio no idioma; comparativo testado em Milênio e Batismo no Espírito Santo; tela de Fontes; testes do portão, do parser e da tradução/cache).
 
+### 8.26 M26: Atlas bíblico e ampliação de mapas, arqueologia e história (pedido do dono, 28/11/2026)
+
+- **Atlas bíblico (`/atlas`):** todos os lugares do grafo com coordenadas (1.265), em um mapa de relevo com agrupamento por zoom, busca por nome (português e inglês), filtro por tipo (cidade, região, monte, vale, água, ilha, marco, outro), ficha com versículos, lugares próximos e botão para estudar com o professor. Dados: OpenBible.info Bible Geocoding (CC BY 4.0), Theographic (CC BY-SA 4.0) e Pleiades (CC BY 3.0), com crédito na tela.
+- **Rotas:** 44 (14 geradas a partir do atlas por `scripts/build-routes2.mjs`; nenhuma coordenada é digitada à mão). **Linhas do tempo:** 23 (8 novas: Assíria e Israel, Babilônia e Judá, Egito e a Bíblia, período persa, dos macabeus aos Herodes, guerras judaicas, a igreja depois dos apóstolos e descobertas que iluminaram a Bíblia).
+- **Arqueologia:** peças e sítios com foto de licença livre (domínio público, CC0, CC BY ou CC BY-SA, conferida arquivo a arquivo no Commons), texto próprio em português escrito a partir da Wikipédia e conferido com ela, período, lugar, versículos e crédito completo. Filtro por época.
+- **Biblioteca de história, geografia e arqueologia:** obras de domínio público (portão da seção 8.10.9) na partição 3 do Neon; a ficha de cada obra fica no catálogo (`source_catalog`).
+- **Fora de escopo, por licença:** British Museum (NC), Israel Museum, IAA e Biblical Archaeology Society (direitos reservados). Levantamento completo em `docs/FONTES_MAPAS_ARQUEOLOGIA_3D.md`.
+
 ### 8.25.1 Modelo de dados do M25
 Neon (partição 2, dados públicos): `chunk_topics(chunk_id, topic_id, score, source, view)`, `chunk_translations(chunk_id, lang, body, model)`, `theology_glossary(concept, lang, term, definition)`, `lesson_cache(key, topic_id, response)`, `source_catalog(id, kind, title, author, year, language, license, license_status, origin_url, attribution, is_derivation, tradition)`, `bible_versions_x` e `bible_verses_x` (Bíblias hospedadas no Neon). Supabase: apenas o progresso do aluno em `path_progress` (`path_id = teologia:<matéria>`, "dia" = posição do tema na matéria).
 

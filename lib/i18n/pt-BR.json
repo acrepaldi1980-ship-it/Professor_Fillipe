@@ -1375,5 +1375,10 @@
   "atlas.type.landmark": "Marco ou edifício",
   "atlas.type.place": "Outro lugar",
   "home.atlas": "Atlas bíblico",
-  "home.atlas.help": "Todos os lugares da Bíblia no mapa, com busca e versículos."
+  "home.atlas.help": "Todos os lugares da Bíblia no mapa, com busca e versículos.",
+  "arch.era": "Época",
+  "arch.era.all": "Todas",
+  "arch.era.ot": "Antigo Testamento",
+  "arch.era.nt": "Novo Testamento",
+  "arch.count": "{n} itens"
 }

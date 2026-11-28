@@ -7,15 +7,19 @@ import { Card } from "@/components/ui/Card";
 import { Modal } from "@/components/ui/Modal";
 import { getBibleVerses } from "@/lib/api-client";
 import items from "@/lib/archaeology/items.json";
+import extra from "@/lib/archaeology/items-extra.json";
 import { defaultBibleVersion, t } from "@/lib/i18n";
 import { formatRefPt } from "@/lib/knowledge/refs-parser";
 
 type Item = { id: string; name: string; period: string; place: string; lat: number; lng: number; refs: string[]; text: string; wiki: string; note?: string; image?: string; credit?: { title: string; author: string; license: string; page: string } };
-const ALL = (items as Item[]).filter((i) => i.image);
+const ALL = [...(items as Item[]), ...(extra as Item[])].filter((i) => i.image);
+/** Old Testament times ("a.C."), New Testament times ("d.C."), or both when the period spans them. */
+const eraOf = (period: string) => (/a\.C\./.test(period) && /d\.C\./.test(period) ? "both" : /a\.C\./.test(period) ? "ot" : /d\.C\.|Tradição/.test(period) ? "nt" : "other");
 const norm = (s: string) => s.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
 
 export default function ArchaeologyPage() {
   const [q, setQ] = useState("");
+  const [era, setEra] = useState<"all" | "ot" | "nt">("all");
   const [open, setOpen] = useState<Item | null>(null);
   const [verse, setVerse] = useState<{ title: string; lines: { ref: string; text: string }[] } | null>(null);
   // opened from a place card on the map (?p=<id>)
@@ -23,7 +27,7 @@ export default function ArchaeologyPage() {
     const id = new URLSearchParams(window.location.search).get("p");
     if (id) setOpen(ALL.find((i) => i.id === id) ?? null);
   }, []);
-  const list = useMemo(() => ALL.filter((i) => !q || norm(`${i.name} ${i.place} ${i.period} ${i.text}`).includes(norm(q))), [q]);
+  const list = useMemo(() => ALL.filter((i) => (era === "all" || eraOf(i.period) === era || eraOf(i.period) === "both" || eraOf(i.period) === "other") && (!q || norm(`${i.name} ${i.place} ${i.period} ${i.text}`).includes(norm(q)))), [q, era]);
 
   async function openRef(ref: string) {
     for (let a = 0; a < 2; a++) {
@@ -40,6 +44,10 @@ export default function ArchaeologyPage() {
       <h1 className="text-3xl">{t("arch.title")}</h1>
       <p className="text-muted">{t("arch.help")}</p>
       <input type="search" aria-label={t("arch.search")} placeholder={t("arch.search")} value={q} onChange={(e) => setQ(e.target.value)} className="h-12 rounded-control border border-line bg-surface px-3" />
+      <div className="flex flex-wrap gap-1" role="group" aria-label={t("arch.era")}>
+        {(["all", "ot", "nt"] as const).map((k) => <button key={k} type="button" aria-pressed={era === k} onClick={() => setEra(k)} className={`min-h-9 rounded-control border px-3 text-sm ${era === k ? "border-primary" : "border-line"}`}>{t(`arch.era.${k}` as "arch.era.all")}</button>)}
+        <span className="self-center text-xs text-muted">{t("arch.count").replace("{n}", String(list.length))}</span>
+      </div>
       {list.length === 0 && <p role="status" className="text-muted">{t("arch.empty")}</p>}
       <ul className="grid gap-3 sm:grid-cols-2">
         {list.map((i) => (

@@ -100,14 +100,17 @@ async function download(id: string): Promise<string | null> {
   mkdirSync(DIR, { recursive: true });
   const path = `${DIR}/${id}.txt`;
   if (existsSync(path)) return readFileSync(path, "utf8");
-  for (const url of [`${MIRROR}/cache/epub/${id}/pg${id}.txt`, `${MIRROR}/files/${id}/${id}-0.txt`, `${MIRROR}/files/${id}/${id}.txt`]) {
-    try {
-      const res = await fetch(url);
-      if (!res.ok) continue;
-      const t = await res.text();
-      writeFileSync(path, t);
-      return t;
-    } catch { /* next */ }
+  for (let attempt = 0; attempt < 4; attempt++) {
+    for (const url of [`${MIRROR}/cache/epub/${id}/pg${id}.txt`, `${MIRROR}/files/${id}/${id}-0.txt`, `${MIRROR}/files/${id}/${id}.txt`]) {
+      try {
+        const res = await fetch(url, { headers: { "User-Agent": "ProfessorFilipeLibrary/1.0 (educational Bible-study app; polite reader)" } });
+        if (!res.ok) continue;
+        const t = await res.text();
+        writeFileSync(path, t);
+        return t;
+      } catch { /* next */ }
+    }
+    await new Promise((r) => setTimeout(r, 4000 * (attempt + 1))); // the mirror throttles bursts: wait and try again
   }
   return null;
 }

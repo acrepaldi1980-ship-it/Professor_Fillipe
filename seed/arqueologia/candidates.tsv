@@ -18,7 +18,6 @@ copper-scroll	Copper Scroll	Rolo de Cobre	Séc. I d.C.	Qumran, Cisjordânia (Mus
 temple-scroll	Temple Scroll	Rolo do Templo	Séc. I a.C.	Qumran, Cisjordânia	EZK.40.1
 behistun-inscription	Behistun Inscription	Inscrição de Behistun	c. 520 a.C.	Behistun, Irã	EZR.4.5;EZR.6.1
 nabonidus-chronicle	Nabonidus Chronicle	Crônica de Nabonido	Séc. VI a.C.	Babilônia, Iraque (Museu Britânico)	DAN.5.1;DAN.5.30
-hezekiah-bulla	Bulla of Hezekiah	Selo (bula) do rei Ezequias	Séc. VIII a.C.	Jerusalém, Cidade de Davi	2KI.18.1;ISA.38.1
 isaiah-bulla	Isaiah bulla	Selo atribuído ao profeta Isaías	Séc. VIII a.C.	Jerusalém, Ofel	ISA.1.1;2KI.19.2
 khirbet-qeiyafa	Khirbet Qeiyafa	Khirbet Qeiyafa	c. 1000 a.C.	Vale de Elá, Israel	1SA.17.1;1SA.17.2
 city-of-david	City of David (archaeological site)	Cidade de Davi (sítio arqueológico)	Séc. X a.C. em diante	Jerusalém, Israel	2SA.5.7;1KI.8.1
@@ -29,7 +28,7 @@ pool-of-bethesda	Pool of Bethesda	Tanque de Betesda	Séc. I d.C.	Jerusalém, Bai
 temple-mount	Temple Mount	Monte do Templo	Séc. X a.C. em diante	Jerusalém, Israel	2CH.3.1;GEN.22.2
 western-wall	Western Wall	Muro das Lamentações (Muro Ocidental)	Séc. I a.C.	Jerusalém, Israel	MRK.13.1
 robinsons-arch	Robinson's Arch	Arco de Robinson	Séc. I a.C.	Jerusalém, Monte do Templo	LUK.21.5
-temple-warning	Temple warning inscription	Inscrição de aviso do Templo (Soreg)	Séc. I d.C.	Jerusalém (Museu de Istambul)	EPH.2.14;ACT.21.28
+temple-warning	Soreg	Inscrição de aviso do Templo (Soreg)	Séc. I d.C.	Jerusalém (Museu de Istambul)	EPH.2.14;ACT.21.28
 theodotus-inscription	Theodotos inscription	Inscrição de Teodoto	Séc. I d.C.	Jerusalém, Ofel	ACT.6.9
 caesarea-maritima	Caesarea Maritima	Cesareia Marítima	Séc. I a.C.	Costa de Israel	ACT.10.1;ACT.23.23
 masada	Masada	Massada	Séc. I a.C.	Deserto da Judeia, Israel	MAT.2.16
@@ -64,11 +63,11 @@ pi-ramesses	Pi-Ramesses	Pi-Ramessés (Ramessés)	Séc. XIII a.C.	Delta do Nilo, 
 timna-valley	Timna Valley	Vale de Timna	Idade do Bronze e do Ferro	Arabá, Israel	NUM.10.29
 kuntillet-ajrud	Kuntillet Ajrud	Kuntillet Ajrud	Séc. IX a VIII a.C.	Sinai, Egito	DEU.4.2
 tel-rehov	Tel Rehov	Tel Reobe	Séc. X a.C.	Vale do Jordão, Israel	1KI.19.16
-et-tell	Et-Tell (Bethsaida)	Betsaida (Et-Tell)	Séc. I d.C.	Galileia, Israel	MRK.8.22;JHN.1.44
+et-tell	Bethsaida	Betsaida (Et-Tell)	Séc. I d.C.	Galileia, Israel	MRK.8.22;JHN.1.44
 korazin	Chorazin	Corazim	Séc. I a IV d.C.	Galileia, Israel	MAT.11.21
 nazareth-inscription	Nazareth Inscription	Inscrição de Nazaré (edito contra a violação de túmulos)	Séc. I d.C.	Nazaré, Galileia	MAT.28.13
 nazareth-village	Nazareth	Nazaré (casa do século I)	Séc. I d.C.	Galileia, Israel	LUK.1.26;MAT.2.23
-cana	Cana (Galilee)	Caná da Galileia	Séc. I d.C.	Galileia, Israel	JHN.2.1
+cana	Kafr Kanna	Caná da Galileia	Séc. I d.C.	Galileia, Israel	JHN.2.1
 tiberias	Tiberias	Tiberíades	Séc. I d.C.	Mar da Galileia, Israel	JHN.6.1;JHN.21.1
 gamla	Gamla	Gamla	Séc. I a.C. a I d.C.	Golã, Israel	MAT.4.25
 holy-sepulchre	Church of the Holy Sepulchre	Igreja do Santo Sepulcro	Séc. IV d.C.	Jerusalém, Israel	MAT.27.60;JHN.19.41
