@@ -28,6 +28,8 @@ const BUDGET = Number(arg("--budget-chunks") ?? 60000);
 const DRY = process.argv.includes("--dry");
 const FORCE = process.argv.includes("--force");
 const ONLY = arg("--ids")?.split(",");
+/** Publication years checked by hand for works whose catalog entry only gives the death years (the gate would otherwise use the latest death as the publication year): PUB_YEARS="43503=1921,14328=1897". */
+const PUB_YEARS = new Map((process.env.PUB_YEARS ?? "").split(",").filter(Boolean).map((x) => x.split("=") as [string, string]));
 const q = (s: string) => s.replace(/'/g, "''");
 
 // ---------- catalog ----------
@@ -126,8 +128,9 @@ async function main() {
     const deaths = people.map((p) => p.death);
     const known = deaths.every((d): d is number => d !== null);
     const maxDeath = known ? Math.max(...(deaths as number[])) : NaN;
-    const gate = known ? checkLicense({ license: "public_domain", pub_year: maxDeath, author_death_years: deaths as number[] }, 2026) : { ok: false, reason: "contributor with unknown death year: manual review" };
-    if (!gate.ok || maxDeath > 1930) { review.push(`${e.id}\t${e.title.slice(0, 70)}\t${e.authors.slice(0, 60)}\t${gate.reason}`); continue; }
+    const pubYear = PUB_YEARS.has(e.id) ? Number(PUB_YEARS.get(e.id)) : maxDeath;
+    const gate = known ? checkLicense({ license: "public_domain", pub_year: pubYear, author_death_years: deaths as number[] }, 2026) : { ok: false, reason: "contributor with unknown death year: manual review" };
+    if (!gate.ok || pubYear > 1930) { review.push(`${e.id}\t${e.title.slice(0, 70)}\t${e.authors.slice(0, 60)}\t${gate.reason}`); continue; }
     const cls = classify(e);
     if (cls.kind === "philosophy" && !/Plato|Aristotle|Boethius|Pascal|Augustine|Epictetus|Marcus Aurelius|Plotinus|Stoic|Socrat|Cicero|Seneca|Plutarch|Philo\b|religio|God|soul|ethic|Kempis|Anselm|Aquinas/i.test(`${e.title} ${e.authors} ${e.subjects}`)) continue;
     eligible.push({ ...e, maxDeath, ...cls });
@@ -182,9 +185,17 @@ async function main() {
     const credit = `Texto de domínio público (autores e tradutores falecidos até ${e.maxDeath}). Fonte: Project Gutenberg, ebook nº ${e.id} (https://www.gutenberg.org/ebooks/${e.id}); texto-base de ${e.authors.split(";")[0].replace(/\s*\[.*$/, "")}.`;
     const people = parseContributors(e.authors);
     const years = `ARRAY[${people.map((p) => p.death ?? 0).join(",")}]::int[]`;
-    await sql(`insert into works (id,title,authors,translators,author_death_years,pub_year,language,kind,tradition,license,credit_text,source_url,collected_at,file_hash,enabled,review_status)
+    await nsql(`insert into source_catalog (id, kind, title, author, year, language, license, license_status, origin_url, attribution, tradition, notes, updated_at)
+      values ($1,$2,$3,$4,$5,'en','public_domain','approved',$6,$7,$8,$9,now())
+      on conflict (id) do update set title=excluded.title, author=excluded.author, year=excluded.year, kind=excluded.kind, tradition=excluded.tradition, origin_url=excluded.origin_url, attribution=excluded.attribution, license_status='approved', updated_at=now()`,
+      [workId, e.kind, e.title.slice(0, 200), people.map((p) => p.name).join("; "), e.maxDeath, `https://www.gutenberg.org/ebooks/${e.id}`, credit, e.tradition, `authors and translators died ${people.map((p) => p.death ?? "?").join(", ")}; Project Gutenberg`]);
+    if (!process.env.NEON_CATALOG_ONLY) {
+      try {
+      await sql(`insert into works (id,title,authors,translators,author_death_years,pub_year,language,kind,tradition,license,credit_text,source_url,collected_at,file_hash,enabled,review_status)
       values ('${workId}','${q(e.title.slice(0, 200))}',ARRAY[${people.map((p) => `'${q(p.name)}'`).join(",")}]::text[],'{}',${years},${e.maxDeath},'en','${e.kind}','${e.tradition}','public_domain','${q(credit)}','https://www.gutenberg.org/ebooks/${e.id}',now(),'${createHash("sha256").update(raw).digest("hex")}',true,'approved')
       on conflict (id) do update set credit_text=excluded.credit_text, kind=excluded.kind, tradition=excluded.tradition, collected_at=now()`);
+      } catch (err) { console.log(`  (Supabase works row skipped: ${(err as Error).message.slice(0, 60)})`); }
+    }
     await nsql("insert into library_works (id, enabled) values ($1, true) on conflict (id) do nothing", [workId]);
 
     const tMeta = Date.now() - T0;

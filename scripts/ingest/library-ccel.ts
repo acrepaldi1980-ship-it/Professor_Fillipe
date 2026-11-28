@@ -38,6 +38,13 @@ export const WORKS: Record<string, Work> = {
   creeds1: W("creeds1", "s/schaff/creeds1", "Philip Schaff, The Creeds of Christendom, vol. 1: The History of Creeds", ["Philip Schaff"], [1893], 1877, "history", "general"),
   creeds2: W("creeds2", "s/schaff/creeds2", "Philip Schaff, The Creeds of Christendom, vol. 2: The Greek and Latin Creeds", ["Philip Schaff"], [1893], 1877, "history", "general"),
   creeds3: W("creeds3", "s/schaff/creeds3", "Philip Schaff, The Creeds of Christendom, vol. 3: The Evangelical Protestant Creeds", ["Philip Schaff"], [1893], 1877, "theology", "general"),
+  bartleman_los: W("bartleman_los", "b/bartleman/los", "Frank Bartleman, How Pentecost Came to Los Angeles", ["Frank Bartleman"], [1936], 1925, "history", "pentecostal"),
+  bartleman_story: W("bartleman_story", "b/bartleman/story", "Frank Bartleman, My Story: The Latter Rain", ["Frank Bartleman"], [1936], 1909, "history", "pentecostal"),
+  bartleman_dew: W("bartleman_dew", "b/bartleman/dew", "Frank Bartleman, Distilled Dew", ["Frank Bartleman"], [1936], 1920, "history", "pentecostal"),
+  bartleman_plow: W("bartleman_plow", "b/bartleman/plow", "Frank Bartleman, From Plow to Pulpit: From Maine to California", ["Frank Bartleman"], [1936], 1924, "history", "pentecostal"),
+  bartleman_world: W("bartleman_world", "b/bartleman/world", "Frank Bartleman, Around the World By Faith: With Six Weeks In the Holy Land", ["Frank Bartleman"], [1936], 1925, "history", "pentecostal"),
+  bartleman_mission: W("bartleman_mission", "b/bartleman/mission", "Frank Bartleman, Two Years Mission Work In Europe: Just Before the World War, 1912-14", ["Frank Bartleman"], [1936], 1926, "history", "pentecostal"),
+  torrey_revival: W("torrey_revival", "t/torrey/revival", "R. A. Torrey, Revival Addresses", ["R. A. Torrey"], [1928], 1903, "theology", "general"),
   edersheim3: W("edersheim3", "e/edersheim/sketches", "Alfred Edersheim, Sketches of Jewish Social Life", ["Alfred Edersheim"], [1889], 1876, "history", "jewish"),
 };
 
