@@ -213,7 +213,7 @@ export interface MeResponse {
 export const getMe = () => apiJson<MeResponse>("/me");
 export const saveMe = (body: Record<string, unknown>) => apiJson<{ ok: true }>("/me", { method: "PUT", body: JSON.stringify(body) });
 export const saveConsent = (kind: string, granted: boolean) => apiJson<{ ok: true }>("/consents", { method: "POST", body: JSON.stringify({ kind, granted }) });
-export const createSession = (mode = "free", context?: Record<string, unknown>, churchLessonId?: string, trail?: { pathId: string; pathDay: number }) => apiJson<{ sessionId: string }>("/sessions", { method: "POST", body: JSON.stringify({ mode, context, churchLessonId, ...(trail ?? {}) }) });
+export const createSession = (mode = "free", context?: Record<string, unknown>, churchLessonId?: string, trail?: { pathId: string; pathDay: number }, theology?: { topicId: string; level?: "beginner" | "intermediate" | "advanced" | "ministerial" }) => apiJson<{ sessionId: string }>("/sessions", { method: "POST", body: JSON.stringify({ mode, context, churchLessonId, ...(trail ?? {}), ...(theology ? { theology } : {}) }) });
 export async function deleteAccount(): Promise<void> {
   const res = await apiFetch("/account", { method: "DELETE", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ confirm: "EXCLUIR" }) });
   if (!res.ok) throw new Error(`api_error_${res.status}`);

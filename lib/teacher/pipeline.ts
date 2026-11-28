@@ -1,5 +1,6 @@
 // One teacher turn (spec 8.5.1): crisis check → intent → references → retrieval → prompt → model → validation
 // → citation verification → memory. Every dependency is injected so the pipeline is testable without network.
+import { theologyCacheKey, theologyOf, theologyRetrievalHints } from "./theology";
 import type { BibleVerse, Retrieved, SearchOptions } from "../knowledge/search";
 import { formatRefPt } from "../knowledge/refs-parser";
 import { memory, type ChatMessage } from "./memory";
@@ -200,11 +201,17 @@ export async function runTurn(input: TurnInput, deps: TurnDeps): Promise<TurnRes
   const mentioned = extractRefs(input.text);
   const priorHistory = input.history ?? memory.get(input.sessionId);
   // Follow-ups ("aprofunde esse texto", "e o irmão mais velho?") carry no subject of their own: borrow it from the conversation.
-  const { searchText, carriedRefs } = resolveSearch({ text: input.text, intent, mentioned, history: priorHistory, lastRefs: input.lastRefs });
+  const resolved = resolveSearch({ text: input.text, intent, mentioned, history: priorHistory, lastRefs: input.lastRefs });
+  // Systematic Theology lesson: the topic's own names, keywords and key verses steer the retrieval.
+  const theo = theologyOf(input.modeContext);
+  const hints = theologyRetrievalHints(input.modeContext);
+  const searchText = hints.text ? `${resolved.searchText} ${hints.text}` : resolved.searchText;
+  const carriedRefs = hints.refs.length ? [...new Set([...resolved.carriedRefs, ...hints.refs])].slice(0, 12) : resolved.carriedRefs;
 
   // 3b) Shared cache: the same standalone question was already answered and checked for someone else (nothing personal is kept in it).
-  const canCache = !!deps.answerCache && process.env.ANSWER_CACHE !== "off" && eligibleQuestion({ text: input.text, intent, historyLength: priorHistory.length, mode: input.mode, hasModeContext: !!input.modeContext && Object.keys(input.modeContext).length > 0, hasExtraSources: !!input.extraSources });
-  const ckey = canCache ? cacheKey({ text: input.text, locale: student.locale ?? "pt-BR", versionId: bible.main_version_id, lenses: bible.lenses, level: student.level, minor: student.is_minor }) : "";
+  const lessonOpening = !!theo && !priorHistory.length && input.text.trim().length <= 200 && Object.keys(input.modeContext ?? {}).every((k) => k === "theology");
+  const canCache = !!deps.answerCache && process.env.ANSWER_CACHE !== "off" && (lessonOpening || eligibleQuestion({ text: input.text, intent, historyLength: priorHistory.length, mode: input.mode, hasModeContext: !!input.modeContext && Object.keys(input.modeContext).length > 0, hasExtraSources: !!input.extraSources }));
+  const ckey = canCache && lessonOpening && theo ? theologyCacheKey({ topicId: theo.topic.id, locale: student.locale ?? "pt-BR", level: theo.level, lenses: bible.lenses, versionId: bible.main_version_id, minor: student.is_minor }) : canCache ? cacheKey({ text: input.text, locale: student.locale ?? "pt-BR", versionId: bible.main_version_id, lenses: bible.lenses, level: student.level, minor: student.is_minor }) : "";
   if (canCache) {
     const hit = await deps.answerCache!.get(ckey);
     if (hit) {
@@ -241,7 +248,7 @@ export async function runTurn(input: TurnInput, deps: TurnDeps): Promise<TurnRes
 
   // 4b) Topic guardrail (owner's rule, 23/11/2026): the teacher answers only inside the biblical context. What is clearly outside gets a short, kind invitation back to
   // the study: no model call, no outside research. What is unclear goes on, but never to the web.
-  const inStudyContext = !!input.extraSources || (!!input.mode && input.mode !== "free") || !!input.modeContext?.trail;
+  const inStudyContext = !!input.extraSources || (!!input.mode && input.mode !== "free") || !!input.modeContext?.trail || !!theo;
   const coverage = assessCoverage({ chunks, verses });
   const gate0 = topicGate({ text: input.text, refs: mentioned, chunks, followUp: followUp0(searchText, input.text), inStudyContext });
   // Unclear AND nothing in the app matches it by words and by meaning at once (so the search only brought loosely related passages): it is not a Bible question.

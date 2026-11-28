@@ -18,7 +18,7 @@ import { Modal } from "@/components/ui/Modal";
 import { Toast } from "@/components/ui/Toast";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { trackEvent, isPlanBlock, addBookmark, closeSessionFull, completePathDay, createSession, getJosephusChapter, getPathDetail, flagAnswer, getBibleVerses, getMe, getSessionDocument, answerVoice, warmVoice, teacherTurn, transcribeAudio } from "@/lib/api-client";
+import { getTheologyTopic, trackEvent, isPlanBlock, addBookmark, closeSessionFull, completePathDay, createSession, getJosephusChapter, getPathDetail, flagAnswer, getBibleVerses, getMe, getSessionDocument, answerVoice, warmVoice, teacherTurn, transcribeAudio } from "@/lib/api-client";
 import { defaultBibleVersion, t } from "@/lib/i18n";
 import { findReferences, formatRefPt } from "@/lib/knowledge/refs-parser";
 import { getPlatform } from "@/lib/platform";
@@ -60,6 +60,7 @@ export default function StudyPage() {
   const [josBanner, setJosBanner] = useState<string | null>(null);
   const histRef = useRef<{ id: string; passage?: string; unit?: { work: string; ord: number } } | null>(null); // studying a historian (?hist=id or ?hist=id.passage)
   const [histBanner, setHistBanner] = useState<string | null>(null);
+  const theoRef = useRef<{ topicId: string; level?: "beginner" | "intermediate" | "advanced" | "ministerial" } | null>(null); // a Systematic Theology lesson (?teo=&nivel=)
   const themeRef = useRef<string | null>(null); // a topic suggested by the home screen (?tema=)
   const [sessionReady, setSessionReady] = useState(false);
   const [mode, setMode] = useState<string>("free");
@@ -77,6 +78,8 @@ export default function StudyPage() {
     if (query.get("tema")) { firstLesson.current = true; themeRef.current = query.get("tema"); }
     const tp = query.get("trilha"), td = Number(query.get("dia"));
     if (tp && td > 0) { trailRef.current = { pathId: tp, day: td }; setTrailBanner({ pathId: tp, day: td }); firstLesson.current = true; }
+    const teo = /^[a-z0-9-]{3,80}$/.exec(query.get("teo") ?? "");
+    if (teo && !query.get("s")) { const lv = query.get("nivel"); theoRef.current = { topicId: teo[0], level: lv === "beginner" || lv === "intermediate" || lv === "advanced" || lv === "ministerial" ? lv : undefined }; firstLesson.current = true; }
     const jp = /^(ant|war|life|apion)\.(\d+)\.(\d+)$/.exec(query.get("jos") ?? "");
     if (jp) { josRef.current = { work: jp[1] as "ant" | "war" | "life" | "apion", book: Number(jp[2]), chapter: Number(jp[3]) }; setJosBanner(query.get("jos")); firstLesson.current = true; }
     const hu = /^([a-z]{3,12})\.([a-z]{2,12})\.(\d{1,4})$/.exec(query.get("hu") ?? ""); // reading a unit of a historian's book (?hu=author.work.ord)
@@ -91,10 +94,10 @@ export default function StudyPage() {
       setSessionReady(true);
       return;
     }
-    void createSession("free", undefined, lessonId ?? undefined, trailRef.current ? { pathId: trailRef.current.pathId, pathDay: trailRef.current.day } : undefined)
+    void createSession("free", undefined, lessonId ?? undefined, trailRef.current ? { pathId: trailRef.current.pathId, pathDay: trailRef.current.day } : undefined, theoRef.current ?? undefined)
       .then(({ sessionId: id }) => {
         sessionId.current = id;
-        router.replace(`/estudo?s=${id}${trailRef.current ? `&trilha=${trailRef.current.pathId}&dia=${trailRef.current.day}` : ""}${josRef.current ? `&jos=${josRef.current.work}.${josRef.current.book}.${josRef.current.chapter}` : ""}${histRef.current ? `&${histRef.current.unit ? `hu=${histRef.current.id}.${histRef.current.unit.work}.${histRef.current.unit.ord}` : `hist=${histRef.current.id}${histRef.current.passage ? `.${histRef.current.passage}` : ""}`}` : ""}`);
+        router.replace(`/estudo?s=${id}${theoRef.current ? `&teo=${theoRef.current.topicId}${theoRef.current.level ? `&nivel=${theoRef.current.level}` : ""}` : ""}${trailRef.current ? `&trilha=${trailRef.current.pathId}&dia=${trailRef.current.day}` : ""}${josRef.current ? `&jos=${josRef.current.work}.${josRef.current.book}.${josRef.current.chapter}` : ""}${histRef.current ? `&${histRef.current.unit ? `hu=${histRef.current.id}.${histRef.current.unit.work}.${histRef.current.unit.ord}` : `hist=${histRef.current.id}${histRef.current.passage ? `.${histRef.current.passage}` : ""}`}` : ""}`);
         setSessionReady(true);
       })
       .catch(() => router.replace("/login"));
@@ -228,6 +231,10 @@ export default function StudyPage() {
     if (!sessionReady || !firstLesson.current || firstFired.current) return;
     firstFired.current = true;
     trackEvent("first_lesson_started");
+    if (theoRef.current) {
+      const th = theoRef.current;
+      return void getTheologyTopic(th.topicId).then((d) => void send(t("teologia.lesson.first").replace("{topic}", d.name))).catch(() => void send(t("teologia.lesson.first").replace("{topic}", th.topicId)));
+    }
     if (trailRef.current) {
       const tr = trailRef.current;
       return void getPathDetail(tr.pathId).then((d) => { const day = d.days.find((x) => x.day === tr.day); void send(t("study.trail.ask").replace("{n}", String(tr.day)).replace("{title}", day?.title ?? d.title)); }).catch(() => void send(t("study.trail.ask").replace("{n}", String(tr.day)).replace("{title}", "")));

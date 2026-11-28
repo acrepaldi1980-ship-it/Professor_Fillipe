@@ -94,6 +94,10 @@ export default function HomePage() {
             <span className="block text-sm text-muted">{t(`modes.${m}.help`)}</span>
           </Link>
         ))}
+        <Link href="/teologia" className="col-span-2 rounded-control border border-line bg-surface p-3" data-testid="home-theology">
+          <strong>{t("modes.teologia")}</strong>
+          <span className="block text-sm text-muted">{t("modes.teologia.help")}</span>
+        </Link>
       </section>
       <section aria-label={t("home.explore")} className="grid grid-cols-2 gap-2">
         <Link href="/personagens" className="col-span-2 rounded-control border border-line bg-surface p-3"><strong>{t("char.title")}</strong><span className="block text-sm text-muted">{t("char.help")}</span></Link>

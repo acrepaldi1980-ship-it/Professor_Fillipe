@@ -7,7 +7,7 @@ import { useEffect, useState } from "react";
 import { Button } from "@/components/ui/Button";
 import { Modal } from "@/components/ui/Modal";
 import { Toast } from "@/components/ui/Toast";
-import { ApiError, explainVerses, getVerseHelp, type VerseHelp } from "@/lib/api-client";
+import { ApiError, explainVerses, getTheologyForVerse, getVerseHelp, type TheologyTopicRef, type VerseHelp } from "@/lib/api-client";
 import { getLanguage, t } from "@/lib/i18n";
 import { formatRefPt } from "@/lib/knowledge/refs-parser";
 import { labelOf } from "@/lib/reading/format";
@@ -18,6 +18,7 @@ export function HelpPanel({ versionId, refs, onClose }: { versionId: string; ref
   const [teacher, setTeacher] = useState<{ text: string; citations: { work_id: string; label: string }[] } | null>(null);
   const [busy, setBusy] = useState(false);
   const [msg, setMsg] = useState<"limit" | "unavailable" | null>(null);
+  const [topics, setTopics] = useState<TheologyTopicRef[]>([]);
   const first = refs[0], last = refs[refs.length - 1];
 
   useEffect(() => {
@@ -26,6 +27,18 @@ export function HelpPanel({ versionId, refs, onClose }: { versionId: string; ref
     getVerseHelp(versionId, first, last).then((h) => alive && setHelp(h)).catch(() => alive && setFailed(true));
     return () => { alive = false; };
   }, [versionId, first, last]);
+  // Systematic Theology topics that cite these verses (M25): from the verse to the doctrine.
+  useEffect(() => {
+    let alive = true;
+    setTopics([]);
+    const seen = new Map<string, TheologyTopicRef>();
+    void Promise.all(refs.slice(0, 4).map((r) => getTheologyForVerse(r).then((x) => x.topics).catch(() => [] as TheologyTopicRef[]))).then((all) => {
+      for (const list of all) for (const x of list) if (!seen.has(x.id)) seen.set(x.id, x);
+      if (alive) setTopics([...seen.values()].filter((x) => !x.parent_id).slice(0, 6));
+    });
+    return () => { alive = false; };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [first, last]);
 
   async function ask(refresh = false) {
     setBusy(true); setMsg(null);
@@ -97,7 +110,15 @@ export function HelpPanel({ versionId, refs, onClose }: { versionId: string; ref
             </p>
           </section>
         )}
-        {empty && <p className="text-sm text-muted">{t("help.none")}</p>}
+        {topics.length > 0 && (
+          <section aria-labelledby="h-teo" className="flex flex-col gap-2">
+            <h3 id="h-teo" className="text-lg">{t("teologia.related.verse")}</h3>
+            <p className="flex flex-wrap gap-2">
+              {topics.map((x) => <Link key={x.id} href={`/teologia/tema?id=${x.id}`} className="rounded-control border border-line px-2 py-1 text-sm underline" onClick={onClose}>{x.name}</Link>)}
+            </p>
+          </section>
+        )}
+        {empty && topics.length === 0 && <p className="text-sm text-muted">{t("help.none")}</p>}
         {help && help.sources.length > 0 && <p className="text-xs text-muted">{t("help.sources")}: {help.sources.map((s) => s.label).join("; ")}</p>}
 
         <div className="flex flex-wrap gap-2">
