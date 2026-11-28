@@ -8,5 +8,14 @@ export const FOLLOW_UP = "Posso te ajudar com algum assunto da Bíblia?";
 
 /** Adds a closing question when the model forgot one (typically short refusals). */
 export function ensureClosingQuestion(speech: string): string {
-  return endsWithQuestion(speech) ? speech : `${speech.trim()} ${FOLLOW_UP}`;
+  if (endsWithQuestion(speech)) return speech;
+  return `${dropCutSentence(speech)} ${FOLLOW_UP}`;
+}
+
+/** A model answer that was cut off in the middle of a sentence ends at its last complete sentence (when there is one past the first third of the text). */
+export function dropCutSentence(speech: string): string {
+  const t = speech.trim();
+  if (/[.!?…][\s"”')]*$/.test(t)) return t;
+  const cut = Math.max(t.lastIndexOf(". "), t.lastIndexOf("! "), t.lastIndexOf("? "));
+  return cut > t.length / 3 ? t.slice(0, cut + 1) : `${t.replace(/[,;:\s]+$/, "")}.`;
 }
