@@ -20,7 +20,7 @@ export default function TheologyTopicPage() {
   const [done, setDone] = useState(false);
   const [passages, setPassages] = useState<TheologyPassage[] | null>(null);
   const [opened, setOpened] = useState<Record<string, { state: "loading" | "error" | "ok"; text?: TheologyPassageText; showOriginal?: boolean }>>({});
-  const [glossary, setGlossary] = useState<{ concept: string; term: string }[] | null>(null);
+  const [glossary, setGlossary] = useState<{ concept: string; term: string; definition: string | null }[] | null>(null);
   const [gq, setGq] = useState("");
   const [version, setVersion] = useState("por_blivre_2018");
   const [quiz, setQuiz] = useState<{ state: "idle" | "loading" | "error" | "ok"; questions: { question: string; answer: string; ref?: string }[]; shown: Set<number>; added: number | null }>({ state: "idle", questions: [], shown: new Set(), added: null });
@@ -104,7 +104,11 @@ export default function TheologyTopicPage() {
           <>
             <p className="text-muted">{t("teologia.glossary.soon")}</p>
             <input type="search" value={gq} onChange={(e) => setGq(e.target.value)} placeholder={t("teologia.glossary.filter")} aria-label={t("teologia.glossary.filter")} className="h-11 rounded-control border border-line bg-surface px-3 text-base text-ink" />
-            <ul className="flex flex-wrap gap-2">{(glossary ?? []).filter((g) => !gq.trim() || g.term.toLowerCase().includes(gq.trim().toLowerCase())).map((g) => <li key={g.concept} className="rounded-control border border-line bg-surface px-2 py-1 text-sm">{g.term}</li>)}</ul>
+            <ul className="flex flex-col gap-1">{(glossary ?? []).filter((g) => !gq.trim() || g.term.toLowerCase().includes(gq.trim().toLowerCase()) || (g.definition ?? "").toLowerCase().includes(gq.trim().toLowerCase())).map((g) => (
+              <li key={g.concept} className="rounded-control border border-line bg-surface px-3 py-2 text-sm" data-testid="glossary-term">
+                <details><summary className="cursor-pointer font-semibold">{g.term}</summary>{g.definition && <p className="mt-1 text-muted">{g.definition}</p>}</details>
+              </li>
+            ))}</ul>
             <p className="text-sm font-semibold">{t("teologia.keywords")}</p>
             <ul className="flex flex-wrap gap-2">{d.keywords.map((k) => <li key={k} className="rounded-control border border-line bg-surface px-2 py-1 text-sm">{k}</li>)}</ul>
           </>
