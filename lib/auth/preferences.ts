@@ -1,3 +1,4 @@
+import { neonBibleVersions } from "@/lib/knowledge/neon-bibles";
 import { LANG_INFO, toLang } from "../i18n/languages";
 // Study preferences: lenses (sensitive, encrypted, only with the religious-data consent) and Bible versions (server only).
 import type { SupabaseClient } from "@supabase/supabase-js";
@@ -34,7 +35,8 @@ export async function loadBibleSettings(db: SupabaseClient, userId: string): Pro
   const base = lang === "pt-BR" ? DEFAULT_BIBLE.main_version_id : LANG_INFO[lang].defaultVersion;
   const ids = [p?.main_version_id ?? churchVersion ?? base, ...(p?.compare_version_ids ?? [])];
   const { data: names } = await db.from("bible_versions").select("id,name").in("id", ids);
-  const nameOf = (id: string) => names?.find((n) => n.id === id)?.name ?? id;
+  const neonNames = names && ids.every((i) => names.some((n) => n.id === i)) ? [] : await neonBibleVersions();
+  const nameOf = (id: string) => names?.find((n) => n.id === id)?.name ?? neonNames.find((n) => n.id === id)?.name ?? id;
   const main = ids[0];
   return { lenses, main_version_id: main, main_version_name: main === DEFAULT_BIBLE.main_version_id ? DEFAULT_BIBLE.main_version_name : nameOf(main), compare_versions: ids.slice(1).map(nameOf) };
 }

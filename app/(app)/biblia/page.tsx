@@ -17,7 +17,7 @@ import { getPlatform } from "@/lib/platform";
 import { chapterIsRead, labelOf, shareText } from "@/lib/reading/format";
 import { chapterVerseRefs, totalVerses } from "@/lib/reading/plans";
 
-const LANG_NAMES: Record<string, string> = { por: "Português", pt: "Português", eng: "English", en: "English", spa: "Español", es: "Español", grc: "Grego", heb: "Hebraico", lat: "Latim", la: "Latim" };
+const LANG_NAMES: Record<string, string> = { por: "Português", pt: "Português", eng: "English", en: "English", spa: "Español", es: "Español", ita: "Italiano", it: "Italiano", grc: "Grego", heb: "Hebraico", lat: "Latim", la: "Latim" };
 const langName = (l: string) => LANG_NAMES[l] ?? l;
 const NT_START = BOOKS.findIndex((b) => b.code === "MAT");
 const select = "min-h-11 rounded-control border border-line bg-surface px-2 text-base text-ink";

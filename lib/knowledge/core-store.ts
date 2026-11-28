@@ -2,6 +2,7 @@
 // answered its first search after a pause in 3 to 6 s about 40% of the time (Neon: 0.53 s every time; docs/ARQUITETURA_ANALISE.md 7.3). The own notes that the
 // administration publishes (dynamic, few) and everything else personal stay on Supabase.
 import { refQuery } from "./reference-db";
+import { isNeonBibleVersion, neonBibleVerses } from "./neon-bibles";
 import { SupabaseRpcStore, type ChunkRow, type KnowledgeStore, type VerseRow } from "./db";
 
 const pgArray = (a: string[]) => `{${a.map((x) => `"${x.replace(/(["\\])/g, "\\$&")}"`).join(",")}}`;
@@ -67,7 +68,11 @@ export class HybridStore implements KnowledgeStore {
     if (!this.core) return this.sb.titleChunks?.(titles) ?? [];
     try { return await this.core.titleChunks(titles); } catch { return this.sb.titleChunks?.(titles) ?? []; }
   }
-  bibleVerses(version: string, refs: string[], chapters: string[]): Promise<VerseRow[]> { return this.sb.bibleVerses(version, refs, chapters); }
+  async bibleVerses(version: string, refs: string[], chapters: string[]): Promise<VerseRow[]> {
+    // versions hosted on Neon (Italian Bibles, TfTP, deuterocanonical books) are read there; everything else on Supabase
+    if (await isNeonBibleVersion(version).catch(() => false)) return neonBibleVerses(version, refs, chapters);
+    return this.sb.bibleVerses(version, refs, chapters);
+  }
   lensWorks(traditions: string[]): Promise<string[]> { return this.sb.lensWorks?.(traditions) ?? Promise.resolve([]); }
 }
 

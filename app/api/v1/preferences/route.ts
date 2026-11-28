@@ -1,4 +1,5 @@
 // GET/PUT /api/v1/preferences { lenses } -> the student's theological lenses (spec 8.3/8.5). Needs the religious-data consent to store.
+import { neonBibleVersions } from "@/lib/knowledge/neon-bibles";
 import { z } from "zod";
 import { errorResponse, HttpError, requireUser } from "@/lib/auth/server";
 import { loadConsents } from "@/lib/auth/profile";
@@ -15,7 +16,7 @@ export async function GET(req: Request) {
       db.from("bible_versions").select("id,name,abbreviation,language,audience").order("language").order("name"),
       db.from("preferences").select("main_version_id, compare_version_ids").eq("user_id", user.id).maybeSingle(),
     ]);
-    return Response.json({ lenses: await readLenses(db, user.id), available: LENSES, versions: versions ?? [], main_version_id: p?.main_version_id ?? "por_blivre_2018", compare_version_ids: p?.compare_version_ids ?? [] });
+    return Response.json({ lenses: await readLenses(db, user.id), available: LENSES, versions: [...(versions ?? []), ...(await neonBibleVersions())].sort((a, b) => a.language.localeCompare(b.language) || a.name.localeCompare(b.name)), main_version_id: p?.main_version_id ?? "por_blivre_2018", compare_version_ids: p?.compare_version_ids ?? [] });
   } catch (e) {
     return errorResponse(e);
   }
@@ -36,7 +37,8 @@ export async function PUT(req: Request) {
       // Only enabled, licensed versions are visible (RLS on bible_versions); anything else is rejected.
       const ids = [main_version_id, ...(compare_version_ids ?? [])].filter((x): x is string => !!x);
       const { data: ok } = await db.from("bible_versions").select("id").in("id", ids);
-      if ((ok ?? []).length !== new Set(ids).size) throw new HttpError(400, "invalid_version");
+      const known = new Set([...(ok ?? []).map((x) => x.id), ...(await neonBibleVersions()).map((x) => x.id)]);
+      if (![...new Set(ids)].every((i) => known.has(i))) throw new HttpError(400, "invalid_version");
       const patch: Record<string, unknown> = { user_id: user.id };
       if (main_version_id) patch.main_version_id = main_version_id;
       if (compare_version_ids) patch.compare_version_ids = compare_version_ids;
