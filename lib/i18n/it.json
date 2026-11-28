@@ -1317,5 +1317,17 @@
   "teologia.verses": "Testi chiave",
   "teologia.subtopics": "Posizioni e sottotemi",
   "modes.teologia": "Teologia Sistematica",
-  "modes.teologia.help": "Materie e temi in ordine didattico, con lezione, base biblica e visioni delle tradizioni."
+  "modes.teologia.help": "Materie e temi in ordine didattico, con lezione, base biblica e visioni delle tradizioni.",
+  "teologia.passage.read": "Leggi nella mia lingua",
+  "teologia.passage.original": "Vedi originale",
+  "teologia.passage.translation": "Vedi traduzione",
+  "teologia.passage.seal": "Tradotto da {lang}. Traduzione automatica: controlla l'originale quando citi.",
+  "teologia.passage.loading": "Traduzione in corso…",
+  "teologia.passage.error": "Non sono riuscito a tradurre ora. Riprova più tardi.",
+  "teologia.passage.work": "Opera",
+  "teologia.glossary.filter": "Filtra i termini",
+  "lang.name.pt": "portoghese",
+  "lang.name.en": "inglese",
+  "lang.name.es": "spagnolo",
+  "lang.name.it": "italiano"
 }

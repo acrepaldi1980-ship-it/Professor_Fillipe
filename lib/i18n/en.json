@@ -1317,5 +1317,17 @@
   "teologia.verses": "Key texts",
   "teologia.subtopics": "Positions and subtopics",
   "modes.teologia": "Systematic Theology",
-  "modes.teologia.help": "Subjects and topics in teaching order, with lesson, biblical basis and views of the traditions."
+  "modes.teologia.help": "Subjects and topics in teaching order, with lesson, biblical basis and views of the traditions.",
+  "teologia.passage.read": "Read in my language",
+  "teologia.passage.original": "See original",
+  "teologia.passage.translation": "See translation",
+  "teologia.passage.seal": "Translated from {lang}. Automatic translation: check the original when quoting.",
+  "teologia.passage.loading": "Translating…",
+  "teologia.passage.error": "I couldn't translate now. Try again later.",
+  "teologia.passage.work": "Work",
+  "teologia.glossary.filter": "Filter terms",
+  "lang.name.pt": "Portuguese",
+  "lang.name.en": "English",
+  "lang.name.es": "Spanish",
+  "lang.name.it": "Italian"
 }

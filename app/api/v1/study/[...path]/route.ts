@@ -19,7 +19,7 @@ import { pathsGet, pathsPost, personalPathPost, streakGet } from "@/lib/engageme
 import { referralClaim, referralGet } from "@/lib/engagement/referral";
 import { notificationsGet, notificationsPut, notificationsSubscribe, notifyTick } from "@/lib/notify/handler";
 import { analyze, listOrGet, remove } from "@/lib/rehearsal/handler";
-import { theologyGet, theologyProgressPost } from "@/lib/theology/handler";
+import { theologyGet, theologyProgressPost, theologyTranslatePost } from "@/lib/theology/handler";
 
 export const runtime = "nodejs";
 export const maxDuration = 60;
@@ -54,6 +54,7 @@ export async function POST(req: Request, ctx: Ctx) {
   if (p[0] === "notifications" && p[1] === "subscribe") return notificationsSubscribe(req);
   if (p[0] === "notify-tick" && !p[1]) return notifyTick(req);
   if (p[0] === "theology" && p[1] === "progress") return theologyProgressPost(req);
+  if (p[0] === "theology" && p[1] === "translate") return theologyTranslatePost(req);
   if (p[0] === "paths" && p[1] === "personal") return personalPathPost(req);
   if (p[0] === "paths" && (p[1] === "start" || p[1] === "day")) return pathsPost(req, p[1]);
   return notFound();

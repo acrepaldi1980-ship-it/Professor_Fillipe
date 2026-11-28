@@ -3,8 +3,9 @@
 // One topic of Systematic Theology (query string ?id=): tabs Lesson, Biblical basis, Views, Library, Glossary, Practice and Sources.
 import Link from "next/link";
 import { useEffect, useState } from "react";
-import { getTheologyTopic, setTheologyProgress, type TheologyTopic } from "@/lib/api-client";
+import { getLenses, getTheologyGlossary, getTheologyPassages, getTheologyTopic, setTheologyProgress, translateTheologyPassage, type TheologyPassage, type TheologyPassageText, type TheologyTopic } from "@/lib/api-client";
 import { t } from "@/lib/i18n";
+import { SHORT_NAMES } from "./names";
 import { formatRefPt } from "@/lib/knowledge/refs-parser";
 
 const TABS = ["lesson", "bible", "views", "library", "glossary", "practice", "sources"] as const;
@@ -17,10 +18,22 @@ export default function TheologyTopicPage() {
   const [tab, setTab] = useState<(typeof TABS)[number]>("lesson");
   const [level, setLevel] = useState<(typeof LEVELS)[number]>("intermediate");
   const [done, setDone] = useState(false);
+  const [passages, setPassages] = useState<TheologyPassage[] | null>(null);
+  const [opened, setOpened] = useState<Record<string, { state: "loading" | "error" | "ok"; text?: TheologyPassageText; showOriginal?: boolean }>>({});
+  const [glossary, setGlossary] = useState<{ concept: string; term: string }[] | null>(null);
+  const [gq, setGq] = useState("");
+  const [version, setVersion] = useState("por_blivre_2018");
   useEffect(() => {
     const id = new URLSearchParams(window.location.search).get("id") ?? "";
     void getTheologyTopic(id).then((r) => { setD(r); setDone(r.done); setLevel(LEVELS[Math.min(r.min_level, 3) - 1]); }).catch(() => setError(true));
   }, []);
+  useEffect(() => { void getLenses().then((m) => { if (m.main_version_id) setVersion(m.main_version_id); }).catch(() => undefined); }, []);
+  useEffect(() => { if (tab === "library" && d && !passages) void getTheologyPassages(d.id).then((r) => setPassages(r.passages)).catch(() => setPassages([])); }, [tab, d, passages]);
+  useEffect(() => { if (tab === "glossary" && !glossary) void getTheologyGlossary().then((r) => setGlossary(r.terms)).catch(() => setGlossary([])); }, [tab, glossary]);
+  async function openPassage(id: string) {
+    setOpened((o) => ({ ...o, [id]: { state: "loading" } }));
+    try { const text = await translateTheologyPassage(id, version); setOpened((o) => ({ ...o, [id]: { state: "ok", text } })); } catch { setOpened((o) => ({ ...o, [id]: { state: "error" } })); }
+  }
   if (error) return <main className="p-4"><p role="alert">{t("teologia.error")}</p></main>;
   if (!d) return <main className="p-4"><p>{t("common.loading")}</p></main>;
   async function toggle() { if (!d) return; try { await setTheologyProgress(d.id, !done); setDone(!done); } catch { setError(true); } }
@@ -58,10 +71,35 @@ export default function TheologyTopicPage() {
             ))}</ul>
           </>
         )}
-        {tab === "library" && <p>{d.library_passages > 0 ? t("teologia.library.count").replace("{n}", String(d.library_passages)) : t("teologia.library.none")}</p>}
+        {tab === "library" && (
+          <>
+            <p>{d.library_passages > 0 ? t("teologia.library.count").replace("{n}", String(d.library_passages)) : t("teologia.library.none")}</p>
+            <ul className="flex flex-col gap-2">
+              {(passages ?? []).map((p) => {
+                const o = opened[p.id];
+                const shown = o?.state === "ok" && o.text ? (o.showOriginal ? o.text.original : o.text.text) : p.snippet;
+                return (
+                  <li key={p.id} className="rounded-control border border-line bg-surface p-3" data-testid="theology-passage">
+                    <p className="text-xs text-muted">{p.title}</p>
+                    <p className="whitespace-pre-line text-sm">{shown}{o?.state !== "ok" ? "…" : ""}</p>
+                    {o?.state === "ok" && o.text?.translated && <p className="mt-1 text-xs text-muted">{t("teologia.passage.seal").replace("{lang}", SHORT_NAMES[o.text.from_language ?? "en"] ?? o.text.from_language ?? "")}</p>}
+                    <div className="mt-2 flex flex-wrap gap-3 text-sm">
+                      {!o && <button type="button" className="underline" onClick={() => void openPassage(p.id)}>{t("teologia.passage.read")}</button>}
+                      {o?.state === "loading" && <span role="status">{t("teologia.passage.loading")}</span>}
+                      {o?.state === "error" && <span role="alert">{t("teologia.passage.error")}</span>}
+                      {o?.state === "ok" && o.text?.translated && <button type="button" className="underline" onClick={() => setOpened((x) => ({ ...x, [p.id]: { ...o, showOriginal: !o.showOriginal } }))}>{o.showOriginal ? t("teologia.passage.translation") : t("teologia.passage.original")}</button>}
+                    </div>
+                  </li>
+                );
+              })}
+            </ul>
+          </>
+        )}
         {tab === "glossary" && (
           <>
             <p className="text-muted">{t("teologia.glossary.soon")}</p>
+            <input type="search" value={gq} onChange={(e) => setGq(e.target.value)} placeholder={t("teologia.glossary.filter")} aria-label={t("teologia.glossary.filter")} className="h-11 rounded-control border border-line bg-surface px-3 text-base text-ink" />
+            <ul className="flex flex-wrap gap-2">{(glossary ?? []).filter((g) => !gq.trim() || g.term.toLowerCase().includes(gq.trim().toLowerCase())).map((g) => <li key={g.concept} className="rounded-control border border-line bg-surface px-2 py-1 text-sm">{g.term}</li>)}</ul>
             <p className="text-sm font-semibold">{t("teologia.keywords")}</p>
             <ul className="flex flex-wrap gap-2">{d.keywords.map((k) => <li key={k} className="rounded-control border border-line bg-surface px-2 py-1 text-sm">{k}</li>)}</ul>
           </>

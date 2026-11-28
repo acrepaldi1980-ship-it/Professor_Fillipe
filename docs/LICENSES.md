@@ -365,3 +365,12 @@ Toda obra ingerida na base precisa de uma ficha aqui antes de ser habilitada (`w
 - **Traduções automáticas (tradução local Opus-MT, CC BY 4.0, sem custo)** de obras de domínio público já fichadas, no mesmo modelo dos historiadores, com "tradução automática para o português" no título: Strong, *Systematic Theology* vol. 3 (Parte VIII, Escatologia; Strong †1921), *A Brief Commentary on the Apocalypse* (pg_26639), *Notes on the Apocalypse* (pg_14485) e *The Expositor's Bible: The Book of Revelation* (pg_42251). Os gêmeos em português têm o mesmo id com `:pt:` e o mesmo `work_id` do original; a busca prefere o português.
 - **`ws_pt_vieira_futuro`**, *História do Futuro*, Padre António Vieira (1608-1697; escrita no século 17, publicada em 1718): domínio público (autor †1697). Texto da Wikisource em português (https://pt.wikisource.org/wiki/História_do_Futuro), transcrição sob **CC BY-SA 4.0**, crédito exigido. Tradição católica (jesuíta). Português do século 17.
 - **Busca em outras fontes em português (24/11/2026):** o Projeto Gutenberg em português (652 obras) não tem obra de escatologia; a *Bíblia Sagrada* de Almeida (pg_62383) já é coberta pelo texto bíblico do app. Itens sem licença clara (PDFs do Internet Archive de "Últimas Coisas") **não entram** (regra 8.10.9).
+
+## M25 (28/11/2026): Bíblias e obras acrescentadas
+| Obra | Licença | Conferência |
+| --- | --- | --- |
+| Diodati 1885 (`ita_diodati_1885`) | Domínio público | página de copyright do zip do eBible.org |
+| Riveduta 1927 (`ita_riveduta_1927`) | Domínio público | idem |
+| Tradução para Tradutores, NT (`por_tftp_nt`) | CC BY-SA 4.0 (Ellis W. Deibler, Jr.), obra derivada marcada | idem; texto sem alterações |
+| Bíblia Portuguesa Mundial, deuterocanônicos (`por_mundial_dc`) | Domínio público | idem |
+| Hodge, Systematic Theology 1 a 3; Finney, Lectures on Systematic Theology; Schaff, Creeds of Christendom 1 a 3 | Domínio público (autores falecidos até 1893, edições até 1877) | portão `lib/knowledge/licenses.ts`; origem CCEL; ficha em `source_catalog` |

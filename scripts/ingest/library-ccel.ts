@@ -31,6 +31,13 @@ export const WORKS: Record<string, Work> = {
   eusebius: W("eusebius", "s/schaff/npnf201", "Eusebius of Caesarea, Church History, Life of Constantine and Oration (Nicene and Post-Nicene Fathers II.1, McGiffert and Richardson, 1890)", ["Eusebius of Caesarea", "Arthur Cushman McGiffert", "Ernest Cushing Richardson"], [339, 1933, 1939], 1890, "history", "patristic"),
   edersheim1: W("edersheim1", "e/edersheim/lifetimes", "Alfred Edersheim, The Life and Times of Jesus the Messiah", ["Alfred Edersheim"], [1889], 1883, "history", "general"),
   edersheim2: W("edersheim2", "e/edersheim/temple", "Alfred Edersheim, The Temple: Its Ministry and Services", ["Alfred Edersheim"], [1889], 1874, "history", "general"),
+  hodge1: W("hodge1", "h/hodge/theology1", "Charles Hodge, Systematic Theology, vol. 1", ["Charles Hodge"], [1878], 1871, "theology", "reformed"),
+  hodge2: W("hodge2", "h/hodge/theology2", "Charles Hodge, Systematic Theology, vol. 2", ["Charles Hodge"], [1878], 1872, "theology", "reformed"),
+  hodge3: W("hodge3", "h/hodge/theology3", "Charles Hodge, Systematic Theology, vol. 3", ["Charles Hodge"], [1878], 1873, "theology", "reformed"),
+  finney: W("finney", "f/finney/theology", "Charles G. Finney, Lectures on Systematic Theology", ["Charles G. Finney"], [1875], 1846, "theology", "general"),
+  creeds1: W("creeds1", "s/schaff/creeds1", "Philip Schaff, The Creeds of Christendom, vol. 1: The History of Creeds", ["Philip Schaff"], [1893], 1877, "history", "general"),
+  creeds2: W("creeds2", "s/schaff/creeds2", "Philip Schaff, The Creeds of Christendom, vol. 2: The Greek and Latin Creeds", ["Philip Schaff"], [1893], 1877, "history", "general"),
+  creeds3: W("creeds3", "s/schaff/creeds3", "Philip Schaff, The Creeds of Christendom, vol. 3: The Evangelical Protestant Creeds", ["Philip Schaff"], [1893], 1877, "theology", "general"),
   edersheim3: W("edersheim3", "e/edersheim/sketches", "Alfred Edersheim, Sketches of Jewish Social Life", ["Alfred Edersheim"], [1889], 1876, "history", "jewish"),
 };
 
@@ -77,9 +84,18 @@ async function main() {
     if (DRY) { for (const c of chunks.slice(0, 3)) console.log("   ", c.title, "|", c.text.slice(c.title.length, c.title.length + 110).replace(/\n/g, " ")); continue; }
     if (chunks.length > MAX_CHUNKS) chunks.length = MAX_CHUNKS;
     const credit = `Texto de domínio público (autores falecidos até ${Math.max(...w.deaths)}). Fonte: Christian Classics Ethereal Library, https://ccel.org/ccel/${w.path}.`;
-    await sql(`insert into works (id,title,authors,translators,author_death_years,pub_year,language,kind,tradition,license,credit_text,source_url,collected_at,file_hash,enabled,review_status)
+    // The work's record: Neon source_catalog (always) and, when the Supabase management API is available, the Supabase `works` row used by the older screens.
+    await nsql(`insert into source_catalog (id, kind, title, author, year, language, license, license_status, origin_url, attribution, tradition, notes, updated_at)
+      values ($1,$2,$3,$4,$5,'en','public_domain','approved',$6,$7,$8,$9,now())
+      on conflict (id) do update set title=excluded.title, author=excluded.author, year=excluded.year, kind=excluded.kind, tradition=excluded.tradition, origin_url=excluded.origin_url, attribution=excluded.attribution, license_status='approved', updated_at=now()`,
+      [w.id, w.kind, w.title.slice(0, 200), w.authors.join("; "), w.pubYear, `https://ccel.org/ccel/${w.path}`, credit, w.tradition, `authors died ${w.deaths.join(", ")}; CCEL plain text`]);
+    if (!process.env.NEON_CATALOG_ONLY) {
+      try {
+        await sql(`insert into works (id,title,authors,translators,author_death_years,pub_year,language,kind,tradition,license,credit_text,source_url,collected_at,file_hash,enabled,review_status)
       values ('${w.id}','${q(w.title.slice(0, 200))}',ARRAY[${w.authors.map((a) => `'${q(a)}'`).join(",")}]::text[],'{}',ARRAY[${w.deaths.join(",")}]::int[],${w.pubYear},'en','${w.kind}','${w.tradition}','public_domain','${q(credit)}','https://ccel.org/ccel/${w.path}',now(),'${createHash("sha256").update(raw).digest("hex")}',true,'approved')
       on conflict (id) do update set credit_text=excluded.credit_text, collected_at=now(), enabled=true`);
+      } catch (e) { console.log(`  (Supabase works row skipped: ${(e as Error).message.slice(0, 60)})`); }
+    }
     await nsql("insert into library_works (id, enabled) values ($1, true) on conflict (id) do nothing", [w.id]);
     await nsql("delete from chunks where work_id = $1", [w.id]);
     for (let i = 0; i < chunks.length; i += 24) {

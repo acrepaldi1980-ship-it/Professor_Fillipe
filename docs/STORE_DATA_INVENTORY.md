@@ -99,3 +99,8 @@ Atualizar a cada módulo novo (regra de portabilidade f). Situação: **protóti
 
 ## Busca central no Neon (28/11/2026)
 - Tabelas `core_works` e `core_chunks` (partição 2 do Neon): janelas da Bíblia (domínio público ou licença aberta, já fichadas) e verbetes do Easton (CC BY-SA 4.0, crédito em `docs/LICENSES.md`). **Conteúdo público; nenhum dado pessoal.** Acesso do app só por leitura (`app_reader`).
+
+## M25 Teologia Sistemática (28/11/2026)
+- Dados públicos, sem dado pessoal: taxonomia (`seed/taxonomia`), `chunk_topics`, `chunk_translations`, `theology_glossary`, `lesson_cache`, `source_catalog`, `bible_versions_x`, `bible_verses_x` (Neon).
+- Dado do aluno: só o progresso por tema, em `path_progress` (`path_id = teologia:<matéria>`, Supabase, com RLS); a sessão de aula guarda `context.theology = {topic_id, level}`.
+- Acesso só pelo `lib/api-client` (`/study/theology/*`); nenhum recurso do aparelho novo.

@@ -1,6 +1,7 @@
 // Deep research for the guided modes (spec 8.18): before writing any section, the app gathers its ground truth once per session:
 // the Bible text of the passage, the original words (Aprofundar) and the best excerpts of the library, including other traditions.
 // Everything the model may use is in this bundle (RA-09); the same bundle serves every step of the document.
+import { catalogByIds } from "@/lib/knowledge/catalog";
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { getOriginalWords, type OriginalWord } from "../knowledge/original";
 import { findReferences, formatRefPt } from "../knowledge/refs-parser";
@@ -62,7 +63,10 @@ async function doGather(db: SupabaseClient, sessionId: string, mode: string, ctx
     const chunks = found.chunks.filter((c) => !["bible_text", "geodata", "lexicon"].includes(c.kind)).slice(0, 8);
     if (chunks.length) {
       const ids = [...new Set(chunks.map((c) => c.work_id))];
-      const { data: works } = await db.from("works").select("id, title, authors, tradition, pub_year, source_url, translators").in("id", ids);
+      const { data: works0 } = await db.from("works").select("id, title, authors, tradition, pub_year, source_url, translators").in("id", ids);
+      const missing = ids.filter((i) => !(works0 ?? []).some((w) => w.id === i));
+      const fromCatalog = missing.length ? [...(await catalogByIds(missing)).values()].map((w) => ({ id: w.id, title: w.title, authors: w.authors, tradition: w.tradition, pub_year: w.pub_year, source_url: w.source_url, translators: [] as string[] })) : [];
+      const works = [...(works0 ?? []), ...fromCatalog];
       const byId = new Map((works ?? []).map((w) => [w.id as string, w as { id: string; title: string; authors: string[] | null; tradition: string; pub_year: number | null; source_url: string | null; translators: string[] | null }]));
       excerpts = chunks.map((c, i) => {
         const w = byId.get(c.work_id);

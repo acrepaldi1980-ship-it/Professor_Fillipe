@@ -1,5 +1,6 @@
 // One teacher turn (spec 8.5.1): crisis check → intent → references → retrieval → prompt → model → validation
 // → citation verification → memory. Every dependency is injected so the pipeline is testable without network.
+import { topicRetrievedChunks } from "@/lib/theology/chunks";
 import { theologyCacheKey, theologyOf, theologyRetrievalHints } from "./theology";
 import type { BibleVerse, Retrieved, SearchOptions } from "../knowledge/search";
 import { formatRefPt } from "../knowledge/refs-parser";
@@ -242,7 +243,9 @@ export async function runTurn(input: TurnInput, deps: TurnDeps): Promise<TurnRes
   ]);
 
   // Passages written mostly in a language the teacher does not use (Italian, Latin, French, German: hymns, quotations inside English works) only make the model drift: leave them out.
-  const chunks = found0.filter((c) => !foreignChunk(c.text));
+  // Systematic Theology lesson: the passages already classified under this topic join the search results (the best few, ahead of the rest, without duplicates).
+  const topicChunks = theo ? await topicRetrievedChunks(theo.topic.id, bible.lenses, 5) : [];
+  const chunks = [...topicChunks, ...found0.filter((c) => !topicChunks.some((t) => t.id === c.id))].filter((c) => !foreignChunk(c.text));
   const retrievalMs = Date.now() - tSearch;
   trace.total = retrievalMs;
 

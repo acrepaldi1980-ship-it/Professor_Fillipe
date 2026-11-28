@@ -10,7 +10,9 @@ import { z } from "zod";
 import { errorResponse, HttpError, requireUser } from "@/lib/auth/server";
 import { toLang, type Lang } from "@/lib/i18n/languages";
 import { SUBJECT_BY_ID, TAXONOMY_GROUPS, TOPIC_BY_ID, searchTopics, tName, topicsForVerse, type TopicEntry } from "@/lib/knowledge/taxonomy";
-import { topicChunkCounts } from "./store";
+import { enforceLimit } from "@/lib/entitlements/guard";
+import { topicChunkCounts, glossaryFor } from "./store";
+import { passageForStudent, topicPassages } from "./translate";
 
 type Db = Awaited<ReturnType<typeof requireUser>>["db"];
 export const THEOLOGY_PATH_PREFIX = "teologia:";
@@ -34,6 +36,11 @@ export async function theologyGet(req: Request, parts: string[]) {
     if (kind === "verse" && arg) {
       if (!/^[1-3]?[A-Z]{2,3}\.\d{1,3}\.\d{1,3}$/.test(arg)) throw new HttpError(400, "invalid_request");
       return Response.json({ topics: topicsForVerse(arg).slice(0, 12).map((t) => topicView(t, lang)) });
+    }
+    if (kind === "glossary") return Response.json({ terms: await glossaryFor(lang) }, { headers: { "Cache-Control": "public, max-age=3600" } });
+    if (kind === "passages" && arg) {
+      if (!TOPIC_BY_ID.has(arg)) throw new HttpError(404, "not_found");
+      return Response.json({ passages: await topicPassages(arg, lang, 8) });
     }
     const { user, db } = await requireUser(req);
     const done = await doneBySubject(db, user.id);
@@ -102,6 +109,26 @@ export async function theologyProgressPost(req: Request) {
     if (row) await db.from("path_progress").update(patch).eq("id", row.id);
     else await db.from("path_progress").insert({ user_id: user.id, path_id: pathId, ...patch });
     return Response.json({ ok: true, done: done_days.length, total: s.topics.length, completed: !!completed_at });
+  } catch (e) {
+    return errorResponse(e);
+  }
+}
+
+const translateBody = z.object({ chunkId: z.string().min(3).max(120), version: z.string().regex(/^[a-z0-9_]{2,60}$/i).default("por_blivre_2018") });
+/** POST /study/theology/translate {chunkId, version}: the passage in the student's language (kept translation, or a new one that counts as a text message). */
+export async function theologyTranslatePost(req: Request) {
+  try {
+    const { user, db } = await requireUser(req);
+    const parsed = translateBody.safeParse(await req.json().catch(() => null));
+    if (!parsed.success) throw new HttpError(400, "invalid_request");
+    const lang = langOf(req);
+    let r = await passageForStudent(parsed.data.chunkId, lang, parsed.data.version, { allowModel: false });
+    if (r === "needs_model") {
+      await enforceLimit(db, user.id, "text_messages_day");
+      r = await passageForStudent(parsed.data.chunkId, lang, parsed.data.version, { allowModel: true });
+    }
+    if (!r || r === "needs_model") throw new HttpError(503, "translation_unavailable");
+    return Response.json(r);
   } catch (e) {
     return errorResponse(e);
   }
