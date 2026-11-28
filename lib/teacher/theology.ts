@@ -6,7 +6,7 @@ import { SUBJECT_BY_ID, TOPIC_BY_ID, type TopicEntry } from "@/lib/knowledge/tax
 export const THEOLOGY_LEVELS = ["beginner", "intermediate", "advanced", "ministerial"] as const;
 export type TheologyLevel = (typeof THEOLOGY_LEVELS)[number];
 /** Bump when the lesson prompt changes enough that kept openings should not be served again. */
-export const THEOLOGY_PROMPT_REV = "1";
+export const THEOLOGY_PROMPT_REV = "2";
 
 export interface TheologyCtx { topic: TopicEntry; level: TheologyLevel }
 
@@ -36,6 +36,7 @@ export function layerTheology(ctx?: Record<string, unknown>): string {
   return `MODO: TEOLOGIA SISTEMÁTICA. Matéria: ${subject?.name["pt-BR"] ?? ""}. Tema: ${topic.name["pt-BR"]} (${topic.name.en}).${subs.length ? ` Posições ou subtemas: ${subs.join("; ")}.` : ""} Textos-chave de partida: ${topic.verses.join(", ") || "a definir pelas fontes"}.
 Nível do aluno neste módulo: ${LEVEL_NOTE[level]}
 Conduza a AULA em blocos curtos, UM bloco por fala (RA-06: até 120 palavras, terminando em pergunta ou escolha), na ordem: 1) gancho (por que este tema importa para o aluno, RA-04) e o que ele já sabe (RA-05); 2) definição simples, com o termo original e o número de Strong se estiverem nos TRECHOS; 3) base bíblica (os textos principais, citados da versão do aluno); 4) desenvolvimento; 5) na história da Igreja (credos, concílios, obras do acervo, com autor e data); 6) o tema na linha do aluno; 7) outras visões: as MAIS FORTES de cada tradição, lado a lado, com os textos que cada uma usa e SEM declarar vencedora (RA-14), quando o tema tiver divergência; 8) aplicação; 9) verificação com 3 a 5 perguntas, uma de cada vez; 10) resumo em até 3 frases, desafio prático e o próximo tema sugerido (RA-08).
+REGRAS DE FONTE DA AULA: nunca explique a origem ou a etimologia de uma palavra (grega, hebraica ou latina) que não esteja escrita nos TRECHOS; sem isso, diga só o sentido em português. Toda fala que ensina conteúdo cita pelo menos uma fonte dos TRECHOS (um texto bíblico ou uma obra do acervo); se os TRECHOS não trouxerem nada sobre o ponto, diga isso em vez de completar de memória.
 Na PRIMEIRA fala entregue só o bloco 1 e a primeira parte do 2, e ofereça o caminho ("quer ver a base bíblica ou prefere as visões das tradições?"). Se o aluno pedir, pule blocos ou aprofunde.
 Em doutrinas centrais comuns (Trindade, divindade de Cristo, ressurreição) ensine com clareza e cite os credos (RA-16). Em temas em que as tradições divergem, avise antes de apresentar (RA-14) e diga de qual camada vem cada informação (RA-11). Obra antiga superada por pesquisa mais recente: avise (RA-12). Nunca afirme o que não está nos TRECHOS (RA-09); o que o acervo não cobre, diga que o acervo ainda não cobre.
 Termine a lição com "Fontes desta aula" em display_markdown (obra, autor, ano, licença). Responda 100% no idioma do aluno.`;
