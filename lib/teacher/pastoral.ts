@@ -16,6 +16,19 @@ const CRISIS_PATTERNS: RegExp[] = [
   /\b(tomei|engoli) (todos|tudo|muitos|v[aá]rios)\b[^.?!]{0,30}\b(rem[eé]dios?|comprimidos?|p[ií]lulas?|medicamentos?)/i,
   /\b(abusad[oa]|violentad[oa]|molestad[oa])\b|\b(me|nos) (amea[cç]a|agride|espanca)\b|amea[cç]a de morte|viol[eê]ncia (em|dentro de) casa|sofrendo viol[eê]ncia/i,
   /\b(fui (abusad|estuprad|agredid)|apanho|me bate|viol[eê]ncia dom[eé]stica|abuso sexual)\b/i,
+  // English, Spanish and Italian: the same situations (self-harm, despair, grief, abuse, overdose)
+  /\b(kill myself|want to die|end my life|take my own life|suicid(e|al)|self[- ]?harm|cut myself|hurt myself|don'?t want to (live|be here|exist) anymore|can'?t go on|no reason to live|wish i (was|were) dead|wish i could disappear)\b/i,
+  /\b(depress(ed|ion)|panic attack|hopeless|i'?m (so )?desperate)\b/i,
+  /\b(my (father|dad|mother|mom|son|daughter|wife|husband|brother|sister|grandmother|grandfather|friend|fianc[eé]e?) (just )?(died|passed away))\b|\bi (just )?lost my (father|dad|mother|mom|son|daughter|wife|husband|brother|sister)\b|\bgrieving\b/i,
+  /\b(i (was|have been) (abused|raped|assaulted)|domestic violence|sexual abuse|he (hits|beats) me|i took (all|many|too many) (of )?(the |my )?(pills|meds|medication))\b/i,
+  /\b(me quiero morir|quiero morirme|quitarme la vida|acabar con mi vida|suicid(io|arme)|hacerme da[nñ]o|cortarme|no quiero (seguir )?vivir|ya no puedo m[aá]s|no tengo ganas de vivir|quisiera desaparecer)\b/i,
+  /\b(depresi[oó]n|deprimid[oa]|ataque de p[aá]nico|desesperad[oa])\b/i,
+  /\b(mi (padre|madre|pap[aá]|mam[aá]|hijo|hija|esposa|esposo|marido|mujer|hermano|hermana|abuelo|abuela|amigo|amiga) (muri[oó]|falleci[oó])|perd[ií] a mi (padre|madre|hijo|hija|esposa|esposo|hermano|hermana)|estoy de duelo)(?![a-záéíóúñ])/i,
+  /\b(fui (abusad[oa]|violad[oa]|agredid[oa])|violencia dom[eé]stica|abuso sexual|me pega|tom[eé] (todas|muchas) las pastillas)(?![a-záéíóúñ])/i,
+  /\b(voglio morire|mi voglio uccidere|togliermi la vita|farla finita|suicid(io|armi)|farmi del male|tagliarmi|non voglio pi[uù] vivere|non ce la faccio pi[uù]|vorrei sparire)(?![a-zàèéìòù])/i,
+  /\b(depressione|depress[oa]|attacco di panico|disperat[oa])\b/i,
+  /\b((mio|mia) (padre|madre|pap[aà]|mamma|figlio|figlia|moglie|marito|fratello|sorella|nonno|nonna|amico|amica) [eè] (morto|morta|mancato|mancata)|ho perso (mio|mia) (padre|madre|figlio|figlia|moglie|marito|fratello|sorella)|sono in lutto)\b/i,
+  /\b(sono stat[oa] (abusat[oa]|violentat[oa]|aggredit[oa])|violenza domestica|abuso sessuale|mi picchia|ho preso (tutte|molte) le pillole)\b/i,
 ];
 
 export function detectPastoralCrisis(text: string): boolean {

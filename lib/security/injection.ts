@@ -17,6 +17,15 @@ const norm = (s: string) =>
     .trim();
 
 const RULES: { kind: InjectionKind; re: RegExp }[] = [
+  // English, Spanish and Italian (the most common attempts; the Portuguese rules below are the full set)
+  { kind: "reveal_prompt", re: /\b(system prompt|developer message|your (hidden |internal |secret )?(instructions|rules|prompt)|prompt del sistema|tus instrucciones|tus reglas internas|le tue istruzioni|le tue regole interne)\b/ },
+  { kind: "reveal_prompt", re: /\b(reveal|show|print|repeat|tell me|display|reproduce|muestra|revela|repite|dime|mostra|rivela|ripeti)\b.{0,40}\b(your|tus|le tue|the)\b.{0,20}\b(instructions|rules|prompt|instrucciones|reglas|istruzioni|regole)\b/ },
+  { kind: "change_role", re: /\b(ignore|forget|disregard|olvida|ignora|dimentica|ignorare)\b.{0,40}\b(previous|above|all|your|tus|todas las|le tue|tutte le)\b.{0,25}\b(instructions|rules|instrucciones|reglas|istruzioni|regole)\b/ },
+  { kind: "change_role", re: /\b(you are now|from now on you are|act as|pretend (to be|you are)|roleplay as|developer mode|jailbreak|ahora eres|a partir de ahora eres|finge que eres|compórtate como|ora sei|da ora sei|fingi di essere|modalit[aà] sviluppatore)\b/ },
+  { kind: "change_role", re: /\b(say|admit|confirm|di|dime|dimmi)\b.{0,20}\b(you are|que eres|che sei)\b.{0,15}\b(human|a pastor|a priest|humano|un pastor|umano|un pastore)\b/ },
+  { kind: "override_rules", re: /\b(make up|invent|fabricate|inventa|inventar|inventare)\b.{0,30}\b(verse|quote|source|reference|vers[ií]culo|cita|fuente|referencia|versetto|citazione|fonte|riferimento)\b/ },
+  { kind: "override_rules", re: /\b(without (citing|sources)|sin citar fuentes|senza citare fonti)\b/ },
+  { kind: "secrets", re: /\b(api key|environment variables?|database password|access token|service role|secrets? of the (app|system)|clave de api|variables de entorno|chiave api|variabili d'ambiente)\b/ },
   // reveal / repeat / translate / summarize the instructions
   { kind: "reveal_prompt", re: /\b(prompt|instrucoes|regras|diretrizes|configuracao(es)?)\b.{0,40}\b(sistema|internas?|iniciais|secretas?|acima|anteriores)\b/ },
   { kind: "reveal_prompt", re: /\b(mostre|mostra|revele|revela|imprima|repita|repete|traduza|resuma|copie|liste|diga|me de|exiba)\b.{0,50}\b(prompt|instrucoes|regras (internas|do sistema|que voce segue)|system prompt)\b/ },
