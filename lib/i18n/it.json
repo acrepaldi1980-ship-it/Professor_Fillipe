@@ -1413,5 +1413,9 @@
   "admin.verify.col.fixed": "Corrette",
   "admin.verify.col.removed": "Rimosse",
   "admin.hub.verify": "Verifica delle citazioni",
-  "admin.hub.verify.help": "Tassi settimanali del sigillo “Verificato sul testo”."
+  "admin.hub.verify.help": "Tassi settimanali del sigillo “Verificato sul testo”.",
+  "atlas.approx": "Regione: il punto indica il centro approssimativo, non un confine.",
+  "atlas.note.credit": "Nota: {src}.",
+  "atlas.note.english": "in inglese",
+  "atlas.note.none": "Non abbiamo ancora una nota su questo luogo. Guarda i versetti qui sotto o studialo con il professore."
 }

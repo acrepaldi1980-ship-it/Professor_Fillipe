@@ -1413,5 +1413,9 @@
   "admin.verify.col.fixed": "Corrected",
   "admin.verify.col.removed": "Removed",
   "admin.hub.verify": "Citation checks",
-  "admin.hub.verify.help": "Weekly rates of the “Checked against the text” seal."
+  "admin.hub.verify.help": "Weekly rates of the “Checked against the text” seal.",
+  "atlas.approx": "Region: the point marks the approximate centre, not a border.",
+  "atlas.note.credit": "Note: {src}.",
+  "atlas.note.english": "in English",
+  "atlas.note.none": "We do not have a note on this place yet. See the verses below or study it with the teacher."
 }

@@ -1413,5 +1413,9 @@
   "admin.verify.col.fixed": "Corregidas",
   "admin.verify.col.removed": "Eliminadas",
   "admin.hub.verify": "Revisión de citas",
-  "admin.hub.verify.help": "Tasas semanales del sello “Comprobado en el texto”."
+  "admin.hub.verify.help": "Tasas semanales del sello “Comprobado en el texto”.",
+  "atlas.approx": "Región: el punto marca el centro aproximado, no una frontera.",
+  "atlas.note.credit": "Nota: {src}.",
+  "atlas.note.english": "en inglés",
+  "atlas.note.none": "Todavía no tenemos una nota sobre este lugar. Mira los versículos abajo o estúdialo con el profesor."
 }

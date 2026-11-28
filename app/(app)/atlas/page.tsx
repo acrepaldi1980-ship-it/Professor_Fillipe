@@ -4,8 +4,8 @@
 import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
 import { AtlasMap, TYPE_COLOR } from "@/components/visuals/AtlasMap";
-import { getAtlas, type AtlasPlaceInfo } from "@/lib/api-client";
-import { getLanguage, t } from "@/lib/i18n";
+import { getAtlas, getAtlasNote, getBibleVerses, type AtlasPlaceInfo } from "@/lib/api-client";
+import { defaultBibleVersion, getLanguage, t } from "@/lib/i18n";
 import { formatRefPt } from "@/lib/knowledge/refs-parser";
 
 const TYPES = ["city", "region", "mountain", "valley", "water", "island", "landmark", "place"] as const;
@@ -30,7 +30,19 @@ export default function AtlasPage() {
   const place = sel ? places?.find((p) => p.id === sel) ?? null : null;
   const near = useMemo(() => (place && places ? places.filter((p) => p.id !== place.id).map((p) => ({ p, d: km(place, p) })).sort((a, b) => a.d - b.d).slice(0, 6) : []), [place, places]);
 
-  function choose(p: AtlasPlaceInfo) { setSel(p.id); setFocus({ lon: p.lon, lat: p.lat, zoom: 9 }); setQ(""); }
+  // zoom in on the exact point (regions and big waters are centres, so a wider view); the note and the first verse come with the selection
+  const [note, setNote] = useState<{ text: string | null; credit: string | null; verse: { ref: string; text: string } | null } | null>(null);
+  function choose(p: AtlasPlaceInfo) { setSel(p.id); setFocus({ lon: p.lon, lat: p.lat, zoom: p.t === "region" || p.t === "water" || p.t === "island" ? 8 : 11.5 }); setQ(""); }
+  useEffect(() => {
+    if (!place) { setNote(null); return; }
+    let live = true;
+    setNote(null);
+    void Promise.all([
+      getAtlasNote(place.id).catch(() => null),
+      place.r[0] ? getBibleVerses(defaultBibleVersion(), place.r[0]).then((r) => r.verses[0] ?? null).catch(() => null) : Promise.resolve(null),
+    ]).then(([n, v]) => { if (live) setNote({ text: n?.note ?? null, credit: n?.noteCredit ?? null, verse: v ? { ref: place.r[0], text: v.text } : null }); });
+    return () => { live = false; };
+  }, [place?.id]); // eslint-disable-line react-hooks/exhaustive-deps
   const toggle = (k: string) => setTypes((s) => { const n = new Set(s); if (n.has(k)) n.delete(k); else n.add(k); return n.size ? n : new Set(TYPES); });
 
   return (
@@ -53,13 +65,21 @@ export default function AtlasPage() {
           </button>
         ))}
       </div>
-      {places ? <AtlasMap places={visible} selectedId={sel} onSelect={setSel} focus={focus} /> : error ? <p role="alert">{t("atlas.error")}</p> : <p className="text-muted">{t("common.loading")}</p>}
+      {places ? <AtlasMap places={visible} selected={place} label={place ? nameOf(place) : ""} onSelect={(id) => { const p = places.find((x) => x.id === id); if (p) choose(p); }} focus={focus} /> : error ? <p role="alert">{t("atlas.error")}</p> : <p className="text-muted">{t("common.loading")}</p>}
       <p className="text-xs text-muted">{t("atlas.count").replace("{n}", String(visible.length))} · {t("atlas.credits")}</p>
       {place && (
         <section className="flex flex-col gap-2 rounded-control border border-line bg-surface p-3" aria-live="polite" data-testid="atlas-card">
           <h2 className="text-xl">{nameOf(place)}{place.pt && place.en !== place.pt ? <span className="ml-2 text-sm text-muted">({getLanguage() === "pt-BR" ? place.en : place.pt})</span> : null}</h2>
           <p className="text-sm text-muted">{t(`atlas.type.${place.t}` as "atlas.type.city")} · {place.lat.toFixed(3)}°, {place.lon.toFixed(3)}° · {t("atlas.mentions").replace("{n}", String(place.n))}</p>
-          {place.d && <p className="text-sm">{place.d}</p>}
+          {place.t === "region" && <p className="text-xs text-muted">{t("atlas.approx")}</p>}
+          {place.d && place.d !== "City" && place.d !== "Region" && <p className="text-sm">{place.d}</p>}
+          {note?.text ? (
+            <div className="rounded-control bg-bg p-2 text-sm" data-testid="atlas-note">
+              <p>{note.text}</p>
+              <p className="mt-1 text-xs text-muted">{t("atlas.note.credit").replace("{src}", note.credit ?? "")}{getLanguage() !== "en" ? ` · ${t("atlas.note.english")}` : ""}</p>
+            </div>
+          ) : note ? <p className="text-sm text-muted" data-testid="atlas-nonote">{t("atlas.note.none")}</p> : null}
+          {note?.verse && <blockquote className="border-l-2 border-line pl-3 text-sm italic">“{note.verse.text}” <span className="not-italic text-muted">— {formatRefPt(note.verse.ref)}</span></blockquote>}
           {place.r.length > 0 && (
             <p className="flex flex-wrap gap-2 text-sm"><strong>{t("atlas.verses")}:</strong>{place.r.map((r) => <Link key={r} href={`/biblia?r=${r}`} className="underline">{formatRefPt(r)}</Link>)}</p>
           )}

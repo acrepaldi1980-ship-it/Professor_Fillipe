@@ -24,10 +24,22 @@ export default function TheologyTopicPage() {
   const [gq, setGq] = useState("");
   const [version, setVersion] = useState("por_blivre_2018");
   const [quiz, setQuiz] = useState<{ state: "idle" | "loading" | "error" | "ok"; questions: { question: string; answer: string; ref?: string }[]; shown: Set<number>; added: number | null }>({ state: "idle", questions: [], shown: new Set(), added: null });
+  // The topic comes from ?id=; a related topic is the same page with another id, so the id is state (it also follows the browser's back button).
+  const [topicId, setTopicId] = useState<string | null>(null);
   useEffect(() => {
-    const id = new URLSearchParams(window.location.search).get("id") ?? "";
-    void getTheologyTopic(id).then((r) => { setD(r); setDone(r.done); setLevel(LEVELS[Math.min(r.min_level, 3) - 1]); }).catch(() => setError(true));
+    const read = () => setTopicId(new URLSearchParams(window.location.search).get("id") ?? "");
+    read();
+    window.addEventListener("popstate", read);
+    return () => window.removeEventListener("popstate", read);
   }, []);
+  useEffect(() => {
+    if (topicId === null) return;
+    let live = true;
+    setD(null); setError(false); setTab("lesson"); setPassages(null); setOpened({}); setQuiz({ state: "idle", questions: [], shown: new Set(), added: null });
+    void getTheologyTopic(topicId).then((r) => { if (!live) return; setD(r); setDone(r.done); setLevel(LEVELS[Math.min(r.min_level, 3) - 1]); window.scrollTo({ top: 0 }); }).catch(() => { if (live) setError(true); });
+    return () => { live = false; };
+  }, [topicId]);
+  function openTopic(id: string) { window.history.pushState(null, "", `/teologia/tema?id=${id}`); setTopicId(id); }
   useEffect(() => { void getLenses().then((m) => { if (m.main_version_id) setVersion(m.main_version_id); }).catch(() => undefined); }, []);
   useEffect(() => { if (tab === "library" && d && !passages) void getTheologyPassages(d.id).then((r) => setPassages(r.passages)).catch(() => setPassages([])); }, [tab, d, passages]);
   useEffect(() => { if (tab === "glossary" && !glossary) void getTheologyGlossary().then((r) => setGlossary(r.terms)).catch(() => setGlossary([])); }, [tab, glossary]);
@@ -72,7 +84,7 @@ export default function TheologyTopicPage() {
             <p className="text-muted">{t("teologia.views.help")}</p>
             {d.subtopics.length === 0 && <p>{t("teologia.views.none")}</p>}
             <ul className="flex flex-col gap-2">{d.subtopics.map((u) => (
-              <li key={u.id} className="rounded-control border border-line bg-surface p-3"><Link className="font-semibold underline" href={`/teologia/tema?id=${u.id}`}>{u.name}</Link><span className="block text-xs text-muted">{u.verses.map(formatRefPt).join(" · ")}</span></li>
+              <li key={u.id} className="rounded-control border border-line bg-surface p-3"><a className="font-semibold underline" href={`/teologia/tema?id=${u.id}`} onClick={(e) => { e.preventDefault(); openTopic(u.id); }}>{u.name}</a><span className="block text-xs text-muted">{u.verses.map(formatRefPt).join(" · ")}</span></li>
             ))}</ul>
           </>
         )}
@@ -150,7 +162,7 @@ export default function TheologyTopicPage() {
       {d.related.length > 0 && (
         <section aria-label={t("teologia.related")} className="flex flex-col gap-1">
           <h2 className="text-lg">{t("teologia.related")}</h2>
-          <ul className="flex flex-wrap gap-2">{d.related.map((r) => <li key={r.id}><Link href={`/teologia/tema?id=${r.id}`} className="inline-block rounded-control border border-line bg-surface px-3 py-2 text-sm">{r.name}</Link></li>)}</ul>
+          <ul className="flex flex-wrap gap-2">{d.related.map((r) => <li key={r.id}><a href={`/teologia/tema?id=${r.id}`} onClick={(e) => { e.preventDefault(); openTopic(r.id); }} className="inline-block rounded-control border border-line bg-surface px-3 py-2 text-sm">{r.name}</a></li>)}</ul>
         </section>
       )}
     </main>

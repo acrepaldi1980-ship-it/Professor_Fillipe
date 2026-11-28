@@ -20,3 +20,20 @@ describe("Bible atlas data", () => {
     expect((await res.json()).places.length).toBe(ATLAS.length);
   });
 });
+
+describe("atlas notes", () => {
+  it("serves the note of a place and a null note otherwise", async () => {
+    const { atlasGet } = await import("../../lib/atlas/handler");
+    const a = await (await atlasGet("abana_1")).json();
+    expect(a.note).toMatch(/Damascus/);
+    expect(a.noteCredit).toMatch(/Easton/);
+    const none = await (await atlasGet("abel_4")).json();
+    expect(none.note === null || typeof none.note === "string").toBe(true);
+    expect((await atlasGet("nope_0")).status).toBe(404);
+  });
+  it("at least 700 places have a note", async () => {
+    const notes = (await import("../../lib/atlas/notes.json")).default as Record<string, string>;
+    expect(Object.keys(notes).length).toBeGreaterThan(700);
+    for (const v of Object.values(notes)) expect(v).not.toMatch(/\]\(/);
+  });
+});

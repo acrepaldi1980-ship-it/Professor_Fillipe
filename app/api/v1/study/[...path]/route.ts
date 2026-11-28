@@ -39,7 +39,7 @@ export async function GET(req: Request, ctx: Ctx) {
   if (kind === "characters") return charactersGet(req, arg && (await ctx.params).path[2] ? `${arg}/${(await ctx.params).path[2]}` : arg);
   if (kind === "historians") { const p = (await ctx.params).path; return historiansGet(req, p[1], p[2]); }
   if (kind === "josephus") { const p = (await ctx.params).path; return josephusGet(req, p[1], p[2], p[3]); }
-  if (kind === "atlas" && !arg) return atlasGet();
+  if (kind === "atlas") return atlasGet(arg);
   if (kind === "theology") return theologyGet(req, (await ctx.params).path.slice(1));
   if (kind === "streak" && !arg) return streakGet(req);
   if (kind === "referral" && !arg) return referralGet(req);

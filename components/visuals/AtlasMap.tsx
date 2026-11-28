@@ -8,9 +8,10 @@ import type { AtlasPlaceInfo } from "@/lib/api-client";
 
 export const TYPE_COLOR: Record<string, string> = { city: "#b5532d", region: "#7a5aa6", mountain: "#6b4a2a", valley: "#5a8a4a", water: "#2f7ea3", island: "#2a9d8f", landmark: "#c18a1a", place: "#555555" };
 
-interface Props { places: AtlasPlaceInfo[]; selectedId: string | null; onSelect(id: string): void; focus?: { lon: number; lat: number; zoom?: number } | null }
+interface Props { places: AtlasPlaceInfo[]; selected: AtlasPlaceInfo | null; label: string; onSelect(id: string): void; focus?: { lon: number; lat: number; zoom?: number } | null }
 
-export function AtlasMap({ places, selectedId, onSelect, focus }: Props) {
+export function AtlasMap({ places, selected, label, onSelect, focus }: Props) {
+  const pin = useRef<maplibregl.Marker | null>(null);
   const el = useRef<HTMLDivElement>(null);
   const map = useRef<maplibregl.Map | null>(null);
   const ready = useRef(false);
@@ -41,7 +42,6 @@ export function AtlasMap({ places, selectedId, onSelect, focus }: Props) {
           { id: "rivers", type: "line", source: "rivers", paint: { "line-color": "#5f9bb5", "line-width": ["interpolate", ["linear"], ["zoom"], 3, 0.8, 8, 2] } },
           { id: "clusters", type: "circle", source: "places", filter: ["has", "point_count"], paint: { "circle-color": "#b5532d", "circle-opacity": 0.78, "circle-radius": ["step", ["get", "point_count"], 14, 10, 18, 40, 24], "circle-stroke-color": "#fff", "circle-stroke-width": 1.5 } },
           { id: "points", type: "circle", source: "places", filter: ["!", ["has", "point_count"]], paint: { "circle-color": ["get", "color"], "circle-radius": ["interpolate", ["linear"], ["zoom"], 4, 3, 10, 7], "circle-stroke-color": "#fff", "circle-stroke-width": 1.2 } },
-          { id: "selected", type: "circle", source: "places", filter: ["==", ["get", "id"], ""], paint: { "circle-color": "#ffd34d", "circle-radius": 10, "circle-stroke-color": "#222", "circle-stroke-width": 2 } },
         ],
       },
     });
@@ -70,7 +70,22 @@ export function AtlasMap({ places, selectedId, onSelect, focus }: Props) {
     if (ready.current) apply(); else m.once("load", apply);
   }, [places]);
 
-  useEffect(() => { const m = map.current; if (m && ready.current) m.setFilter("selected", ["==", ["get", "id"], selectedId ?? ""]); }, [selectedId]);
+  // The selected place gets its own pin with the name, drawn above the clusters: it is always visible and sits exactly on the coordinate.
+  useEffect(() => {
+    const m = map.current;
+    pin.current?.remove(); pin.current = null;
+    if (!m || !selected) return;
+    const box = document.createElement("div");
+    box.setAttribute("data-testid", "atlas-pin");
+    box.style.cssText = "display:flex;flex-direction:column;align-items:center;pointer-events:none;";
+    const tag = document.createElement("span");
+    tag.textContent = label;
+    tag.style.cssText = "background:#fff;color:#222;border:1px solid #222;border-radius:6px;padding:1px 6px;font:600 12px system-ui;white-space:nowrap;margin-bottom:2px;";
+    const dot = document.createElement("span");
+    dot.style.cssText = "width:16px;height:16px;border-radius:50%;background:#ffd34d;border:3px solid #222;box-shadow:0 0 0 4px rgba(255,211,77,.45);";
+    box.append(tag, dot);
+    pin.current = new maplibregl.Marker({ element: box, anchor: "bottom", offset: [0, 8] }).setLngLat([selected.lon, selected.lat]).addTo(m);
+  }, [selected, label]);
   useEffect(() => { const m = map.current; if (m && focus) m.easeTo({ center: [focus.lon, focus.lat], zoom: focus.zoom ?? 9, duration: 700 }); }, [focus]);
 
   return <div ref={el} className="h-[55vh] min-h-[320px] w-full overflow-hidden rounded-control border border-line" role="application" aria-label="Atlas" />;

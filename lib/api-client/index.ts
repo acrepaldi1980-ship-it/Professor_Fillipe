@@ -620,4 +620,5 @@ export const getTheologyQuiz = (topicId: string, level: "beginner" | "intermedia
 
 // ---- Bible atlas ----
 export interface AtlasPlaceInfo { id: string; en: string; pt: string | null; t: string; lon: number; lat: number; d: string; r: string[]; n: number }
+export const getAtlasNote = (id: string) => apiJson<{ id: string; note: string | null; noteLang: string; noteCredit: string | null }>(`/study/atlas/${encodeURIComponent(id)}`);
 export const getAtlas = () => apiJson<{ places: AtlasPlaceInfo[]; credits: string }>("/study/atlas");
