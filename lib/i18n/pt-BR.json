@@ -1329,5 +1329,20 @@
   "lang.name.pt": "português",
   "lang.name.en": "inglês",
   "lang.name.es": "espanhol",
-  "lang.name.it": "italiano"
+  "lang.name.it": "italiano",
+  "admin.hub.teologia": "Acervo de Teologia",
+  "admin.hub.teologia.help": "Cobertura por tema e revisão da classificação.",
+  "admin.teo.title": "Acervo de Teologia Sistemática",
+  "admin.teo.help": "Quantos trechos do acervo apoiam cada tema (verde: 5 ou mais, amarelo: 1 a 4, vermelho: nenhum) e a fila para aprovar ou rejeitar ligações automáticas.",
+  "admin.teo.totals": "{topics} temas: {ok} bem cobertos, {thin} com pouco, {empty} sem acervo. {passages} trechos ligados.",
+  "admin.teo.filter.all": "Todos",
+  "admin.teo.filter.empty": "Sem acervo",
+  "admin.teo.filter.thin": "Pouco",
+  "admin.teo.row": "{n} trechos · {w} obras",
+  "admin.teo.review": "Fila de revisão",
+  "admin.teo.review.all": "Ver todos os temas",
+  "admin.teo.review.help": "As ligações com menor pontuação primeiro. Aprovar fixa o trecho no tema; rejeitar o tira e ele não volta numa nova classificação.",
+  "admin.teo.review.empty": "Nada para revisar.",
+  "admin.teo.approve": "Aprovar",
+  "admin.teo.reject": "Rejeitar"
 }

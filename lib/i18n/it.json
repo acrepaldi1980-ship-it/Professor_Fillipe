@@ -1329,5 +1329,20 @@
   "lang.name.pt": "portoghese",
   "lang.name.en": "inglese",
   "lang.name.es": "spagnolo",
-  "lang.name.it": "italiano"
+  "lang.name.it": "italiano",
+  "admin.hub.teologia": "Biblioteca di Teologia",
+  "admin.hub.teologia.help": "Copertura per tema e revisione della classificazione.",
+  "admin.teo.title": "Biblioteca di Teologia Sistematica",
+  "admin.teo.help": "Quanti brani della biblioteca sostengono ogni tema (verde: 5 o più, giallo: da 1 a 4, rosso: nessuno) e la coda per approvare o rifiutare i collegamenti automatici.",
+  "admin.teo.totals": "{topics} temi: {ok} ben coperti, {thin} con poco, {empty} senza biblioteca. {passages} brani collegati.",
+  "admin.teo.filter.all": "Tutti",
+  "admin.teo.filter.empty": "Senza biblioteca",
+  "admin.teo.filter.thin": "Poco",
+  "admin.teo.row": "{n} brani · {w} opere",
+  "admin.teo.review": "Coda di revisione",
+  "admin.teo.review.all": "Vedi tutti i temi",
+  "admin.teo.review.help": "Prima i collegamenti con punteggio più basso. Approvare fissa il brano al tema; rifiutare lo toglie e non torna in una nuova classificazione.",
+  "admin.teo.review.empty": "Niente da rivedere.",
+  "admin.teo.approve": "Approva",
+  "admin.teo.reject": "Rifiuta"
 }

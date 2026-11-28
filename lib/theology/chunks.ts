@@ -13,7 +13,7 @@ export async function topicRetrievedChunks(topicId: string, lenses: string[] = [
   if (!core) return [];
   try {
     const picks = await Promise.race([
-      refQuery<{ chunk_id: string; score: number }>("select chunk_id, score from chunk_topics where topic_id = $1 order by score desc limit $2", [topicId, limit * 2], core),
+      refQuery<{ chunk_id: string; score: number }>("select chunk_id, score from chunk_topics where topic_id = $1 and source <> 'rejected' order by score desc limit $2", [topicId, limit * 2], core),
       new Promise<never>((_, rej) => setTimeout(() => rej(new Error("timeout")), 1200)),
     ]);
     if (!picks.length) return [];

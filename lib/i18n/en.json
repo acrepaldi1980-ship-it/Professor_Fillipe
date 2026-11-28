@@ -1329,5 +1329,20 @@
   "lang.name.pt": "Portuguese",
   "lang.name.en": "English",
   "lang.name.es": "Spanish",
-  "lang.name.it": "Italian"
+  "lang.name.it": "Italian",
+  "admin.hub.teologia": "Theology library",
+  "admin.hub.teologia.help": "Coverage by topic and review of the classification.",
+  "admin.teo.title": "Systematic Theology library",
+  "admin.teo.help": "How many library passages support each topic (green: 5 or more, yellow: 1 to 4, red: none) and the queue to approve or reject automatic links.",
+  "admin.teo.totals": "{topics} topics: {ok} well covered, {thin} thin, {empty} with no library. {passages} linked passages.",
+  "admin.teo.filter.all": "All",
+  "admin.teo.filter.empty": "No library",
+  "admin.teo.filter.thin": "Thin",
+  "admin.teo.row": "{n} passages · {w} works",
+  "admin.teo.review": "Review queue",
+  "admin.teo.review.all": "See all topics",
+  "admin.teo.review.help": "Lowest-scoring links first. Approving pins the passage to the topic; rejecting removes it and it does not come back in a new classification.",
+  "admin.teo.review.empty": "Nothing to review.",
+  "admin.teo.approve": "Approve",
+  "admin.teo.reject": "Reject"
 }

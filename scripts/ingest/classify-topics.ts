@@ -72,7 +72,7 @@ async function classify(topicId: string) {
   if (list.length) {
     await run(OUT_URL, `insert into chunk_topics (chunk_id, topic_id, score, source, view)
       select r->>'chunk_id', $1, (r->>'score')::real, 'rule', r->>'view' from jsonb_array_elements($2::jsonb) r
-      on conflict (chunk_id, topic_id) do update set score = excluded.score, view = excluded.view, source = 'rule'`, [topicId, JSON.stringify(list)]);
+      on conflict (chunk_id, topic_id) do update set score = excluded.score, view = excluded.view where chunk_topics.source = 'rule'`, [topicId, JSON.stringify(list)]);
   }
   return list.length;
 }

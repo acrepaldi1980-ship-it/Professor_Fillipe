@@ -604,3 +604,11 @@ export interface TheologyPassageText { id: string; work_id: string; title: strin
 export const getTheologyPassages = (topicId: string) => apiJson<{ passages: TheologyPassage[] }>(`/study/theology/passages/${encodeURIComponent(topicId)}?${tlang()}`);
 export const translateTheologyPassage = (chunkId: string, version: string) => apiJson<TheologyPassageText>(`/study/theology/translate?${tlang()}`, { method: "POST", body: JSON.stringify({ chunkId, version }) });
 export const getTheologyGlossary = () => apiJson<{ terms: { concept: string; term: string; definition: string | null }[] }>(`/study/theology/glossary?${tlang()}`);
+export interface TheologyCoverage {
+  topics: { id: string; subject_id: string; group: string; name: string; passages: number; works: number; avg_score: number; status: "ok" | "thin" | "empty" }[];
+  subjects: { id: string; group: string; name: string; topics: number; ok: number; thin: number; empty: number }[];
+  totals: { topics: number; ok: number; thin: number; empty: number; passages: number };
+  review: { chunk_id: string; topic_id: string; topic: string; score: number; title: string; excerpt: string }[];
+}
+export const getTheologyCoverage = (topic?: string) => apiJson<TheologyCoverage>(`/admin/library?view=theology${topic ? `&topic=${encodeURIComponent(topic)}` : ""}`);
+export const decideTheologyPassage = (chunkId: string, topicId: string, action: "approve" | "reject") => apiJson<{ ok: true }>("/admin/library", { method: "POST", body: JSON.stringify({ chunkId, topicId, action }) });

@@ -61,3 +61,5 @@ create table if not exists source_catalog (
 grant select, insert, update on lesson_cache, chunk_translations to cache_rw;
 
 alter table source_catalog add column if not exists tradition text;
+
+grant select, insert, update, delete on chunk_topics to cache_rw;

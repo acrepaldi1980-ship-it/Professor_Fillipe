@@ -17,13 +17,13 @@ async function q<T>(text: string, params: unknown[] = []): Promise<T[]> {
 /** How many library passages are classified under each topic (the "Acervo" depth indicator). */
 export async function topicChunkCounts(topicIds: string[]): Promise<Record<string, number>> {
   if (!topicIds.length) return {};
-  const rows = await q<{ topic_id: string; n: string }>("select topic_id, count(*)::text n from chunk_topics where topic_id = any($1::text[]) group by topic_id", [`{${topicIds.map((t) => `"${t}"`).join(",")}}`]);
+  const rows = await q<{ topic_id: string; n: string }>("select topic_id, count(*)::text n from chunk_topics where topic_id = any($1::text[]) and source <> 'rejected' group by topic_id", [`{${topicIds.map((t) => `"${t}"`).join(",")}}`]);
   return Object.fromEntries(rows.map((r) => [r.topic_id, Number(r.n)]));
 }
 
 export interface TopicChunk { chunk_id: string; score: number; view: string | null }
 export async function topChunksForTopic(topicId: string, limit = 12): Promise<TopicChunk[]> {
-  return q<TopicChunk>("select chunk_id, score, view from chunk_topics where topic_id = $1 order by score desc limit $2", [topicId, limit]);
+  return q<TopicChunk>("select chunk_id, score, view from chunk_topics where topic_id = $1 and source <> 'rejected' order by score desc limit $2", [topicId, limit]);
 }
 
 export interface GlossaryRow { concept: string; term: string; definition: string | null }
