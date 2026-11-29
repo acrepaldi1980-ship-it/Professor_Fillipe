@@ -12,7 +12,7 @@ import { toLang, type Lang } from "@/lib/i18n/languages";
 import { SUBJECT_BY_ID, TAXONOMY_GROUPS, TOPIC_BY_ID, searchTopics, tName, topicsForVerse, type TopicEntry } from "@/lib/knowledge/taxonomy";
 import { enforceLimit } from "@/lib/entitlements/guard";
 import { topicChunkCounts, glossaryFor } from "./store";
-import { passageForStudent, topicPassages } from "./translate";
+import { originalOnly, passageForStudent, topicPassages } from "./translate";
 import { cardRows, quizFor } from "./quiz";
 import { THEOLOGY_LEVELS, type TheologyLevel } from "@/lib/teacher/theology";
 
@@ -126,10 +126,12 @@ export async function theologyTranslatePost(req: Request) {
     const lang = langOf(req);
     let r = await passageForStudent(parsed.data.chunkId, lang, parsed.data.version, { allowModel: false });
     if (r === "needs_model") {
-      await enforceLimit(db, user.id, "text_messages_day");
-      r = await passageForStudent(parsed.data.chunkId, lang, parsed.data.version, { allowModel: true });
+      // the daily limit or a busy model must not leave the student without the text: the original opens, with a notice
+      const allowed = await enforceLimit(db, user.id, "text_messages_day").then(() => true, () => false);
+      r = allowed ? await passageForStudent(parsed.data.chunkId, lang, parsed.data.version, { allowModel: true }) : null;
+      if (!r || r === "needs_model") r = await originalOnly(parsed.data.chunkId);
     }
-    if (!r || r === "needs_model") throw new HttpError(503, "translation_unavailable");
+    if (!r) throw new HttpError(404, "not_found");
     return Response.json(r);
   } catch (e) {
     return errorResponse(e);

@@ -600,7 +600,7 @@ export const searchTheology = (q: string) => apiJson<{ results: TheologyTopicRef
 export const getTheologyForVerse = (ref: string) => apiJson<{ topics: TheologyTopicRef[] }>(`/study/theology/verse/${encodeURIComponent(ref)}?${tlang()}`);
 export const setTheologyProgress = (topicId: string, done: boolean) => apiJson<{ ok: true; done: number; total: number; completed: boolean }>("/study/theology/progress", { method: "POST", body: JSON.stringify({ topicId, done }) });
 export interface TheologyPassage { id: string; work_id: string; title: string; language: string; snippet: string; translated: boolean }
-export interface TheologyPassageText { id: string; work_id: string; title: string; language: string; original: string; text: string; translated: boolean; from_language: string | null }
+export interface TheologyPassageText { translation_failed?: boolean; id: string; work_id: string; title: string; language: string; original: string; text: string; translated: boolean; from_language: string | null }
 export const getTheologyPassages = (topicId: string) => apiJson<{ passages: TheologyPassage[] }>(`/study/theology/passages/${encodeURIComponent(topicId)}?${tlang()}`);
 export const translateTheologyPassage = (chunkId: string, version: string) => apiJson<TheologyPassageText>(`/study/theology/translate?${tlang()}`, { method: "POST", body: JSON.stringify({ chunkId, version }) });
 export const getTheologyGlossary = () => apiJson<{ terms: { concept: string; term: string; definition: string | null }[] }>(`/study/theology/glossary?${tlang()}`);

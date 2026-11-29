@@ -1319,7 +1319,7 @@
   "modes.teologia": "Teología Sistemática",
   "modes.teologia.help": "Materias y temas en orden didáctico, con clase, base bíblica y visiones de las tradiciones.",
   "teologia.passage.read": "Leer en mi idioma",
-  "teologia.passage.original": "Ver original",
+  "teologia.passage.original": "La traducción no está disponible ahora. Se muestra el texto original ({lang}).",
   "teologia.passage.translation": "Ver traducción",
   "teologia.passage.seal": "Traducido de {lang}. Traducción automática: confirma el original al citar.",
   "teologia.passage.loading": "Traduciendo…",

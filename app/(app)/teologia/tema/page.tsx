@@ -99,6 +99,7 @@ export default function TheologyTopicPage() {
                   <li key={p.id} className="rounded-control border border-line bg-surface p-3" data-testid="theology-passage">
                     <p className="text-xs text-muted">{p.title}</p>
                     <p className="whitespace-pre-line text-sm">{shown}{o?.state !== "ok" ? "…" : ""}</p>
+                    {o?.state === "ok" && o.text?.translation_failed && <p className="mt-1 text-xs text-muted" role="note" data-testid="theology-passage-original">{t("teologia.passage.original").replace("{lang}", SHORT_NAMES[o.text.from_language ?? "en"] ?? o.text.from_language ?? "")} <button type="button" className="underline" onClick={() => void openPassage(p.id)}>{t("research.retry")}</button></p>}
                     {o?.state === "ok" && o.text?.translated && <p className="mt-1 text-xs text-muted">{t("teologia.passage.seal").replace("{lang}", SHORT_NAMES[o.text.from_language ?? "en"] ?? o.text.from_language ?? "")}</p>}
                     <div className="mt-2 flex flex-wrap gap-3 text-sm">
                       {!o && <button type="button" className="underline" onClick={() => void openPassage(p.id)}>{t("teologia.passage.read")}</button>}

@@ -1319,7 +1319,7 @@
   "modes.teologia": "Systematic Theology",
   "modes.teologia.help": "Subjects and topics in teaching order, with lesson, biblical basis and views of the traditions.",
   "teologia.passage.read": "Read in my language",
-  "teologia.passage.original": "See original",
+  "teologia.passage.original": "The translation is not available right now. Showing the original text ({lang}).",
   "teologia.passage.translation": "See translation",
   "teologia.passage.seal": "Translated from {lang}. Automatic translation: check the original when quoting.",
   "teologia.passage.loading": "Translating…",

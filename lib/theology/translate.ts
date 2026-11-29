@@ -58,7 +58,13 @@ export async function resolveMarkers(text: string, versionId: string, lang: Lang
   });
 }
 
-export interface PassageView { id: string; work_id: string; title: string; language: string; original: string; text: string; translated: boolean; from_language: string | null }
+export interface PassageView { id: string; work_id: string; title: string; language: string; original: string; text: string; translated: boolean; from_language: string | null; /** the translation could not be made now: `text` is the original, to be shown with a notice */ translation_failed?: boolean }
+
+/** The passage in its original language, for when a translation cannot be made now: the reader still opens, with a notice, instead of failing. */
+export async function originalOnly(chunkId: string): Promise<PassageView | null> {
+  const p = await fetchPassage(chunkId);
+  return p ? { id: p.id, work_id: p.work_id, title: p.title_path ?? "", language: p.language, original: p.text, text: p.text, translated: false, from_language: p.language, translation_failed: true } : null;
+}
 
 /** The passage for a student: the original if it is already in the student's language, otherwise its (cached or new) translation. null = not available now. */
 export async function passageForStudent(chunkId: string, lang: Lang, versionId: string, opts: { allowModel: boolean }): Promise<PassageView | "needs_model" | null> {
