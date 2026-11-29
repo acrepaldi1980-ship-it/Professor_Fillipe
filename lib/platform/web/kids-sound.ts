@@ -8,12 +8,12 @@ export class WebKidsSound implements KidsSound {
   private loops = new Map<string, { stop(): void }>();
   private music: { stop(): void } | null = null;
 
-  isSupported() { return typeof window !== "undefined" && "AudioContext" in window; }
+  isSupported() { return typeof window !== "undefined" && ("AudioContext" in window || "webkitAudioContext" in window); }
 
   /** Must be called from a tap (browsers keep audio closed until then). */
   unlock() {
     if (!this.isSupported()) return;
-    if (!this.ctx) { this.ctx = new AudioContext(); this.master = this.ctx.createGain(); this.master.gain.value = this.muted ? 0 : 0.7; this.master.connect(this.ctx.destination); }
+    if (!this.ctx) { this.ctx = new (window.AudioContext ?? (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext)(); this.master = this.ctx.createGain(); this.master.gain.value = this.muted ? 0 : 0.7; this.master.connect(this.ctx.destination); }
     void this.ctx.resume();
   }
   setMuted(m: boolean) { this.muted = m; if (this.master) this.master.gain.value = m ? 0 : 0.7; }

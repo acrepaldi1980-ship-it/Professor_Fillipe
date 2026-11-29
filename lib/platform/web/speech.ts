@@ -116,8 +116,9 @@ export class WebSpeech implements Speech {
     return this.isSupported() && (await this.maleList()).length > 0;
   }
 
-  private async pickVoice(name?: string | null): Promise<SpeechSynthesisVoice | null> {
+  private async pickVoice(name?: string | null, anyVoice = false): Promise<SpeechSynthesisVoice | null> {
     const males = await this.maleList();
+    if (anyVoice && !males.length) return (await this.loadVoices())[0] ?? null; // best voice of the language, whatever its gender
     if (name) return males.find((v) => v.name === name) ?? males[0] ?? null;
     this.voice ??= males[0] ?? null;
     return this.voice;
@@ -127,9 +128,9 @@ export class WebSpeech implements Speech {
     if (!this.isSupported()) return;
     // "Lucas 15:11-32" must be spoken as "Lucas, capítulo 15, versículos 11 a 32" (not read as a clock time), and names get their pronunciation.
     const text = prepareForSpeech(raw, this.lang === "pt" ? "pt-BR" : this.lang);
-    const voice = await this.pickVoice(opts.voiceName);
-    // No male voice on this device: never speak with a female voice. The caller shows the text and explains how to get a male voice.
-    if (!voice) {
+    const voice = await this.pickVoice(opts.voiceName, opts.anyVoice);
+    // No male voice on this device: the teacher never speaks with a female voice (the caller shows the text and explains how to get a male voice). The children's area (anyVoice) speaks with what the device has.
+    if (!voice && !opts.anyVoice) {
       opts.onUnavailable?.();
       return;
     }
@@ -174,6 +175,7 @@ export class WebSpeech implements Speech {
       u.onend = stop;
       u.onerror = stop;
       u.onstart = () => {
+        opts.onStart?.();
         t0 = performance.now();
         clock.start(t0);
         const loop = () => {

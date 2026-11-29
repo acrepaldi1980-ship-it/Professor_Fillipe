@@ -1581,5 +1581,7 @@
   "teologia.read.passages": "En las fuentes del acervo",
   "teologia.read.note": "Texto preparado por la app a partir de la Biblia y de las obras del acervo, sin inventar versículos. Revisa los versículos y las fuentes; cuando las tradiciones difieren, mostramos las posiciones lado a lado.",
   "teologia.read.deepen": "¿Quieres profundizar? El profesor explica este tema contigo, a tu nivel, y responde a tus preguntas.",
-  "teologia.read.deepen.button": "Profundizar con el profesor"
+  "teologia.read.deepen.button": "Profundizar con el profesor",
+  "kids.novoice": "Este aparato no pudo leer en voz alta. Pide a un adulto que active el sonido y compruebe que hay una voz en español en los ajustes. ¡Aun así puedes leer la historia!",
+  "kids.opening": "Abriendo la historia..."
 }

@@ -1581,5 +1581,7 @@
   "teologia.read.passages": "Nelle fonti dell'archivio",
   "teologia.read.note": "Testo preparato dall'app a partire dalla Bibbia e dalle opere dell'archivio, senza inventare versetti. Controlla i versetti e le fonti; quando le tradizioni divergono, mostriamo le posizioni affiancate.",
   "teologia.read.deepen": "Vuoi approfondire? Il professore spiega questo tema con te, al tuo livello, e risponde alle tue domande.",
-  "teologia.read.deepen.button": "Approfondisci con il professore"
+  "teologia.read.deepen.button": "Approfondisci con il professore",
+  "kids.novoice": "Questo dispositivo non è riuscito a leggere ad alta voce. Chiedi a un adulto di attivare l'audio e controllare che ci sia una voce italiana nelle impostazioni. Puoi comunque leggere la storia!",
+  "kids.opening": "Apro la storia..."
 }

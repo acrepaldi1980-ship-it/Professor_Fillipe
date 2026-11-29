@@ -7,5 +7,5 @@ export interface KidsSession { token: string; profile: { id: string; nickname: s
 export const getKidsSession = () => getPlatform().store.get<KidsSession>(KEY).catch(() => null);
 export const setKidsSession = (s: KidsSession) => getPlatform().store.set(KEY, s);
 export const clearKidsSession = () => getPlatform().store.remove(KEY);
-/** Where a locked device may go: the Kids area and nothing else. */
-export const allowedWhileLocked = (pathname: string) => pathname === "/kids" || pathname.startsWith("/kids/");
+/** Where a locked device may go: the Kids screen and nothing else (the guardian area and the art gallery open only after the PIN took the child out). */
+export const allowedWhileLocked = (pathname: string) => pathname === "/kids" || pathname === "/kids/";

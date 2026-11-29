@@ -1581,5 +1581,7 @@
   "teologia.read.passages": "In the library's sources",
   "teologia.read.note": "Text prepared by the app from the Bible and the library's works, without inventing verses. Check the verses and the sources; where traditions differ, we show the positions side by side.",
   "teologia.read.deepen": "Want to go deeper? The teacher explains this topic with you, at your level, and answers your questions.",
-  "teologia.read.deepen.button": "Go deeper with the teacher"
+  "teologia.read.deepen.button": "Go deeper with the teacher",
+  "kids.novoice": "This device could not read aloud. Ask a grown-up to turn the sound on and check that there is an English voice in the settings. You can still read the story!",
+  "kids.opening": "Opening the story..."
 }

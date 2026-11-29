@@ -6,7 +6,7 @@ const drafts = JSON.parse(readFileSync("/tmp/kids-drafts.json", "utf8"));
 let bad = 0, n = 0; const say = (name, ok, x = "") => { n++; if (!ok) { bad++; console.log(`FAIL ${name} ${x}`); } };
 const b = await chromium.launch({ args: ["--autoplay-policy=no-user-gesture-required"] });
 
-async function play(band, match, bedtime) {
+async function play(band, match, bedtime, o = {}) {
   const d = drafts.find((x) => x.band === band && x.title.includes(match) && !!x.bedtime === !!bedtime);
   const ctx = await signedInContext(b, { width: 420, height: 900 });
   const seed = await ctx.newPage();
@@ -15,18 +15,22 @@ async function play(band, match, bedtime) {
   await seed.close();
   const p = await ctx.newPage();
   // count what the browser is asked to play: oscillators (tones, notes, tunes) and noise buffers (rain, waves, splashes)
-  await p.addInitScript(() => {
+  await p.addInitScript((speechMode) => {
     window.__snd = { osc: 0, buf: 0, speak: 0 };
     const AC = window.AudioContext;
     window.AudioContext = class extends AC { createOscillator() { window.__snd.osc++; return super.createOscillator(); } createBufferSource() { window.__snd.buf++; return super.createBufferSource(); } };
-    const speak = window.speechSynthesis?.speak?.bind(window.speechSynthesis);
-    if (speak) window.speechSynthesis.speak = (u) => { window.__snd.speak++; setTimeout(() => u.onend && u.onend(new Event("end")), 1800); };
-  });
+    // a phone with ONLY a female Portuguese voice (most Android phones): the story must still be read aloud
+    if (window.speechSynthesis) {
+      window.speechSynthesis.getVoices = () => [{ name: "Maria", lang: "pt-BR", localService: true, default: true, voiceURI: "Maria" }];
+      window.speechSynthesis.speak = (u) => { window.__snd.speak++; if (speechMode === "silent") return; setTimeout(() => u.onstart && u.onstart(new Event("start")), 50); setTimeout(() => u.onend && u.onend(new Event("end")), 1800); };
+    }
+  }, o.speech ?? "ok");
   const errs = []; p.on("pageerror", (e) => errs.push(String(e).slice(0, 160))); p.on("console", (m) => { if (m.type() === "error" && !/status of (401|404)|favicon/.test(m.text())) errs.push(m.text().slice(0, 160)); });
   const list = [d].map((x) => ({ id: x.id, kind: x.kind, title: x.title, bedtime: x.bedtime, has_audio: false, status: x.status, blurb: x.body.paragraphs[0] }));
   await p.route("**/api/v1/**", (r) => {
     const path = new URL(r.request().url()).pathname;
     if (path.endsWith("/api/v1/me")) return r.fulfill({ json: ME });
+    if (path.endsWith("/kids/home") && o.home401) return r.fulfill({ status: 401, json: { error: "kids_locked" } });
     if (path.endsWith("/kids/home")) return r.fulfill({ json: { profile: { id: "p1", nickname: "Lu", age_band: band }, minutes_left: 30, stories: list.filter((x) => x.kind === "story" && !x.bedtime), lessons: [], bedtime: list.filter((x) => x.bedtime) } });
     if (path.includes("/kids/content/")) return r.fulfill({ json: { id: d.id, kind: d.kind, title: d.title, bedtime: d.bedtime, review_status: d.status, body: d.body } });
     if (path.includes("/kids/progress")) return r.fulfill({ json: { minutes_left: 29 } });
@@ -76,6 +80,34 @@ const snd = (p) => p.evaluate(() => window.__snd);
   await p.locator("[data-testid=kids-album-open]").click(); await p.waitForTimeout(500);
   say("the sticker is in the album", (await p.locator("[data-testid=kids-album] li").count()) === 1);
   say("no browser errors", errs.length === 0, errs.slice(0, 3).join(" | "));
+}
+// ---- a phone that never starts speaking: the child is told, not left with a dead button ----
+{
+  const { p, errs } = await play("3-5", "Noé", false, { speech: "silent" });
+  await p.goto(`${BASE}/kids`, { waitUntil: "networkidle" });
+  await p.locator("[data-testid=kids-card]").first().click();
+  await p.waitForSelector("[data-testid=kids-story]");
+  await p.locator("[data-testid=kids-listen]").click();
+  await p.waitForSelector("[data-testid=kids-novoice]", { timeout: 6000 }).catch(() => {});
+  say("when the device cannot speak, the child is told", (await p.locator("[data-testid=kids-novoice]").count()) === 1);
+  say("and the button is back to normal", /Ouvir/.test(await p.locator("[data-testid=kids-listen]").innerText()));
+  say("no browser errors (silent device)", errs.length === 0, errs.slice(0, 3).join(" | "));
+}
+// ---- an expired Kids session goes back to the entrance ----
+{
+  const { p } = await play("3-5", "Noé", false, { home401: true });
+  await p.goto(`${BASE}/kids`, { waitUntil: "networkidle" });
+  await p.waitForSelector("[data-testid=kids-entry]", { timeout: 6000 }).catch(() => {});
+  say("an expired session returns to the entrance (no dead screen)", (await p.locator("[data-testid=kids-entry]").count()) === 1);
+}
+// ---- the lock: while a child is playing, the guardian area does not open ----
+{
+  const { p } = await play("3-5", "Noé", false);
+  await p.goto(`${BASE}/kids/responsavel`, { waitUntil: "networkidle" });
+  await p.waitForTimeout(800);
+  say("a locked device cannot open the guardian area", new URL(p.url()).pathname === "/kids", p.url());
+  await p.goto(`${BASE}/inicio`, { waitUntil: "networkidle" }); await p.waitForTimeout(800);
+  say("nor the rest of the app", new URL(p.url()).pathname === "/kids", p.url());
 }
 // ---- bedtime ----
 {

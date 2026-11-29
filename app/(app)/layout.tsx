@@ -14,9 +14,9 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
   const router = useRouter();
   const pathname = usePathname();
   const [ready, setReady] = useState(false);
-  const inKids = pathname === "/kids" || pathname.startsWith("/kids/");
+  const inKids = pathname === "/kids" || pathname.startsWith("/kids/");  // the bottom bar is hidden in the whole Kids area
   // a child is using this device: nothing outside the Kids area opens until the guardian's PIN is typed
-  useEffect(() => { if (!inKids) void getKidsSession().then((k) => { if (k && !allowedWhileLocked(pathname)) router.replace("/kids"); }); }, [pathname, inKids, router]);
+  useEffect(() => { void getKidsSession().then((k) => { if (k && !allowedWhileLocked(pathname)) router.replace("/kids"); }); }, [pathname, router]);
 
   useEffect(() => {
     let cancelled = false;

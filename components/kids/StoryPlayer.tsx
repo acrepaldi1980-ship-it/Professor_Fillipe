@@ -39,6 +39,7 @@ export function StoryPlayer({ it, token, band, onClose }: { it: PlayerItem; toke
   const [speaking, setSpeaking] = useState(false);
   const [muted, setMuted] = useState(snd.isMuted());
   const [confetti, setConfetti] = useState(false);
+  const [noVoice, setNoVoice] = useState(false);
   const [lit, setLit] = useState<Set<number>>(new Set());
   const started = useRef(Date.now());
   const sent = useRef(0);
@@ -68,11 +69,17 @@ export function StoryPlayer({ it, token, band, onClose }: { it: PlayerItem; toke
   const listen = useCallback(async () => {
     if (speaking) return stopSpeech();
     snd.unlock(); platform.speech.unlock(); platform.speech.setLanguage?.(LANG_INFO[lang]);
+    setNoVoice(false);
+    if (!platform.speech.isSupported()) { setNoVoice(true); return; }
     setSpeaking(true);
+    // if the device never starts speaking (no voice, sound off), say so instead of leaving the child with a button that does nothing
+    let started = false;
+    const guard = setTimeout(() => { if (!started) { platform.speech.cancel(); if (timer.current) clearInterval(timer.current); timer.current = null; setSpeaking(false); setHi(-1); setNoVoice(true); } }, 3500);
     const rate = calm ? 0.8 : band === "3-5" ? 0.82 : 0.9;
     const per = 60_000 / (155 * rate); let k = 0; setHi(0);
     timer.current = setInterval(() => { k++; setHi(Math.min(k, words.length - 1)); }, per);
-    await platform.speech.speak(b.paragraphs[i], { rate, pitch: calm ? 0.9 : 1.05 }).catch(() => undefined);
+    await platform.speech.speak(b.paragraphs[i], { rate, pitch: calm ? 0.9 : 1.05, anyVoice: true, onStart: () => { started = true; } }).catch(() => undefined);
+    clearTimeout(guard);
     stopSpeech();
   }, [speaking, stopSpeech, snd, platform.speech, lang, calm, band, words.length, b.paragraphs, i]);
 
@@ -108,6 +115,7 @@ export function StoryPlayer({ it, token, band, onClose }: { it: PlayerItem; toke
         <p className="rounded-2xl bg-white/90 p-4 text-2xl leading-relaxed text-black" data-testid="kids-text">
           {words.map((w, k) => <span key={k} className={`transition-colors ${k === hi ? "rounded bg-yellow-200 px-0.5 font-bold" : ""}`}>{w}{" "}</span>)}
         </p>
+        {noVoice && <p role="alert" className="rounded-2xl bg-amber-100 p-3 text-base text-black" data-testid="kids-novoice">{t("kids.novoice")}</p>}
         {audioUrl && <audio src={audioUrl} controls className="w-full" data-testid="kids-audio" />}
         <div className="flex gap-2">
           <button type="button" className="min-h-16 min-w-16 rounded-2xl border-2 border-line bg-white text-2xl text-black" onClick={back} disabled={i === 0} aria-label={t("kids.back")}>◀</button>

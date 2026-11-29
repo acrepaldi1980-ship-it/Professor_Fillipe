@@ -85,6 +85,10 @@ export interface SpeechOptions {
   onLevel?: (level: number) => void;
   /** Called instead of speaking when the device has no male voice. */
   onUnavailable?: () => void;
+  /** The children's area reads with ANY voice of the language (the male-voice rule is for the teacher): never silent because the device has only female voices. */
+  anyVoice?: boolean;
+  /** Called when the device really starts to speak (so a screen can tell "speaking" from "nothing happened"). */
+  onStart?: () => void;
 }
 
 export interface Speech {

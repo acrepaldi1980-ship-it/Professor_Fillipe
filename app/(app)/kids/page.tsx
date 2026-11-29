@@ -4,7 +4,7 @@
 // The only way out is the guardian's PIN. Choices are touches on ready options.
 import Link from "next/link";
 import { useCallback, useEffect, useState } from "react";
-import { kidsContent, kidsExit, kidsHome, kidsUnlock, getKids, type KidsItem, type KidsProfile } from "@/lib/api-client";
+import { ApiError, kidsContent, kidsExit, kidsHome, kidsUnlock, getKids, type KidsItem, type KidsProfile } from "@/lib/api-client";
 import { Art } from "@/components/kids/art";
 import { Scene } from "@/components/kids/Scene";
 import { StoryPlayer, type PlayerItem } from "@/components/kids/StoryPlayer";
@@ -24,13 +24,18 @@ export default function KidsPage() {
   const [item, setItem] = useState<PlayerItem | null>(null);
   const [album, setAlbum] = useState<Sticker[] | null>(null);
   const [owl, setOwl] = useState<string | null>(null);
+  const [opening, setOpening] = useState<string | null>(null);
   const [pinFor, setPinFor] = useState<"unlock" | "exit" | null>(null);
   const [pick, setPick] = useState<string | null>(null);
   const [pin, setPin] = useState("");
   const [msg, setMsg] = useState<string | null>(null);
 
   useEffect(() => { void getKidsSession().then((s) => setSess(s)); }, []);
-  const loadHome = useCallback(async (s: KidsSession) => { try { setHome(await kidsHome(s.token)); } catch { setMsg(t("kids.error")); } }, []);
+  // a Kids session that the server no longer accepts (it lasts 4 hours) sends the child back to the entrance instead of leaving a dead screen
+  const loadHome = useCallback(async (s: KidsSession) => {
+    try { setHome(await kidsHome(s.token)); setMsg(null); }
+    catch (e) { if (e instanceof ApiError && e.status === 401) { await clearKidsSession(); setSess(null); setHome(null); setItem(null); } else setMsg(t("kids.error")); }
+  }, []);
   useEffect(() => { if (sess) void loadHome(sess); }, [sess, loadHome]);
   // a guardian that is not in Kids mode yet picks the child
   useEffect(() => { if (sess === null) void getKids().then((r) => setProfiles(r.profiles)).catch(() => setProfiles([])); }, [sess]);
@@ -43,9 +48,12 @@ export default function KidsPage() {
     try { await kidsExit(pin); await clearKidsSession(); setSess(null); setHome(null); setItem(null); setPinFor(null); setPin(""); setMsg(null); } catch (e) { setMsg((e as Error).message === "api_error_429" ? t("kids.pin.locked") : t("kids.pin.wrong")); }
   }
   async function open(it: KidsItem) {
-    if (!sess) return;
+    if (!sess || opening) return;
+    setOpening(it.id); setMsg(null);
     try { const c = await kidsContent(sess.token, it.id); setItem({ id: c.id, title: c.title, bedtime: c.bedtime, body: c.body, audio: it.has_audio, review: c.review_status });
-      getPlatform().kidsSound.unlock(); } catch { setMsg(t("kids.error")); }
+      getPlatform().kidsSound.unlock(); }
+    catch (e) { if (e instanceof ApiError && e.status === 401) { await clearKidsSession(); setSess(null); setHome(null); } else setMsg(t("kids.error")); }
+    setOpening(null);
   }
 
   if (sess === undefined) return <main className="grid min-h-dvh place-items-center"><p className="text-muted">{t("common.loading")}</p></main>;
@@ -80,7 +88,8 @@ export default function KidsPage() {
           <button type="button" className="min-h-11 rounded-control border border-line bg-white/80 px-3 text-sm text-black" onClick={() => { setPinFor("exit"); setMsg(null); }} data-testid="kids-exit">{t("kids.exit")}</button>
         </header>
         {pinFor === "exit" && <PinBox pin={pin} setPin={setPin} onOk={() => void leave()} label={t("kids.pin.exit")} msg={msg} />}
-        {msg && pinFor === null && <p role="alert">{msg}</p>}
+        {msg && pinFor === null && <p role="alert" className="rounded-2xl bg-white p-3 text-black">{msg} <button type="button" className="underline" onClick={() => { setMsg(null); void loadHome(sess); }}>{t("research.retry")}</button></p>}
+        {opening && <p role="status" className="rounded-2xl bg-white p-3 text-center text-xl font-bold text-black kz-pop" data-testid="kids-opening">🦉 {t("kids.opening")}</p>}
         {home && home.minutes_left <= 0 ? <TimeUp /> : item ? <StoryPlayer key={item.id} it={item} token={sess.token} band={band} onClose={() => { setItem(null); void loadHome(sess); }} /> : album ? (
           <section className="flex flex-col gap-3" aria-label={t("kids.album")} data-testid="kids-album">
             <h2 className="text-2xl font-bold text-black">🌟 {t("kids.album")}</h2>
