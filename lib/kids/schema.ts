@@ -1,5 +1,6 @@
 // Filipe Kids content (Prompt 4.6). Everything a child sees is written beforehand, reviewed by a human and published; nothing is generated live.
 import { z } from "zod";
+import { SceneSpec } from "./scene";
 
 export const BANDS = ["3-5", "6-8", "9-11"] as const;
 export type Band = (typeof BANDS)[number];
@@ -24,6 +25,8 @@ export const KidsBody = z.object({
   prayer: z.string().min(10).max(260).optional(),
   /** The Bible passage the story comes from (for the reviewers). */
   source_ref: z.string().max(40),
+  /** One picture per scene (same order as `paragraphs`). When absent, the pictures are composed from the words of each scene. */
+  scenes: z.array(SceneSpec).max(14).optional(),
   /** Notes for the reviewers: what was softened for this age band (e.g. the flood without bodies). */
   adaptation_note: z.string().max(300).optional(),
 });

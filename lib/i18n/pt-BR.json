@@ -1554,5 +1554,22 @@
   "kids.admin.field.prayer": "Oração",
   "kids.account.code": "Código desta conta (para liberar o teste do Kids antes do lançamento)",
   "kids.draft.badge": "teste: não revisado",
-  "kids.draft.warning": "Modo teste: este texto ainda não foi revisado por um educador e pelo conselho teológico e não aparece para as famílias."
+  "kids.draft.warning": "Modo teste: este texto ainda não foi revisado por um educador e pelo conselho teológico e não aparece para as famílias.",
+  "kids.sound.on": "Ligar o som",
+  "kids.sound.off": "Desligar o som",
+  "kids.progress": "Passos da história",
+  "kids.friends": "Toque nos amigos",
+  "kids.friends.all": "Você achou todos os amigos!",
+  "kids.back": "Voltar",
+  "kids.stop": "Parar",
+  "kids.listen": "Ouvir",
+  "kids.verse.play": "Toque nas palavras para tocar o versículo!",
+  "kids.end.title": "Você viveu a história!",
+  "kids.end.sticker": "Ganhou uma figurinha nova no seu álbum!",
+  "kids.album": "Meu álbum",
+  "kids.album.empty": "Ainda não há figurinhas. Viva uma história para ganhar a primeira!",
+  "kids.album.back": "Voltar às histórias",
+  "kids.owl.hello": "Vamos viver uma história?",
+  "kids.owl.pick": "Escolha uma aventura!",
+  "kids.new.sticker": "figurinhas"
 }

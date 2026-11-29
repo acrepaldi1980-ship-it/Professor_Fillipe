@@ -23,6 +23,7 @@ export function createMockPlatform(overrides: Partial<Platform> = {}): Platform 
     haptics: { impact: () => void calls.push("haptics.impact") },
     statusBar: { setStyle: () => void calls.push("statusBar.setStyle") },
     mediaSession: { isSupported: () => true, setMetadata: () => void calls.push("media.metadata"), setHandler: () => {}, setPlaybackState: () => {}, setPosition: () => {} },
+    kidsSound: { isSupported: () => true, unlock: () => {}, play: (n) => void calls.push(`kids.sfx:${n}`), note: (i) => void calls.push(`kids.note:${i}`), loop: (n) => void calls.push(`kids.loop:${n}`), stopLoop: () => {}, startMusic: (k) => void calls.push(`kids.music:${k}`), stopMusic: () => {}, stopAll: () => {}, setMuted: () => {}, isMuted: () => false },
     ...overrides,
   };
   return Object.assign(p, { calls });

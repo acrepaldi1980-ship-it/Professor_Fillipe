@@ -1,0 +1,50 @@
+// The pieces of art a Kids scene may use (the drawings live in components/kids/art.tsx; a test keeps both lists equal) and the sound each one makes when the child touches it.
+export const ART_IDS = [
+  "sun", "moon", "star", "stars", "cloud", "rainbow", "rain", "tree", "palm", "bush", "flower", "mountain", "hill", "rock", "stone", "wave", "campfire", "lamp", "olive",
+  "house", "tent", "ark", "boat", "tower", "manger", "well", "bread", "basket", "scroll", "chest", "heart", "harp", "bethlehem_star", "crown", "staff",
+  "sheep", "rabbit", "elephant", "giraffe", "lion", "duck", "bird", "dove", "fish", "whale", "donkey", "camel", "butterfly", "frog",
+  "person", "shepherd", "child", "jesus", "angel", "baby", "owl",
+] as const;
+export type ArtName = (typeof ART_IDS)[number];
+
+export type Sfx = "pop" | "boing" | "chime" | "sparkle" | "splash" | "whoosh" | "drum" | "tada" | "oops" | "bleat" | "bird" | "dove" | "frog" | "cow" | "duck" | "lion" | "elephant" | "donkey" | "whale" | "step" | "wind" | "magic";
+/** What each piece says and does when touched (the sound, and a few words in the child's language that pop up). */
+export const TAP: Partial<Record<ArtName, { sfx: Sfx; say: Record<"pt-BR" | "en" | "es" | "it", string> }>> = {
+  sheep: { sfx: "bleat", say: { "pt-BR": "Mééé!", en: "Baaa!", es: "¡Beee!", it: "Beee!" } },
+  bird: { sfx: "bird", say: { "pt-BR": "Piu piu!", en: "Tweet tweet!", es: "¡Pío pío!", it: "Cip cip!" } },
+  dove: { sfx: "dove", say: { "pt-BR": "Cuuu!", en: "Coo coo!", es: "¡Cuuu!", it: "Cuuu!" } },
+  frog: { sfx: "frog", say: { "pt-BR": "Croac!", en: "Ribbit!", es: "¡Croac!", it: "Gra gra!" } },
+  duck: { sfx: "duck", say: { "pt-BR": "Quá quá!", en: "Quack!", es: "¡Cuac!", it: "Qua qua!" } },
+  lion: { sfx: "lion", say: { "pt-BR": "Rawr! (de brincadeira)", en: "Rawr! (just playing)", es: "¡Grrr! (de broma)", it: "Rawr! (per gioco)" } },
+  elephant: { sfx: "elephant", say: { "pt-BR": "Tuuuu!", en: "Toot!", es: "¡Tuuu!", it: "Tuuu!" } },
+  donkey: { sfx: "donkey", say: { "pt-BR": "Ihó ihó!", en: "Hee-haw!", es: "¡Iiaa!", it: "Iii-oo!" } },
+  whale: { sfx: "whale", say: { "pt-BR": "Uuuuh!", en: "Wooo!", es: "¡Uuuh!", it: "Uuuh!" } },
+  fish: { sfx: "splash", say: { "pt-BR": "Splash!", en: "Splash!", es: "¡Splash!", it: "Splash!" } },
+  wave: { sfx: "splash", say: { "pt-BR": "Splash!", en: "Splash!", es: "¡Splash!", it: "Splash!" } },
+  rabbit: { sfx: "boing", say: { "pt-BR": "Pula pula!", en: "Hop hop!", es: "¡Salta salta!", it: "Salta salta!" } },
+  butterfly: { sfx: "sparkle", say: { "pt-BR": "Bate asinha!", en: "Flutter!", es: "¡Aletea!", it: "Svolazza!" } },
+  sun: { sfx: "chime", say: { "pt-BR": "Bom dia!", en: "Good day!", es: "¡Buen día!", it: "Buongiorno!" } },
+  moon: { sfx: "chime", say: { "pt-BR": "Boa noite!", en: "Good night!", es: "¡Buenas noches!", it: "Buonanotte!" } },
+  star: { sfx: "sparkle", say: { "pt-BR": "Brilha, brilha!", en: "Twinkle!", es: "¡Brilla!", it: "Brilla!" } },
+  stars: { sfx: "sparkle", say: { "pt-BR": "Quantas estrelas!", en: "So many stars!", es: "¡Cuántas estrellas!", it: "Quante stelle!" } },
+  bethlehem_star: { sfx: "magic", say: { "pt-BR": "A estrela guia!", en: "The guiding star!", es: "¡La estrella guía!", it: "La stella guida!" } },
+  rainbow: { sfx: "magic", say: { "pt-BR": "Que lindo!", en: "So pretty!", es: "¡Qué bonito!", it: "Che bello!" } },
+  heart: { sfx: "chime", say: { "pt-BR": "Deus ama você!", en: "God loves you!", es: "¡Dios te ama!", it: "Dio ti ama!" } },
+  harp: { sfx: "magic", say: { "pt-BR": "Plim plim!", en: "Plink plink!", es: "¡Plin plin!", it: "Plin plin!" } },
+  campfire: { sfx: "pop", say: { "pt-BR": "Crec crec!", en: "Crackle!", es: "¡Crac crac!", it: "Crac crac!" } },
+  cloud: { sfx: "wind", say: { "pt-BR": "Fuuu!", en: "Whoosh!", es: "¡Fuuu!", it: "Fuuu!" } },
+  tree: { sfx: "wind", say: { "pt-BR": "Fuuu!", en: "Whoosh!", es: "¡Fuuu!", it: "Fuuu!" } },
+  boat: { sfx: "splash", say: { "pt-BR": "Balança, balança!", en: "Rock and sway!", es: "¡Se mece!", it: "Dondola!" } },
+  ark: { sfx: "drum", say: { "pt-BR": "Que barco grande!", en: "What a big boat!", es: "¡Qué barco tan grande!", it: "Che grande barca!" } },
+  bread: { sfx: "pop", say: { "pt-BR": "Hmmm, que cheiro bom!", en: "Mmm, smells good!", es: "¡Mmm, qué rico!", it: "Mmm, che buon profumo!" } },
+  angel: { sfx: "magic", say: { "pt-BR": "Não tenha medo!", en: "Do not be afraid!", es: "¡No tengas miedo!", it: "Non temere!" } },
+  baby: { sfx: "chime", say: { "pt-BR": "Shhh, ele dorme.", en: "Shh, sleeping.", es: "Shhh, duerme.", it: "Shhh, dorme." } },
+  manger: { sfx: "chime", say: { "pt-BR": "Que luz linda!", en: "What a lovely light!", es: "¡Qué luz tan linda!", it: "Che bella luce!" } },
+  jesus: { sfx: "chime", say: { "pt-BR": "Jesus ama as crianças!", en: "Jesus loves children!", es: "¡Jesús ama a los niños!", it: "Gesù ama i bambini!" } },
+  child: { sfx: "pop", say: { "pt-BR": "Oi!", en: "Hi!", es: "¡Hola!", it: "Ciao!" } },
+  person: { sfx: "pop", say: { "pt-BR": "Oi!", en: "Hi!", es: "¡Hola!", it: "Ciao!" } },
+  shepherd: { sfx: "pop", say: { "pt-BR": "Oi, amigo!", en: "Hello, friend!", es: "¡Hola, amigo!", it: "Ciao, amico!" } },
+  owl: { sfx: "dove", say: { "pt-BR": "Hu-hu! Vamos?", en: "Hoo-hoo! Shall we?", es: "¡Uu-uu! ¿Vamos?", it: "Uh-uh! Andiamo?" } },
+  camel: { sfx: "donkey", say: { "pt-BR": "Que corcunda grande!", en: "What a big hump!", es: "¡Qué joroba!", it: "Che gobba!" } },
+  giraffe: { sfx: "pop", say: { "pt-BR": "Que pescoção!", en: "So tall!", es: "¡Qué alta!", it: "Che alta!" } },
+};

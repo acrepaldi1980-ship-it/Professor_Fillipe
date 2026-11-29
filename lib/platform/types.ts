@@ -116,6 +116,24 @@ export interface Ambience {
   stop(): void;
 }
 
+/** Sounds of the children's area: short effects, soft loops (rain, waves, night...) and a gentle tune, all made on the device (no files). */
+export type KidsSfx = "pop" | "boing" | "chime" | "sparkle" | "splash" | "whoosh" | "drum" | "tada" | "oops" | "bleat" | "bird" | "dove" | "frog" | "cow" | "duck" | "lion" | "elephant" | "donkey" | "whale" | "step" | "wind" | "magic";
+export interface KidsSound {
+  isSupported(): boolean;
+  /** Call from a tap: browsers keep audio closed until the child touches the screen. */
+  unlock(): void;
+  play(name: KidsSfx): void;
+  /** A xylophone note (pentatonic scale) for the n-th word or key: any order sounds pleasant. */
+  note(index: number): void;
+  loop(name: "rain" | "waves" | "wind" | "night" | "fire" | "birds" | "storm", volume?: number): void;
+  stopLoop(name: string): void;
+  startMusic(kind: "play" | "lullaby"): void;
+  stopMusic(): void;
+  stopAll(): void;
+  setMuted(muted: boolean): void;
+  isMuted(): boolean;
+}
+
 /** Lock-screen and headset controls of a long audio (the radio): title, buttons of the phone, the car and the earphones. Optional on a platform without them. */
 export type MediaAction = "play" | "pause" | "seekbackward" | "seekforward" | "previoustrack" | "nexttrack" | "seekto" | "stop";
 export interface MediaSessionControl {
@@ -141,4 +159,5 @@ export interface Platform {
   haptics: Haptics;
   statusBar: StatusBar;
   mediaSession: MediaSessionControl;
+  kidsSound: KidsSound;
 }

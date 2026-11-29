@@ -1554,5 +1554,22 @@
   "kids.admin.field.prayer": "Oración",
   "kids.account.code": "Código de esta cuenta (para habilitar la prueba de Kids antes del lanzamiento)",
   "kids.draft.badge": "prueba: sin revisar",
-  "kids.draft.warning": "Modo de prueba: este texto aún no ha sido revisado por un educador y por el consejo teológico y no se muestra a las familias."
+  "kids.draft.warning": "Modo de prueba: este texto aún no ha sido revisado por un educador y por el consejo teológico y no se muestra a las familias.",
+  "kids.sound.on": "Activar el sonido",
+  "kids.sound.off": "Silenciar",
+  "kids.progress": "Pasos de la historia",
+  "kids.friends": "Toca a los amigos",
+  "kids.friends.all": "¡Encontraste a todos los amigos!",
+  "kids.back": "Atrás",
+  "kids.stop": "Parar",
+  "kids.listen": "Escuchar",
+  "kids.verse.play": "¡Toca las palabras para tocar el versículo!",
+  "kids.end.title": "¡Viviste la historia!",
+  "kids.end.sticker": "¡Ganaste un nuevo cromo para tu álbum!",
+  "kids.album": "Mi álbum",
+  "kids.album.empty": "Aún no hay cromos. ¡Vive una historia para ganar el primero!",
+  "kids.album.back": "Volver a las historias",
+  "kids.owl.hello": "¿Vivimos una historia?",
+  "kids.owl.pick": "¡Elige una aventura!",
+  "kids.new.sticker": "cromos"
 }

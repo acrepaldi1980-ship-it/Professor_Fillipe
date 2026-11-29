@@ -203,3 +203,42 @@ label:has(> input[type="checkbox"]) {
 .map-label-region { color: #5a3f1c; font-size: 12px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; opacity: .85; }
 .map-label-range { color: #6a4a2a; font-style: italic; font-size: 11px; }
 .map-label-road { color: #6b4a2a; font-size: 10px; font-style: italic; }
+
+/* Filipe Kids: small, friendly animations for the illustrations (components/kids). They stop for people who ask for reduced motion. */
+@keyframes kz-bob { 0%,100% { transform: translateY(0) rotate(-1.5deg); } 50% { transform: translateY(-4px) rotate(1.5deg); } }
+@keyframes kz-sway { 0%,100% { transform: rotate(-2.5deg); } 50% { transform: rotate(2.5deg); } }
+@keyframes kz-float { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
+@keyframes kz-drift { 0%,100% { transform: translateX(-4px); } 50% { transform: translateX(5px); } }
+@keyframes kz-twinkle { 0%,100% { opacity: 1; transform: scale(1); } 50% { opacity: .45; transform: scale(.82); } }
+@keyframes kz-pulse { 0%,100% { transform: scale(1); } 50% { transform: scale(1.12); } }
+@keyframes kz-glow { 0%,100% { opacity: .85; transform: scale(1); } 50% { opacity: 1; transform: scale(1.06); } }
+@keyframes kz-flicker { 0%,100% { transform: scale(1,1); } 30% { transform: scale(.94,1.06); } 60% { transform: scale(1.05,.95); } }
+@keyframes kz-spin { to { transform: rotate(360deg); } }
+@keyframes kz-wave { 0%,100% { transform: translateX(0); } 50% { transform: translateX(-12px); } }
+@keyframes kz-hop { 0%,70%,100% { transform: translateY(0); } 80% { transform: translateY(-10px); } }
+@keyframes kz-swim { 0%,100% { transform: translateX(-4px) rotate(-2deg); } 50% { transform: translateX(6px) rotate(2deg); } }
+@keyframes kz-flap { 0%,100% { transform: scaleX(1); } 50% { transform: scaleX(.55); } }
+@keyframes kz-rain { 0% { transform: translateY(-8px); opacity: 0; } 20% { opacity: 1; } 100% { transform: translateY(14px); opacity: 0; } }
+@keyframes kz-draw { from { opacity: 0; transform: scale(.7); } to { opacity: 1; transform: scale(1); } }
+@keyframes kz-pop { 0% { transform: scale(.4); opacity: 0; } 70% { transform: scale(1.15); opacity: 1; } 100% { transform: scale(1); } }
+@keyframes kz-wiggle { 0%,100% { transform: rotate(0); } 20% { transform: rotate(-9deg) scale(1.08); } 50% { transform: rotate(9deg) scale(1.08); } 80% { transform: rotate(-5deg); } }
+@keyframes kz-confetti { 0% { transform: translateY(-20px) rotate(0); opacity: 1; } 100% { transform: translateY(120vh) rotate(540deg); opacity: .9; } }
+@keyframes kz-rise { 0% { transform: translateY(0) scale(.6); opacity: 0; } 20% { opacity: 1; } 100% { transform: translateY(-60px) scale(1.1); opacity: 0; } }
+.kz-bob { animation: kz-bob 3.2s ease-in-out infinite; }
+.kz-sway { animation: kz-sway 4s ease-in-out infinite; }
+.kz-float { animation: kz-float 3.4s ease-in-out infinite; }
+.kz-drift { animation: kz-drift 9s ease-in-out infinite; }
+.kz-twinkle { animation: kz-twinkle 2.4s ease-in-out infinite; }
+.kz-pulse { animation: kz-pulse 1.6s ease-in-out infinite; }
+.kz-glow { animation: kz-glow 3s ease-in-out infinite; }
+.kz-flicker { animation: kz-flicker .9s ease-in-out infinite; }
+.kz-spin { animation: kz-spin 40s linear infinite; }
+.kz-wave { animation: kz-wave 5s ease-in-out infinite; }
+.kz-hop { animation: kz-hop 2.8s ease-in-out infinite; }
+.kz-swim { animation: kz-swim 3.6s ease-in-out infinite; }
+.kz-flap { animation: kz-flap .5s ease-in-out infinite; }
+.kz-rain { animation: kz-rain 1.3s linear infinite; }
+.kz-draw { animation: kz-draw .7s ease-out both; transform-origin: 50px 92px; }
+.kz-pop { animation: kz-pop .45s ease-out both; }
+.kz-wiggle { animation: kz-wiggle .6s ease-in-out; }
+@media (prefers-reduced-motion: reduce) { [class^="kz-"], [class*=" kz-"] { animation: none !important; } }

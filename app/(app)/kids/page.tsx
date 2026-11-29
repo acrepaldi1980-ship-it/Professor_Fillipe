@@ -4,10 +4,15 @@
 // The only way out is the guardian's PIN. Choices are touches on ready options.
 import Link from "next/link";
 import { useCallback, useEffect, useRef, useState } from "react";
-import { getBibleVerses, kidsAudio, kidsContent, kidsExit, kidsHome, kidsProgress, kidsUnlock, getKids, type KidsBody, type KidsItem, type KidsProfile } from "@/lib/api-client";
+import { kidsContent, kidsExit, kidsHome, kidsUnlock, getKids, type KidsItem, type KidsProfile } from "@/lib/api-client";
+import { Art } from "@/components/kids/art";
+import { Scene } from "@/components/kids/Scene";
+import { StoryPlayer, type PlayerItem } from "@/components/kids/StoryPlayer";
 import { clearKidsSession, getKidsSession, setKidsSession, type KidsSession } from "@/lib/kids/lock";
-import { defaultBibleVersion, t } from "@/lib/i18n";
-import { formatRefPt } from "@/lib/knowledge/refs-parser";
+import { composeScene } from "@/lib/kids/scene";
+import { getStickers, type Sticker } from "@/lib/kids/stickers";
+import { getPlatform } from "@/lib/platform";
+import { t } from "@/lib/i18n";
 
 type Home = { minutes_left: number; stories: KidsItem[]; lessons: KidsItem[]; bedtime: KidsItem[] };
 const big = "min-h-16 w-full rounded-2xl border-2 border-line bg-surface px-4 py-3 text-left text-xl font-semibold";
@@ -16,7 +21,9 @@ export default function KidsPage() {
   const [sess, setSess] = useState<KidsSession | null | undefined>(undefined);
   const [profiles, setProfiles] = useState<KidsProfile[] | null>(null);
   const [home, setHome] = useState<Home | null>(null);
-  const [item, setItem] = useState<{ id: string; title: string; bedtime: boolean; body: KidsBody; audio: boolean; review?: string } | null>(null);
+  const [item, setItem] = useState<PlayerItem | null>(null);
+  const [album, setAlbum] = useState<Sticker[] | null>(null);
+  const [owl, setOwl] = useState<string | null>(null);
   const [pinFor, setPinFor] = useState<"unlock" | "exit" | null>(null);
   const [pick, setPick] = useState<string | null>(null);
   const [pin, setPin] = useState("");
@@ -37,7 +44,8 @@ export default function KidsPage() {
   }
   async function open(it: KidsItem) {
     if (!sess) return;
-    try { const c = await kidsContent(sess.token, it.id); setItem({ id: c.id, title: c.title, bedtime: c.bedtime, body: c.body, audio: it.has_audio, review: c.review_status }); } catch { setMsg(t("kids.error")); }
+    try { const c = await kidsContent(sess.token, it.id); setItem({ id: c.id, title: c.title, bedtime: c.bedtime, body: c.body, audio: it.has_audio, review: c.review_status });
+      getPlatform().kidsSound.unlock(); } catch { setMsg(t("kids.error")); }
   }
 
   if (sess === undefined) return <main className="grid min-h-dvh place-items-center"><p className="text-muted">{t("common.loading")}</p></main>;
@@ -59,21 +67,33 @@ export default function KidsPage() {
   }
 
   const dark = !!item?.bedtime;
+  const band = sess.profile.age_band;
+  const hoot = () => { const snd = getPlatform().kidsSound; snd.unlock(); snd.play("dove"); setOwl(t("kids.owl.pick")); setTimeout(() => setOwl(null), 2200); };
   return (
-    <main className={`min-h-dvh p-5 ${dark ? "bg-black text-amber-100" : "bg-bg"}`} data-testid="kids-home">
+    <main className={`min-h-dvh p-4 ${dark ? "bg-[#070b24] text-amber-100" : ""}`} style={dark ? undefined : { background: "linear-gradient(#bfe9ff 0%, #e9f8ff 40%, #fff4d6 100%)" }} data-testid="kids-home">
       <div className="mx-auto flex max-w-xl flex-col gap-4">
-        <header className="flex items-center justify-between">
-          <h1 className="text-2xl">{t("kids.hello").replace("{name}", sess.profile.nickname)}</h1>
-          <button type="button" className="min-h-11 rounded-control border border-line px-3 text-sm" onClick={() => { setPinFor("exit"); setMsg(null); }} data-testid="kids-exit">{t("kids.exit")}</button>
+        <header className="flex items-start justify-between gap-2">
+          <button type="button" onClick={hoot} className="flex items-center gap-2 text-left" aria-label={t("kids.owl.hello")}>
+            <span className="h-20 w-20 shrink-0"><Art id="owl" /></span>
+            <span className="rounded-2xl rounded-bl-none bg-white px-4 py-2 text-lg font-bold text-black shadow">{owl ?? t("kids.hello").replace("{name}", sess.profile.nickname)}<span className="block text-sm font-normal text-black/70">{t("kids.owl.hello")}</span></span>
+          </button>
+          <button type="button" className="min-h-11 rounded-control border border-line bg-white/80 px-3 text-sm text-black" onClick={() => { setPinFor("exit"); setMsg(null); }} data-testid="kids-exit">{t("kids.exit")}</button>
         </header>
         {pinFor === "exit" && <PinBox pin={pin} setPin={setPin} onOk={() => void leave()} label={t("kids.pin.exit")} msg={msg} />}
         {msg && pinFor === null && <p role="alert">{msg}</p>}
-        {home && home.minutes_left <= 0 ? <TimeUp /> : item ? <Reader key={item.id} it={item} token={sess.token} onClose={() => { setItem(null); void loadHome(sess); }} /> : home ? (
-          <nav className="flex flex-col gap-3" aria-label={t("kids.title")}>
-            <Section title={t("kids.stories")} list={home.stories} onOpen={open} emoji="📖" />
-            <Section title={t("kids.lessons")} list={home.lessons} onOpen={open} emoji="⭐" />
-            <Section title={t("kids.bedtime")} list={home.bedtime} onOpen={open} emoji="🌙" />
-            {!home.stories.length && !home.lessons.length && !home.bedtime.length && <p>{t("kids.empty")}</p>}
+        {home && home.minutes_left <= 0 ? <TimeUp /> : item ? <StoryPlayer key={item.id} it={item} token={sess.token} band={band} onClose={() => { setItem(null); void loadHome(sess); }} /> : album ? (
+          <section className="flex flex-col gap-3" aria-label={t("kids.album")} data-testid="kids-album">
+            <h2 className="text-2xl font-bold text-black">🌟 {t("kids.album")}</h2>
+            {album.length === 0 ? <p className="rounded-2xl bg-white p-4 text-lg text-black">{t("kids.album.empty")}</p> : <ul className="grid grid-cols-3 gap-3">{album.map((s) => <li key={s.id} className="flex flex-col items-center rounded-2xl bg-white p-2 text-center text-xs text-black shadow"><span className="h-16 w-16"><Art id={s.art} /></span><span className="line-clamp-2">{s.title}</span></li>)}</ul>}
+            <button type="button" className={big} onClick={() => setAlbum(null)}>◀ {t("kids.album.back")}</button>
+          </section>
+        ) : home ? (
+          <nav className="flex flex-col gap-4" aria-label={t("kids.title")}>
+            <button type="button" className="flex items-center justify-between rounded-2xl border-2 border-line bg-white px-4 py-3 text-left text-xl font-bold text-black shadow" onClick={() => void getStickers().then(setAlbum)} data-testid="kids-album-open"><span>🌟 {t("kids.album")}</span><span aria-hidden>▶</span></button>
+            <Section title={t("kids.stories")} list={home.stories} onOpen={open} emoji="📖" band={band} />
+            <Section title={t("kids.lessons")} list={home.lessons} onOpen={open} emoji="⭐" band={band} />
+            <Section title={t("kids.bedtime")} list={home.bedtime} onOpen={open} emoji="🌙" band={band} bed />
+            {!home.stories.length && !home.lessons.length && !home.bedtime.length && <p className="rounded-2xl bg-white p-4 text-black">{t("kids.empty")}</p>}
           </nav>
         ) : <p className="text-muted">{t("common.loading")}</p>}
       </div>
@@ -81,11 +101,20 @@ export default function KidsPage() {
   );
 }
 
-function Section({ title, list, onOpen, emoji }: { title: string; list: KidsItem[]; onOpen(i: KidsItem): void; emoji: string }) {
+function Section({ title, list, onOpen, emoji, band, bed }: { title: string; list: KidsItem[]; onOpen(i: KidsItem): void; emoji: string; band: "3-5" | "6-8" | "9-11"; bed?: boolean }) {
   if (!list.length) return null;
   return (
-    <section className="flex flex-col gap-2"><h2 className="text-xl">{emoji} {title}</h2>
-      {list.map((i) => <button key={i.id} type="button" className={big} onClick={() => onOpen(i)}>{i.title}{i.status && i.status !== "published" && <span className="ml-2 rounded bg-amber-200 px-2 py-0.5 text-xs font-normal text-black" data-testid="kids-draft-badge">{t("kids.draft.badge")}</span>}</button>)}
+    <section className="flex flex-col gap-3"><h2 className={`text-2xl font-extrabold ${bed ? "text-amber-100" : "text-black"}`}>{emoji} {title}</h2>
+      <ul className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+        {list.map((i) => (
+          <li key={i.id}>
+            <button type="button" onClick={() => onOpen(i)} className="block w-full overflow-hidden rounded-3xl border-4 border-white bg-white text-left shadow-lg active:scale-95" data-testid="kids-card">
+              <Scene spec={composeScene(i.title, { bedtime: bed, band })} still className="!rounded-none" />
+              <span className="flex items-center justify-between gap-2 p-3 text-xl font-bold text-black"><span>{i.title}{i.status && i.status !== "published" && <span className="ml-2 rounded bg-amber-200 px-2 py-0.5 text-xs font-normal" data-testid="kids-draft-badge">{t("kids.draft.badge")}</span>}</span><span aria-hidden className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-primary text-primary-ink">▶</span></span>
+            </button>
+          </li>
+        ))}
+      </ul>
     </section>
   );
 }
@@ -101,74 +130,3 @@ function PinBox({ pin, setPin, onOk, label, msg }: { pin: string; setPin(v: stri
   );
 }
 
-/** One scene at a time, big text, optional narration made beforehand; then a choice, the verse to memorize and the activity for home. */
-function Reader({ it, token, onClose }: { it: { id: string; title: string; bedtime: boolean; body: KidsBody; audio: boolean; review?: string }; token: string; onClose(): void }) {
-  const [i, setI] = useState(0);
-  const [phase, setPhase] = useState<"read" | "choice" | "verse" | "activity" | "sleep">("read");
-  const [reply, setReply] = useState<string | null>(null);
-  const [verseText, setVerseText] = useState<string | null>(null);
-  const [audioUrl, setAudioUrl] = useState<string | null>(null);
-  const started = useRef(Date.now());
-  const sent = useRef(0);
-  const b = it.body;
-
-  useEffect(() => {
-    let url: string | null = null, live = true;
-    if (it.audio) void kidsAudio(token, it.id).then((blob) => { if (blob && live) { url = URL.createObjectURL(blob); setAudioUrl(url); } });
-    void getBibleVerses(defaultBibleVersion(), b.verse_ref).then((r) => live && setVerseText(r.verses.map((v) => v.text).join(" "))).catch(() => undefined);
-    return () => { live = false; if (url) URL.revokeObjectURL(url); };
-  }, [it.id, it.audio, token, b.verse_ref]);
-  // time of use goes to the guardian's panel (never to analytics), every 30 s and at the end
-  const flush = useCallback((completed = false, verse?: string) => {
-    const s = Math.round((Date.now() - started.current) / 1000) - sent.current;
-    sent.current += s;
-    void kidsProgress(token, { contentId: it.id, seconds: s, completed, verse }).catch(() => undefined);
-  }, [token, it.id]);
-  useEffect(() => { const id = setInterval(() => flush(), 30_000); return () => { clearInterval(id); flush(); }; }, [flush]);
-
-  const next = () => { if (i < b.paragraphs.length - 1) setI(i + 1); else setPhase(b.choices.length ? "choice" : "verse"); };
-  const finish = () => { flush(true, b.verse_ref); if (it.bedtime) setPhase("sleep"); else setPhase("activity"); };
-
-  if (phase === "sleep") return <Sleep prayer={b.prayer ?? ""} onWake={onClose} />;
-  return (
-    <section className={`flex flex-col gap-4 rounded-2xl border-2 p-4 ${it.bedtime ? "border-amber-900 bg-zinc-950" : "border-line bg-surface"}`} aria-label={it.title}>
-      <h2 className="text-2xl">{it.title}</h2>
-      {it.review && it.review !== "published" && <p className="rounded bg-amber-200 p-2 text-sm text-black" role="note">{t("kids.draft.warning")}</p>}
-      {audioUrl && <audio src={audioUrl} controls className="w-full" data-testid="kids-audio" onEnded={() => { if (phase === "read") setPhase(b.choices.length ? "choice" : "verse"); }} />}
-      {phase === "read" && <>
-        <p className="text-2xl leading-relaxed" data-testid="kids-text">{b.paragraphs[i]}</p>
-        <button type="button" className="min-h-16 rounded-2xl bg-primary px-4 text-xl font-semibold text-primary-ink" onClick={next} data-testid="kids-next">{i < b.paragraphs.length - 1 ? t("kids.next") : t("kids.theend")}</button>
-      </>}
-      {phase === "choice" && (() => { const c = b.choices[0]; return (
-        <div className="flex flex-col gap-3"><p className="text-2xl">{c.question}</p>
-          {!reply ? c.options.map((o) => <button key={o.text} type="button" className={big} onClick={() => setReply(o.reply)}>{o.text}</button>) : <p className="rounded-2xl bg-bg p-4 text-xl" data-testid="kids-reply">{reply}</p>}
-          {reply && <button type="button" className="min-h-16 rounded-2xl bg-primary px-4 text-xl font-semibold text-primary-ink" onClick={() => setPhase("verse")}>{t("kids.next")}</button>}
-        </div>); })()}
-      {phase === "verse" && <div className="flex flex-col gap-3">
-        <p className="text-lg text-muted">{t("kids.verse.title")} · {formatRefPt(b.verse_ref)}</p>
-        {verseText && <p className="text-2xl">“{verseText}”</p>}
-        <p className="rounded-2xl bg-bg p-4 text-xl italic">🎵 {b.verse_rhyme}</p>
-        <p className="text-lg">{b.central_truth}</p>
-        <button type="button" className="min-h-16 rounded-2xl bg-primary px-4 text-xl font-semibold text-primary-ink" onClick={finish}>{t("kids.next")}</button>
-      </div>}
-      {phase === "activity" && <div className="flex flex-col gap-3">
-        <p className="text-lg text-muted">{t("kids.activity")}</p>
-        <h3 className="text-2xl">{b.activity.title}</h3>
-        <ol className="list-decimal space-y-2 pl-6 text-xl">{b.activity.steps.map((s) => <li key={s}>{s}</li>)}</ol>
-        {b.activity.materials.length > 0 && <p className="text-base text-muted">{t("kids.materials")}: {b.activity.materials.join(", ")}</p>}
-        <button type="button" className="min-h-16 rounded-2xl bg-primary px-4 text-xl font-semibold text-primary-ink" onClick={onClose}>{t("kids.done")}</button>
-      </div>}
-    </section>
-  );
-}
-
-/** Bedtime: the prayer, then the screen goes completely dark by itself; a tap wakes it up. */
-function Sleep({ prayer, onWake }: { prayer: string; onWake(): void }) {
-  const [off, setOff] = useState(false);
-  useEffect(() => { const id = setTimeout(() => setOff(true), 45_000); return () => clearTimeout(id); }, []);
-  return (
-    <button type="button" onClick={onWake} aria-label={t("kids.wake")} className="fixed inset-0 z-50 grid place-items-center bg-black p-6 text-center text-amber-100" data-testid={off ? "kids-dark" : "kids-sleep"}>
-      {!off && <span><span className="block max-w-md text-2xl">{prayer}</span><span className="mt-6 block text-sm text-amber-100/40">{t("kids.goodnight")}</span></span>}
-    </button>
-  );
-}

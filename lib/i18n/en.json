@@ -1554,5 +1554,22 @@
   "kids.admin.field.prayer": "Prayer",
   "kids.account.code": "This account's code (to allow Kids testing before launch)",
   "kids.draft.badge": "test: not reviewed",
-  "kids.draft.warning": "Test mode: this text has not been reviewed by an educator and the theological council yet and is not shown to families."
+  "kids.draft.warning": "Test mode: this text has not been reviewed by an educator and the theological council yet and is not shown to families.",
+  "kids.sound.on": "Sound on",
+  "kids.sound.off": "Sound off",
+  "kids.progress": "Steps of the story",
+  "kids.friends": "Touch the friends",
+  "kids.friends.all": "You found all the friends!",
+  "kids.back": "Back",
+  "kids.stop": "Stop",
+  "kids.listen": "Listen",
+  "kids.verse.play": "Touch the words to play the verse!",
+  "kids.end.title": "You lived the story!",
+  "kids.end.sticker": "You earned a new sticker for your album!",
+  "kids.album": "My album",
+  "kids.album.empty": "No stickers yet. Live a story to get the first one!",
+  "kids.album.back": "Back to the stories",
+  "kids.owl.hello": "Shall we live a story?",
+  "kids.owl.pick": "Pick an adventure!",
+  "kids.new.sticker": "stickers"
 }

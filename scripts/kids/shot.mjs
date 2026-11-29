@@ -1,0 +1,10 @@
+import { chromium, BASE, signedInContext, ME } from "../../tests/e2e/_fake-session.mjs";
+const [url, out, w = "900", h = "1300"] = process.argv.slice(2);
+const b = await chromium.launch();
+const ctx = await signedInContext(b, { width: Number(w), height: Number(h) });
+const p = await ctx.newPage();
+await p.route("**/api/v1/**", (r) => r.fulfill({ json: new URL(r.request().url()).pathname.endsWith("/api/v1/me") ? ME : {} }));
+await p.goto(`${BASE}${url}`, { waitUntil: "networkidle" });
+await p.waitForTimeout(1200);
+await p.screenshot({ path: out, fullPage: true });
+await b.close();
