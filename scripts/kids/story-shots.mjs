@@ -29,7 +29,7 @@ await p.locator("[data-testid=kids-card]", { hasText: d.title }).first().click()
 await p.waitForSelector("[data-testid=kids-story]"); await p.waitForTimeout(1000);
 await p.screenshot({ path: `${out}-1.png`, fullPage: true });
 const n = d.body.paragraphs.length;
-for (let k = 1; k < n; k++) { await p.locator("[data-testid=kids-next]").click(); await p.waitForTimeout(500); if (k < 3) await p.screenshot({ path: `${out}-${k + 1}.png`, fullPage: true }); }
+for (let k = 1; k <= n; k++) { await p.locator("[data-testid=kids-next]").click(); await p.waitForTimeout(500); if (k < 3) await p.screenshot({ path: `${out}-${k + 1}.png`, fullPage: true }); }
 await p.waitForTimeout(600); await p.screenshot({ path: `${out}-choice.png`, fullPage: true });
 const opt = p.locator("main button.min-h-16").first(); if (await opt.count()) { await opt.click(); await p.waitForTimeout(500); await p.screenshot({ path: `${out}-reply.png`, fullPage: true }); await p.locator("main button", { hasText: /Continuar|▶/ }).last().click(); await p.waitForTimeout(600); await p.screenshot({ path: `${out}-verse.png`, fullPage: true }); }
 console.log("ok", d.title, "errors:", errs.length, errs.slice(0, 3).join(" | "));

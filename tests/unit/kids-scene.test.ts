@@ -10,6 +10,11 @@ describe("kids scenes", () => {
       expect(s.items.length).toBeGreaterThanOrEqual(2);
     }
   });
+  it("finds words written with a non-breaking hyphen, capitals and accents", () => {
+    expect(composeScene("Deus fez um lindo arco\u2011íris no céu").items.map((i) => i.id)).toContain("rainbow");
+    expect(composeScene("O BARQUINHO DE NOÉ").items.map((i) => i.id)).toEqual(expect.arrayContaining(["ark"]));
+    expect(composeScene("O barquinho balançava").ground).toBe("water");
+  });
   it("is deterministic: the same paragraph always makes the same picture", () => {
     const t = "Os bichinhos entraram na arca, de dois em dois.";
     expect(composeScene(t)).toEqual(composeScene(t));

@@ -11,7 +11,8 @@ export const SceneSpec = z.object({ sky: z.enum(SKIES), ground: z.enum(GROUNDS),
 export type SceneT = z.infer<typeof SceneSpec>;
 export type SceneItemT = z.infer<typeof SceneItem>;
 
-const fold = (s: string) => s.normalize("NFD").replace(/\p{M}/gu, "").toLowerCase();
+// accents, capitals and the many kinds of dash (the model writes "arco‑íris" with a non-breaking hyphen) are ignored when looking for words
+const fold = (s: string) => s.normalize("NFD").replace(/\p{M}/gu, "").toLowerCase().replace(/[\u2010-\u2015\u2212]/g, "-").replace(/[\u2018\u2019\u201c\u201d]/g, "'");
 const has = (t: string, re: RegExp) => re.test(t);
 // deterministic pseudo random from the text, so the same paragraph always makes the same picture
 const seed = (s: string) => { let h = 2166136261; for (const ch of s) { h ^= ch.charCodeAt(0); h = Math.imul(h, 16777619); } return () => { h ^= h << 13; h ^= h >>> 17; h ^= h << 5; return ((h >>> 0) % 10000) / 10000; }; };

@@ -13,6 +13,7 @@ const SKY: Record<SceneT["sky"], string> = {
   night: "linear-gradient(#0d1744, #26357a 70%, #3d4d94)", sea: "linear-gradient(#6ec6f5, #d9f4ff)", storm: "linear-gradient(#8aa3b7, #cbd8e2)",
   desert: "linear-gradient(#ffd27a, #fff1c9)", indoor: "linear-gradient(#ffe2b8, #fff3de)",
 };
+const GROUND_NIGHT = "linear-gradient(#2f6e49, #1d4a33)";
 const GROUND: Record<Exclude<SceneT["ground"], "none" | "water">, string> = { grass: "linear-gradient(#8bd96d, #5db84b)", sand: "linear-gradient(#f5d890, #e5bd6a)", hills: "linear-gradient(#7fcf68, #55aa45)" };
 
 export interface SceneProps {
@@ -59,8 +60,8 @@ export function Scene({ spec, onTapItem, calm, still, className = "" }: ScenePro
     <div className={`relative w-full select-none overflow-hidden rounded-3xl ${className}`} style={{ background: SKY[spec.sky], aspectRatio: "4 / 3" }} data-testid="kids-scene">
       {/* ground */}
       {spec.ground === "water" ? (
-        <div className="absolute inset-x-0 bottom-0 h-[34%]" style={{ background: "linear-gradient(#58b6ee, #2c86cc)" }}><div className="absolute -top-3 inset-x-0 h-8 opacity-80"><Art id="wave" /></div></div>
-      ) : spec.ground !== "none" ? <div className="absolute inset-x-0 bottom-0 h-[26%] rounded-t-[50%]" style={{ background: GROUND[spec.ground], transform: "scaleX(1.4)" }} /> : null}
+        <div className="absolute inset-x-0 bottom-0 h-[34%]" style={{ background: spec.sky === "night" ? "linear-gradient(#25508a, #142f5c)" : "linear-gradient(#58b6ee, #2c86cc)" }}><div className="absolute -top-3 inset-x-0 h-8 opacity-80"><Art id="wave" /></div></div>
+      ) : spec.ground !== "none" ? <div className="absolute inset-x-0 bottom-0 h-[26%] rounded-t-[50%]" style={{ background: spec.sky === "night" ? GROUND_NIGHT : GROUND[spec.ground], transform: "scaleX(1.4)" }} /> : null}
       {[...spec.items.keys()].sort((a, b) => spec.items[a].y - spec.items[b].y).map((i) => {
         const it = spec.items[i];
         const interactive = !still && !!TAP[it.id as keyof typeof TAP];
