@@ -14,6 +14,7 @@ import { enforceLimit } from "@/lib/entitlements/guard";
 import { topicChunkCounts, glossaryFor } from "./store";
 import { originalOnly, passageForStudent, topicPassages } from "./translate";
 import { cardRows, quizFor } from "./quiz";
+import { cachedExplain, sourcesFor, writeExplain } from "./explain";
 import { THEOLOGY_LEVELS, type TheologyLevel } from "@/lib/teacher/theology";
 
 type Db = Awaited<ReturnType<typeof requireUser>>["db"];
@@ -34,6 +35,12 @@ export async function theologyGet(req: Request, parts: string[]) {
     if (kind === "search") {
       const q = new URL(req.url).searchParams.get("q") ?? "";
       return Response.json({ results: searchTopics(q, lang, 20).map((t) => topicView(t, lang)) });
+    }
+    if (kind === "explain" && arg) {
+      // the written explanation of a topic (kept and shared) plus what it rests on, so the page always has something to read: the key verses with their text and the best passages of the library
+      if (!TOPIC_BY_ID.has(arg)) throw new HttpError(404, "not_found");
+      const [article, src] = await Promise.all([cachedExplain(arg, lang), sourcesFor(arg, lang)]);
+      return Response.json({ article, verses: src.verses, passages: src.passages.map((p) => ({ id: p.id, title: p.title, text: p.text.slice(0, 700) })) });
     }
     if (kind === "verse" && arg) {
       if (!/^[1-3]?[A-Z]{2,3}\.\d{1,3}\.\d{1,3}$/.test(arg)) throw new HttpError(400, "invalid_request");
@@ -133,6 +140,26 @@ export async function theologyTranslatePost(req: Request) {
     }
     if (!r) throw new HttpError(404, "not_found");
     return Response.json(r);
+  } catch (e) {
+    return errorResponse(e);
+  }
+}
+
+const explainBody = z.object({ topicId: z.string().max(80) });
+/** POST /study/theology/explain {topicId}: writes the explanation when it does not exist yet (it is then kept for every student; a new one counts as a text message). */
+export async function theologyExplainPost(req: Request) {
+  try {
+    const { user, db } = await requireUser(req);
+    const parsed = explainBody.safeParse(await req.json().catch(() => null));
+    if (!parsed.success || !TOPIC_BY_ID.has(parsed.data.topicId)) throw new HttpError(400, "invalid_request");
+    const lang = langOf(req);
+    let article = await cachedExplain(parsed.data.topicId, lang);
+    if (!article) {
+      await enforceLimit(db, user.id, "text_messages_day");
+      article = await writeExplain(parsed.data.topicId, lang);
+    }
+    if (!article) throw new HttpError(503, "explain_unavailable");
+    return Response.json({ article });
   } catch (e) {
     return errorResponse(e);
   }

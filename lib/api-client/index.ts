@@ -667,3 +667,8 @@ export const kidsAdminGenerate = (p: { band: string; kind: string; topic: string
 export const kidsAdminApprove = (id: string, role: "educator" | "theology") => apiJson<{ ok: boolean; status: string }>("/study/kids/admin/approve", { method: "POST", body: JSON.stringify({ id, role }) });
 export const kidsAdminPublish = (id: string) => apiJson<{ ok: boolean }>("/study/kids/admin/publish", { method: "POST", body: JSON.stringify({ id }) });
 export const kidsAdminSave = (id: string, title: string, body: KidsAdminItem["body"]) => apiJson<{ ok: boolean }>(`/study/kids/admin/content/${encodeURIComponent(id)}`, { method: "PUT", body: JSON.stringify({ title, body }) });
+
+// Systematic Theology: the written explanation of a topic (read without the teacher)
+export interface TheologyExplain { intro: string; sections: { heading: string; body: string; refs: string[] }[]; views: { label: string; text: string }[]; key_points: string[] }
+export const getTheologyExplain = (id: string) => apiJson<{ article: TheologyExplain | null; verses: { ref: string; text: string }[]; passages: { id: string; title: string; text: string }[] }>(`/study/theology/explain/${encodeURIComponent(id)}?${tlang()}`);
+export const writeTheologyExplain = (topicId: string) => apiJson<{ article: TheologyExplain }>(`/study/theology/explain?${tlang()}`, { method: "POST", body: JSON.stringify({ topicId }) });

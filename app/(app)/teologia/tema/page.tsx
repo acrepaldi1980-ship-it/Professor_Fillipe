@@ -2,22 +2,24 @@
 
 // One topic of Systematic Theology (query string ?id=): tabs Lesson, Biblical basis, Views, Library, Glossary, Practice and Sources.
 import Link from "next/link";
-import { useEffect, useState } from "react";
-import { getLenses, getTheologyGlossary, getTheologyQuiz, getTheologyPassages, getTheologyTopic, setTheologyProgress, translateTheologyPassage, type TheologyPassage, type TheologyPassageText, type TheologyTopic } from "@/lib/api-client";
+import { useCallback, useEffect, useState } from "react";
+import { getLenses, getTheologyExplain, getTheologyGlossary, getTheologyQuiz, getTheologyPassages, getTheologyTopic, setTheologyProgress, translateTheologyPassage, writeTheologyExplain, type TheologyExplain, type TheologyPassage, type TheologyPassageText, type TheologyTopic } from "@/lib/api-client";
 import { t } from "@/lib/i18n";
 import { SHORT_NAMES } from "./names";
 import { formatRefPt } from "@/lib/knowledge/refs-parser";
 
-const TABS = ["lesson", "bible", "views", "library", "glossary", "practice", "sources"] as const;
+const TABS = ["read", "lesson", "bible", "views", "library", "glossary", "practice", "sources"] as const;
 const LEVELS = ["beginner", "intermediate", "advanced", "ministerial"] as const;
 const verseHref = (ref: string) => `/biblia?r=${ref}`;
 
 export default function TheologyTopicPage() {
   const [d, setD] = useState<TheologyTopic | null>(null);
   const [error, setError] = useState(false);
-  const [tab, setTab] = useState<(typeof TABS)[number]>("lesson");
+  const [tab, setTab] = useState<(typeof TABS)[number]>("read");
   const [level, setLevel] = useState<(typeof LEVELS)[number]>("intermediate");
   const [done, setDone] = useState(false);
+  // the written explanation: the kept article, or (while it is written, or when it cannot be) the verses with their text and the best passages of the library: there is always something to read
+  const [read, setRead] = useState<{ state: "loading" | "writing" | "ok" | "fallback"; article: TheologyExplain | null; verses: { ref: string; text: string }[]; passages: { id: string; title: string; text: string }[] }>({ state: "loading", article: null, verses: [], passages: [] });
   const [passages, setPassages] = useState<TheologyPassage[] | null>(null);
   const [opened, setOpened] = useState<Record<string, { state: "loading" | "error" | "ok"; text?: TheologyPassageText; showOriginal?: boolean }>>({});
   const [glossary, setGlossary] = useState<{ concept: string; term: string; definition: string | null }[] | null>(null);
@@ -35,11 +37,21 @@ export default function TheologyTopicPage() {
   useEffect(() => {
     if (topicId === null) return;
     let live = true;
-    setD(null); setError(false); setTab("lesson"); setPassages(null); setOpened({}); setQuiz({ state: "idle", questions: [], shown: new Set(), added: null });
+    setD(null); setError(false); setTab("read"); setPassages(null); setRead({ state: "loading", article: null, verses: [], passages: [] }); setOpened({}); setQuiz({ state: "idle", questions: [], shown: new Set(), added: null });
     void getTheologyTopic(topicId).then((r) => { if (!live) return; setD(r); setDone(r.done); setLevel(LEVELS[Math.min(r.min_level, 3) - 1]); window.scrollTo({ top: 0 }); }).catch(() => { if (live) setError(true); });
     return () => { live = false; };
   }, [topicId]);
   function openTopic(id: string) { window.history.pushState(null, "", `/teologia/tema?id=${id}`); setTopicId(id); }
+  const loadRead = useCallback(async (id: string, force = false) => {
+    try {
+      const r = await getTheologyExplain(id);
+      if (r.article) return setRead({ state: "ok", article: r.article, verses: r.verses, passages: r.passages });
+      setRead({ state: "writing", article: null, verses: r.verses, passages: r.passages });
+      try { const w = await writeTheologyExplain(id); setRead((x) => ({ ...x, state: "ok", article: w.article })); } catch { setRead((x) => ({ ...x, state: "fallback" })); }
+    } catch { setRead((x) => ({ ...x, state: "fallback" })); }
+    void force;
+  }, []);
+  useEffect(() => { if (d?.id) void loadRead(d.id); }, [d?.id, loadRead]);
   useEffect(() => { void getLenses().then((m) => { if (m.main_version_id) setVersion(m.main_version_id); }).catch(() => undefined); }, []);
   useEffect(() => { if (tab === "library" && d && !passages) void getTheologyPassages(d.id).then((r) => setPassages(r.passages)).catch(() => setPassages([])); }, [tab, d, passages]);
   useEffect(() => { if (tab === "glossary" && !glossary) void getTheologyGlossary().then((r) => setGlossary(r.terms)).catch(() => setGlossary([])); }, [tab, glossary]);
@@ -65,6 +77,48 @@ export default function TheologyTopicPage() {
         ))}
       </div>
       <section role="tabpanel" className="flex flex-col gap-3">
+        {tab === "read" && (
+          <div className="flex flex-col gap-4" data-testid="theology-read">
+            {read.state === "loading" && <p role="status" className="text-muted">{t("common.loading")}</p>}
+            {read.state === "writing" && <p role="status" className="rounded-control bg-surface p-3 text-sm text-muted" data-testid="theology-read-writing">{t("teologia.read.writing")}</p>}
+            {read.state === "fallback" && <p role="note" className="rounded-control bg-surface p-3 text-sm text-muted" data-testid="theology-read-fallback">{t("teologia.read.fallback")} <button type="button" className="underline" onClick={() => { setRead((x) => ({ ...x, state: "loading" })); void loadRead(d.id, true); }}>{t("research.retry")}</button></p>}
+            {read.article && (
+              <article className="flex flex-col gap-4" data-testid="theology-article">
+                <p className="text-lg leading-relaxed">{read.article.intro}</p>
+                {read.article.sections.map((sec) => (
+                  <section key={sec.heading} className="flex flex-col gap-2">
+                    <h2 className="text-xl">{sec.heading}</h2>
+                    {sec.body.split(/\n\s*\n/).map((para, k) => <p key={k} className="leading-relaxed">{para}</p>)}
+                    {sec.refs.length > 0 && <p className="flex flex-wrap gap-2 text-sm">{sec.refs.map((r) => <Link key={r} href={verseHref(r)} className="rounded-control border border-line bg-surface px-2 py-1 underline">{formatRefPt(r)}</Link>)}</p>}
+                  </section>
+                ))}
+                {read.article.views.length > 0 && (
+                  <section className="flex flex-col gap-2"><h2 className="text-xl">{t("teologia.read.views")}</h2>
+                    <ul className="flex flex-col gap-2">{read.article.views.map((v) => <li key={v.label} className="rounded-control border border-line bg-surface p-3"><strong>{v.label}</strong><p className="mt-1 text-sm">{v.text}</p></li>)}</ul>
+                  </section>
+                )}
+                <section className="rounded-control border border-primary/40 bg-surface p-4"><h2 className="mb-1 text-lg">{t("teologia.read.keypoints")}</h2>
+                  <ul className="list-disc space-y-1 pl-5">{read.article.key_points.map((k) => <li key={k}>{k}</li>)}</ul>
+                </section>
+              </article>
+            )}
+            {read.verses.length > 0 && (
+              <section className="flex flex-col gap-2"><h2 className="text-xl">{t("teologia.read.verses")}</h2>
+                <ul className="flex flex-col gap-2">{read.verses.slice(0, 6).map((v) => <li key={v.ref} className="rounded-control border border-line bg-surface p-3 text-sm" data-testid="theology-verse"><Link href={verseHref(v.ref)} className="font-semibold underline">{formatRefPt(v.ref)}</Link> <span>“{v.text}”</span></li>)}</ul>
+              </section>
+            )}
+            {!read.article && read.passages.length > 0 && (
+              <section className="flex flex-col gap-2"><h2 className="text-xl">{t("teologia.read.passages")}</h2>
+                <ul className="flex flex-col gap-2">{read.passages.slice(0, 3).map((p) => <li key={p.id} className="rounded-control border border-line bg-surface p-3 text-sm" data-testid="theology-read-passage"><p className="text-xs text-muted">{p.title}</p><p className="whitespace-pre-line">{p.text}…</p></li>)}</ul>
+              </section>
+            )}
+            <p className="text-xs text-muted">{t("teologia.read.note")}</p>
+            <section className="flex flex-col gap-2 rounded-control border border-line bg-surface p-4">
+              <p>{t("teologia.read.deepen")}</p>
+              <Link href={`/estudo?teo=${d.id}&nivel=${level}`} className="inline-flex min-h-12 items-center justify-center rounded-control bg-primary px-5 font-semibold text-primary-ink" data-testid="theology-deepen">{t("teologia.read.deepen.button")}</Link>
+            </section>
+          </div>
+        )}
         {tab === "lesson" && (
           <>
             <p className="text-muted">{t("teologia.lesson.help")}</p>

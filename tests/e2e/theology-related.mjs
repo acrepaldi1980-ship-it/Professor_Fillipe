@@ -27,6 +27,8 @@ await p.route("**/api/v1/**", async (route) => {
   const u = new URL(route.request().url());
   const m = u.pathname.match(/\/study\/theology\/topic\/([^/]+)/);
   if (m) { const j = fx[decodeURIComponent(m[1])]; return j ? route.fulfill({ json: j }) : route.fulfill({ status: 404, json: { error: "not_found" } }); }
+  const ex = u.pathname.match(/\/study\/theology\/explain\/([^/]+)/);
+  if (ex) { const id = decodeURIComponent(ex[1]); const j = fx[id]; return route.fulfill({ json: { article: { intro: `Explicação escrita de ${j.name}: o que é este tema e por que importa para quem estuda teologia com calma.`, sections: [{ heading: "O que é", body: `${j.name} é um tema da teologia sistemática. `.repeat(6), refs: j.verses.slice(0, 1) }], views: [], key_points: ["Primeiro ponto para guardar.", "Segundo ponto para guardar.", "Terceiro ponto para guardar."] }, verses: j.verses.slice(0, 2).map((v) => ({ ref: v, text: `Texto de ${v}.` })), passages: [] } }); }
   if (u.pathname.endsWith("/api/v1/me")) return route.fulfill({ json: { onboarding: { needsConsent: false, needsReligiousChoice: false, needsInterview: false }, profile: { preferred_name: "Teste" } } });
   if (u.pathname.includes("/study/theology/passages")) return route.fulfill({ json: { passages: [{ id: "w:1", work_id: "w", title: "Obra de teste", language: "en", snippet: "In the beginning was the Word", translated: false }] } });
   if (u.pathname.includes("/study/theology/translate")) return route.fulfill({ json: { id: "w:1", work_id: "w", title: "Obra de teste", language: "en", original: "In the beginning was the Word, and the Word was with God.", text: "In the beginning was the Word, and the Word was with God.", translated: false, from_language: "en", translation_failed: true } });
@@ -49,8 +51,12 @@ for (let step = 0; step < 12; step++) {
   say(`step ${step}: ${cur} → ${pick.id} shows its own title`, h1 === fx[pick.id].name, `h1="${h1}" expected="${fx[pick.id].name}"`);
   say(`step ${step}: address follows`, new URL(p.url()).searchParams.get("id") === pick.id, p.url());
   const tabs = await p.locator('[role=tab]').count();
-  say(`step ${step}: tabs are shown`, tabs === 7, `${tabs} tabs`);
-  say(`step ${step}: lesson start link points to the topic`, (await p.locator('[data-testid=theology-start]').getAttribute("href"))?.includes(`teo=${pick.id}`));
+  say(`step ${step}: tabs are shown`, tabs === 8, `${tabs} tabs`);
+  // the written explanation opens by itself (no need to call the teacher), and the teacher stays one tap away
+  await p.waitForSelector("[data-testid=theology-article]", { timeout: 8000 }).catch(() => {});
+  say(`step ${step}: the explanation of ${pick.id} is on screen`, (await p.locator("[data-testid=theology-article]").innerText().catch(() => "")).includes(fx[pick.id].name));
+  say(`step ${step}: the key verses are shown with their text`, (await p.locator("[data-testid=theology-verse]").count()) >= 1);
+  say(`step ${step}: the teacher button is there for those who want to go deeper`, (await p.locator("[data-testid=theology-deepen]").getAttribute("href"))?.includes(`teo=${pick.id}`));
   say(`step ${step}: its related list is its own`, (await p.locator('section[aria-label="Temas relacionados"] li').count()) === fx[pick.id].related.length);
   cur = pick.id; trail.push(cur);
 }
@@ -60,10 +66,10 @@ for (let i = trail.length - 2; i >= Math.max(0, trail.length - 5); i--) {
   say(`back to ${trail[i]}`, (await p.locator("h1").innerText().catch(() => "")) === fx[trail[i]].name, await p.locator("h1").innerText().catch(() => ""));
 }
 // the tabs of a topic keep working after a related-topic jump
-await p.locator('[role=tab]').nth(1).click();
+await p.locator('[role=tab]').nth(2).click();
 say("bible tab shows the verses of the current topic", (await p.locator('main ul li a[href^="/biblia?r="]').count()) === fx[new URL(p.url()).searchParams.get("id")].verses.length);
 // library tab: a text in another language opens even when the translation is not available (original + notice)
-await p.locator('[role=tab]').nth(3).click();
+await p.locator('[role=tab]').nth(4).click();
 await p.locator('[data-testid=theology-passage] button', { hasText: /ler|read/i }).first().click();
 await p.waitForSelector("[data-testid=theology-passage-original]", { timeout: 8000 }).catch(() => {});
 say("library text opens with the original and the notice", (await p.locator("[data-testid=theology-passage]").first().innerText()).includes("the Word was with God") && (await p.locator("[data-testid=theology-passage-original]").count()) === 1);

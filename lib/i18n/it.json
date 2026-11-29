@@ -1289,7 +1289,7 @@
   "teologia.subject.progress": "{done} di {total} temi studiati",
   "teologia.prereq": "Prima, vedi:",
   "teologia.next": "Prossimo tema: {name}",
-  "teologia.tab.lesson": "Lezione",
+  "teologia.tab.lesson": "Lezione con il professore",
   "teologia.tab.bible": "Base biblica",
   "teologia.tab.views": "Visioni",
   "teologia.tab.library": "Biblioteca",
@@ -1571,5 +1571,15 @@
   "kids.album.back": "Torna alle storie",
   "kids.owl.hello": "Viviamo una storia?",
   "kids.owl.pick": "Scegli un'avventura!",
-  "kids.new.sticker": "figurine"
+  "kids.new.sticker": "figurine",
+  "teologia.tab.read": "Spiegazione",
+  "teologia.read.writing": "Sto preparando la spiegazione di questo tema. Intanto leggi i testi biblici qui sotto; la spiegazione comparirà qui tra poco.",
+  "teologia.read.fallback": "La spiegazione scritta di questo tema non è ancora disponibile. Qui sotto trovi i testi biblici e i brani delle opere su di esso.",
+  "teologia.read.views": "Come lo intendono le tradizioni",
+  "teologia.read.keypoints": "Da ricordare",
+  "teologia.read.verses": "Testi biblici del tema",
+  "teologia.read.passages": "Nelle fonti dell'archivio",
+  "teologia.read.note": "Testo preparato dall'app a partire dalla Bibbia e dalle opere dell'archivio, senza inventare versetti. Controlla i versetti e le fonti; quando le tradizioni divergono, mostriamo le posizioni affiancate.",
+  "teologia.read.deepen": "Vuoi approfondire? Il professore spiega questo tema con te, al tuo livello, e risponde alle tue domande.",
+  "teologia.read.deepen.button": "Approfondisci con il professore"
 }

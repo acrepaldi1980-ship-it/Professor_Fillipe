@@ -1289,7 +1289,7 @@
   "teologia.subject.progress": "{done} of {total} topics studied",
   "teologia.prereq": "First, see:",
   "teologia.next": "Next topic: {name}",
-  "teologia.tab.lesson": "Lesson",
+  "teologia.tab.lesson": "Lesson with the teacher",
   "teologia.tab.bible": "Biblical basis",
   "teologia.tab.views": "Views",
   "teologia.tab.library": "Library",
@@ -1571,5 +1571,15 @@
   "kids.album.back": "Back to the stories",
   "kids.owl.hello": "Shall we live a story?",
   "kids.owl.pick": "Pick an adventure!",
-  "kids.new.sticker": "stickers"
+  "kids.new.sticker": "stickers",
+  "teologia.tab.read": "Explanation",
+  "teologia.read.writing": "Preparing the explanation of this topic. Meanwhile, read the Bible texts below; the explanation will appear here shortly.",
+  "teologia.read.fallback": "The written explanation of this topic is not available yet. Below are the Bible texts and passages of the works about it.",
+  "teologia.read.views": "How the traditions understand it",
+  "teologia.read.keypoints": "To remember",
+  "teologia.read.verses": "Bible texts of the topic",
+  "teologia.read.passages": "In the library's sources",
+  "teologia.read.note": "Text prepared by the app from the Bible and the library's works, without inventing verses. Check the verses and the sources; where traditions differ, we show the positions side by side.",
+  "teologia.read.deepen": "Want to go deeper? The teacher explains this topic with you, at your level, and answers your questions.",
+  "teologia.read.deepen.button": "Go deeper with the teacher"
 }

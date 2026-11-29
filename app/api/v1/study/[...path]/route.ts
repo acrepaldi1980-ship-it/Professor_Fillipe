@@ -23,7 +23,7 @@ import { analyze, listOrGet, remove } from "@/lib/rehearsal/handler";
 import { atlasGet } from "@/lib/atlas/handler";
 import { radioDelete, radioGet, radioPost, radioPut } from "@/lib/radio/handler";
 import { kidsDelete, kidsGet, kidsPost, kidsPut } from "@/lib/kids/handler";
-import { theologyGet, theologyProgressPost, theologyQuizPost, theologyTranslatePost } from "@/lib/theology/handler";
+import { theologyGet, theologyExplainPost, theologyProgressPost, theologyQuizPost, theologyTranslatePost } from "@/lib/theology/handler";
 
 export const runtime = "nodejs";
 export const maxDuration = 60;
@@ -65,6 +65,7 @@ export async function POST(req: Request, ctx: Ctx) {
   if (p[0] === "theology" && p[1] === "progress") return theologyProgressPost(req);
   if (p[0] === "theology" && p[1] === "translate") return theologyTranslatePost(req);
   if (p[0] === "theology" && p[1] === "quiz") return theologyQuizPost(req);
+  if (p[0] === "theology" && p[1] === "explain") return theologyExplainPost(req);
   if (p[0] === "paths" && p[1] === "personal") return personalPathPost(req);
   if (p[0] === "paths" && (p[1] === "start" || p[1] === "day")) return pathsPost(req, p[1]);
   return notFound();
