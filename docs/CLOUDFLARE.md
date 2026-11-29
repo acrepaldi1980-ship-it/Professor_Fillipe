@@ -15,6 +15,14 @@ Em 28/11/2026 a Vercel bloqueou o time (plano Hobby) por `FAIR_USE_LIMITS_EXCEED
   | Ilustrações com `sharp` | redimensiona | indisponível; a imagem vai como veio do provedor |
 - **Limites da Cloudflare a conhecer:** Workers **gratuito**: script até 3 MB comprimido, 10 ms de CPU por requisição, 100 mil requisições por dia. Workers **pago** (US$ 5 por mês): script até 10 MB, 30 s de CPU por requisição. O tempo esperando respostas de Neon, Supabase ou das IAs **não conta** como CPU.
 
+## Tamanho medido (29/11/2026)
+| Build | Bruto | Comprimido (gzip) |
+| --- | --- | --- |
+| Completo (`npm run build:cf` sem `CF_BUILD`) | 20,0 MB | 3,80 MB |
+| Enxuto (`CF_BUILD=1`, sem modelo local, voz Piper, PDF e `sharp`) | 18,0 MB | **3,49 MB** |
+
+O limite do plano gratuito é **3 MB comprimidos**, então **o app não cabe no Workers gratuito** como está; cabe folgado no plano pago (10 MB). Para caber no gratuito seria preciso dividir a API em vários Workers (cada um com até 3 MB) ou mover dados embutidos (índice de entidades, textos do Atlas, dados de arqueologia) para fora do código. Além disso, o limite de 10 ms de CPU por requisição do gratuito é arriscado para o pipeline do professor. **Recomendação:** Workers pago (US$ 5 por mês, bem abaixo do Vercel Pro de US$ 20), ou, para continuar 100% gratuito, uma divisão em vários Workers (trabalho maior, a combinar).
+
 ## Como publicar sem entregar token ao Claude
 1. No painel da Cloudflare: **Workers & Pages → Create → Import a repository** (GitHub, repositório `acrepaldi1980-ship-it/Professor_Fillipe`, branch `cloudflare-migration`; depois `main`).
 2. Build command: `CF_BUILD=1 npx opennextjs-cloudflare build`. Deploy command: `npx wrangler deploy`. Root: `/`. Node 22.
