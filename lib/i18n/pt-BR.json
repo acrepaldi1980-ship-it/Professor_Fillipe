@@ -1583,5 +1583,19 @@
   "teologia.read.deepen": "Quer aprofundar? O professor explica este tema com você, no seu nível, e responde às suas perguntas.",
   "teologia.read.deepen.button": "Aprofundar com o professor",
   "kids.novoice": "Este aparelho não conseguiu ler em voz alta. Peça a um adulto para ligar o som e conferir se há uma voz em português nas configurações. Você pode ler a história mesmo assim!",
-  "kids.opening": "Abrindo a história..."
+  "kids.opening": "Abrindo a história...",
+  "cur.tab.facts": "Você sabia?",
+  "cur.tab.films": "Filmes e áudios",
+  "cur.today": "Curiosidade do dia",
+  "cur.search": "Buscar nas curiosidades",
+  "cur.categories": "Categorias",
+  "cur.count": "{n} curiosidades",
+  "cur.cat.all": "Todas",
+  "cur.cat.arqueologia": "Arqueologia",
+  "cur.cat.geografia": "Geografia",
+  "cur.cat.costumes": "Costumes",
+  "cur.cat.idiomas": "Idiomas",
+  "cur.cat.textos": "Textos e manuscritos",
+  "cur.cat.natureza": "Natureza",
+  "cur.cat.numeros": "Números"
 }

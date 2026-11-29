@@ -1583,5 +1583,19 @@
   "teologia.read.deepen": "Want to go deeper? The teacher explains this topic with you, at your level, and answers your questions.",
   "teologia.read.deepen.button": "Go deeper with the teacher",
   "kids.novoice": "This device could not read aloud. Ask a grown-up to turn the sound on and check that there is an English voice in the settings. You can still read the story!",
-  "kids.opening": "Opening the story..."
+  "kids.opening": "Opening the story...",
+  "cur.tab.facts": "Did you know?",
+  "cur.tab.films": "Films and audio",
+  "cur.today": "Fact of the day",
+  "cur.search": "Search the curiosities",
+  "cur.categories": "Categories",
+  "cur.count": "{n} curiosities",
+  "cur.cat.all": "All",
+  "cur.cat.arqueologia": "Archaeology",
+  "cur.cat.geografia": "Geography",
+  "cur.cat.costumes": "Customs",
+  "cur.cat.idiomas": "Languages",
+  "cur.cat.textos": "Texts and manuscripts",
+  "cur.cat.natureza": "Nature",
+  "cur.cat.numeros": "Numbers"
 }

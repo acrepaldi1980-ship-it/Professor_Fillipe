@@ -20,6 +20,7 @@ const weekTheme = () => THEMES[Math.floor(Date.now() / (7 * 86_400_000)) % THEME
 const ORDER = ["iniciante", "intermediário", "avançado"];
 
 import archItems from "@/lib/archaeology/items.json";
+import { FACTS } from "@/lib/curiosities/facts";
 const HAS_ARCH = (archItems as { image?: string }[]).filter((x) => x.image).length >= 6;
 
 export default function HomePage() {
@@ -102,6 +103,7 @@ export default function HomePage() {
       <section aria-label={t("home.explore")} className="grid grid-cols-2 gap-2">
         <Link href="/personagens" className="col-span-2 rounded-control border border-line bg-surface p-3"><strong>{t("char.title")}</strong><span className="block text-sm text-muted">{t("char.help")}</span></Link>
         <Link href="/historiadores" className="col-span-2 rounded-control border border-line bg-surface p-3"><strong>{t("hist.title")}</strong><span className="block text-sm text-muted">{t("hist.help")}</span></Link>
+        <Link href="/curiosidades" className="rounded-control border border-line bg-surface p-3" data-testid="fact-link"><strong>💡 {t("cur.today")}</strong><span className="block text-sm text-muted">{FACTS[Math.floor(Date.now() / 86_400_000) % FACTS.length].title}</span></Link>
         <Link href="/kids" className="rounded-control border border-line bg-surface p-3" data-testid="kids-link"><strong>{t("home.kids")}</strong><span className="block text-sm text-muted">{t("home.kids.help")}</span></Link>
         <Link href="/radio" className="rounded-control border border-line bg-surface p-3" data-testid="radio-link"><strong>{t("home.radio")}</strong><span className="block text-sm text-muted">{t("home.radio.help")}</span></Link>
         <Link href="/atlas" className="rounded-control border border-line bg-surface p-3"><strong>{t("atlas.title")}</strong><span className="block text-sm text-muted">{t("home.atlas.help")}</span></Link>
