@@ -1551,5 +1551,8 @@
   "kids.admin.edit.warn": "Ao salvar, as aprovações são zeradas: duas pessoas precisam ler o texto novo.",
   "kids.admin.field.title": "Título",
   "kids.admin.field.text": "Texto (separe as cenas com uma linha em branco)",
-  "kids.admin.field.prayer": "Oração"
+  "kids.admin.field.prayer": "Oração",
+  "kids.account.code": "Código desta conta (para liberar o teste do Kids antes do lançamento)",
+  "kids.draft.badge": "teste: não revisado",
+  "kids.draft.warning": "Modo teste: este texto ainda não foi revisado por um educador e pelo conselho teológico e não aparece para as famílias."
 }

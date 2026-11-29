@@ -1551,5 +1551,8 @@
   "kids.admin.edit.warn": "Al guardar se borran las aprobaciones: dos personas deben leer el texto nuevo.",
   "kids.admin.field.title": "Título",
   "kids.admin.field.text": "Texto (separa las escenas con una línea en blanco)",
-  "kids.admin.field.prayer": "Oración"
+  "kids.admin.field.prayer": "Oración",
+  "kids.account.code": "Código de esta cuenta (para habilitar la prueba de Kids antes del lanzamiento)",
+  "kids.draft.badge": "prueba: sin revisar",
+  "kids.draft.warning": "Modo de prueba: este texto aún no ha sido revisado por un educador y por el consejo teológico y no se muestra a las familias."
 }

@@ -1551,5 +1551,8 @@
   "kids.admin.edit.warn": "Saving clears the approvals: two people must read the new text.",
   "kids.admin.field.title": "Title",
   "kids.admin.field.text": "Text (separate scenes with a blank line)",
-  "kids.admin.field.prayer": "Prayer"
+  "kids.admin.field.prayer": "Prayer",
+  "kids.account.code": "This account's code (to allow Kids testing before launch)",
+  "kids.draft.badge": "test: not reviewed",
+  "kids.draft.warning": "Test mode: this text has not been reviewed by an educator and the theological council yet and is not shown to families."
 }

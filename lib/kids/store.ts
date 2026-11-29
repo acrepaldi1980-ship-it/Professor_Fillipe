@@ -6,6 +6,10 @@ const url = () => process.env.KIDS_DATABASE_URL ?? "";
 export const kidsConfigured = () => !!url();
 /** The Kids area is OFF until the owner turns it on after the legal review (docs/KIDS_COMPLIANCE.md, section 4). */
 export const kidsEnabled = () => process.env.KIDS_ENABLED === "on" && kidsConfigured();
+/** Accounts that may use Kids while it is still off for everybody (the owner's, to build and test before the legal review): KIDS_TEST_USERS = comma-separated account ids. */
+const testers = () => (process.env.KIDS_TEST_USERS ?? "").split(",").map((x) => x.trim()).filter(Boolean);
+export const isKidsTester = (userId: string) => kidsConfigured() && testers().includes(userId);
+export const kidsAllowed = (userId: string) => kidsEnabled() || isKidsTester(userId);
 const q = <T = Record<string, unknown>>(sql: string, params: unknown[] = []) => refQuery<T>(sql, params, url());
 
 export interface Guardian { user_id: string; pin_hash: string; pin_salt: string; failed: number; locked_until: string | null; consent_at: string; consent_version: string; daily_limit_min: number; tz: string }
@@ -26,9 +30,10 @@ export const deleteProfile = (guardianId: string, id: string) => q(`delete from 
 export const deleteGuardian = (userId: string) => q(`delete from kids_guardians where user_id = $1`, [userId]);
 
 const COLS = `id, kind, band, lang, slug, title, body, bedtime, status, educator_by, theology_by, published_at`;
-export const publishedList = (band: Band, lang: string) => q<Pick<KidsContentRow, "id" | "kind" | "title" | "bedtime"> & { has_audio: boolean }>(
-  `select c.id, c.kind, c.title, c.bedtime, exists (select 1 from kids_audio a where a.content_id = c.id) as has_audio from kids_content c where c.status = 'published' and c.band = $1 and c.lang = $2 order by c.kind, c.title`, [band, lang]);
-export const publishedOne = async (id: string, band: Band) => (await q<KidsContentRow>(`select ${COLS} from kids_content where id = $1 and status = 'published' and band = $2`, [id, band]))[0] ?? null;
+/** `tester`: the owner's test accounts also see unreviewed drafts (marked as such on screen) so the whole experience can be checked before the human reviews; everybody else sees only published content. */
+export const publishedList = (band: Band, lang: string, tester = false) => q<Pick<KidsContentRow, "id" | "kind" | "title" | "bedtime" | "status"> & { has_audio: boolean }>(
+  `select c.id, c.kind, c.title, c.bedtime, c.status, exists (select 1 from kids_audio a where a.content_id = c.id) as has_audio from kids_content c where (c.status = 'published' or $3::boolean) and c.band = $1 and c.lang = $2 order by c.kind, c.title`, [band, lang, tester]);
+export const publishedOne = async (id: string, band: Band, tester = false) => (await q<KidsContentRow>(`select ${COLS} from kids_content where id = $1 and (status = 'published' or $3::boolean) and band = $2`, [id, band, tester]))[0] ?? null;
 export const audioOf = async (id: string) => { const r = (await q<{ mp3: string }>(`select encode(mp3,'base64') as mp3 from kids_audio where content_id = $1`, [id]))[0]; return r ? Buffer.from(r.mp3, "base64") : null; };
 
 // admin

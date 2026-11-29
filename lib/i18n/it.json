@@ -1551,5 +1551,8 @@
   "kids.admin.edit.warn": "Salvando si azzerano le approvazioni: due persone devono leggere il nuovo testo.",
   "kids.admin.field.title": "Titolo",
   "kids.admin.field.text": "Testo (separa le scene con una riga vuota)",
-  "kids.admin.field.prayer": "Preghiera"
+  "kids.admin.field.prayer": "Preghiera",
+  "kids.account.code": "Codice di questo account (per abilitare il test di Kids prima del lancio)",
+  "kids.draft.badge": "test: non rivisto",
+  "kids.draft.warning": "Modalità test: questo testo non è ancora stato rivisto da un educatore e dal consiglio teologico e non viene mostrato alle famiglie."
 }

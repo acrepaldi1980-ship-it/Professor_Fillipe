@@ -4,6 +4,7 @@
 import Link from "next/link";
 import { useCallback, useEffect, useState } from "react";
 import { ApiError, getKids, kidsAddProfile, kidsEraseAll, kidsRemoveProfile, kidsReport, kidsSetLimit, kidsSetup, type KidsProfile } from "@/lib/api-client";
+import { currentSession } from "@/lib/auth/client";
 import { t } from "@/lib/i18n";
 import { formatRefPt } from "@/lib/knowledge/refs-parser";
 
@@ -21,6 +22,8 @@ export default function KidsGuardianPage() {
   const [limit, setLimit] = useState(30);
   const [report, setReport] = useState<Report | null>(null);
   const [msg, setMsg] = useState<string | null>(null);
+  const [me, setMe] = useState<string | null>(null);
+  useEffect(() => { void currentSession().then((s) => setMe(s?.user.id ?? null)).catch(() => undefined); }, []);
 
   const load = useCallback(async () => {
     try { const r = await getKids(); setSt(r); setLimit(r.guardian?.daily_limit_min ?? 30); setGate(null); }
@@ -29,7 +32,7 @@ export default function KidsGuardianPage() {
   useEffect(() => { void load(); }, [load]);
   const fail = (e: unknown) => setMsg(e instanceof ApiError ? (e.status === 429 ? t("kids.pin.locked") : e.status === 403 ? t("kids.pin.wrong") : e.status === 409 ? t("kids.profile.limit") : e.status === 422 ? t("kids.pin.weak") : t("kids.error")) : t("kids.error"));
 
-  if (gate === "off") return <main className="mx-auto max-w-xl p-5"><h1 className="text-3xl">{t("kids.title")}</h1><p className="mt-3" data-testid="kids-soon">{t("kids.soon")}</p></main>;
+  if (gate === "off") return <main className="mx-auto max-w-xl p-5"><h1 className="text-3xl">{t("kids.title")}</h1><p className="mt-3" data-testid="kids-soon">{t("kids.soon")}</p>{me && <p className="mt-6 break-all text-xs text-muted">{t("kids.account.code")}: <code>{me}</code></p>}</main>;
   if (gate === "plan") return <main className="mx-auto max-w-xl p-5"><h1 className="text-3xl">{t("kids.title")}</h1><p className="mt-3">{t("kids.plan")}</p><Link href="/planos" className="mt-3 inline-block underline">{t("kids.plan.see")}</Link></main>;
   if (!st) return <main className="p-5"><p className="text-muted">{t("common.loading")}</p></main>;
 

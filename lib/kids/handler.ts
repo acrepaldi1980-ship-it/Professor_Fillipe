@@ -14,13 +14,16 @@ import * as store from "./store";
 
 export const CONSENT_VERSION = "2026-11-29.1";
 const MAX_PROFILES = 4;
-const on = () => { if (!store.kidsEnabled()) throw new HttpError(404, "not_found"); };
+/** Child and guardian calls need the area to be on for this account (everybody, or a tester); the production line for admins only needs the database. */
+const on = (userId?: string) => { if (userId ? !store.kidsAllowed(userId) : !store.kidsEnabled()) throw new HttpError(404, "not_found"); };
+const dbOn = () => { if (!store.kidsConfigured()) throw new HttpError(404, "not_found"); };
 const dayIn = (tz: string, d = new Date()) => { try { return new Intl.DateTimeFormat("en-CA", { timeZone: tz, year: "numeric", month: "2-digit", day: "2-digit" }).format(d); } catch { return d.toISOString().slice(0, 10); } };
 
 async function guardianAuth(req: Request) {
-  on();
   const ctx = await requireUser(req);
-  await requireFeature(ctx.db, ctx.user.id, "kids");
+  on(ctx.user.id);
+  // testers do not need the Family plan; everybody else does
+  if (!store.isKidsTester(ctx.user.id)) await requireFeature(ctx.db, ctx.user.id, "kids");
   return ctx;
 }
 /** Checks the guardian's PIN with the lock rules; counts wrong tries. */
@@ -38,8 +41,8 @@ async function pinOk(userId: string, pin: unknown): Promise<store.Guardian> {
 }
 /** The child's session: the adult's login AND a signed Kids token of that adult. */
 async function kidAuth(req: Request) {
-  on();
   const ctx = await requireUser(req);
+  on(ctx.user.id);
   const t = readKidToken(req.headers.get("x-kids-token") ?? "");
   if (!t || t.guardianId !== ctx.user.id) throw new HttpError(401, "kids_locked");
   const profile = await store.getProfile(t.profileId);
@@ -57,27 +60,31 @@ const publicProfile = (p: store.Profile) => ({ id: p.id, nickname: p.nickname, a
 
 export async function kidsGet(req: Request, rest: string[]) {
   try {
-    if (rest[0] === "status") return Response.json({ enabled: store.kidsEnabled() });
+    if (rest[0] === "status") {
+      // "enabled" is true for everybody once Kids is on, and already for the testers before that
+      const u = await requireUser(req).then((c) => c.user.id).catch(() => null);
+      return Response.json({ enabled: u ? store.kidsAllowed(u) : store.kidsEnabled() });
+    }
     if (rest[0] === "home") {
       const k = await kidAuth(req);
       const lang = toLang(new URL(req.url).searchParams.get("lang"));
-      const [list, left] = await Promise.all([store.publishedList(k.profile.age_band, lang), timeLeft(k.guardian, k.user.id)]);
+      const [list, left] = await Promise.all([store.publishedList(k.profile.age_band, lang, store.isKidsTester(k.user.id)), timeLeft(k.guardian, k.user.id)]);
       return Response.json({ profile: publicProfile(k.profile), minutes_left: Math.round(left), stories: list.filter((c) => c.kind === "story" && !c.bedtime), lessons: list.filter((c) => c.kind === "lesson"), bedtime: list.filter((c) => c.bedtime) });
     }
     if (rest[0] === "content" && rest[1]) {
       const k = await kidAuth(req);
-      const c = await store.publishedOne(rest[1], k.profile.age_band);
+      const c = await store.publishedOne(rest[1], k.profile.age_band, store.isKidsTester(k.user.id));
       if (!c) throw new HttpError(404, "not_found");
-      return Response.json({ id: c.id, kind: c.kind, title: c.title, bedtime: c.bedtime, body: { ...c.body, dinner_question: undefined, adaptation_note: undefined } });
+      return Response.json({ id: c.id, kind: c.kind, title: c.title, bedtime: c.bedtime, review_status: c.status, body: { ...c.body, dinner_question: undefined, adaptation_note: undefined } });
     }
     if (rest[0] === "audio" && rest[1]) {
       const k = await kidAuth(req);
-      if (!(await store.publishedOne(rest[1], k.profile.age_band))) throw new HttpError(404, "not_found");
+      if (!(await store.publishedOne(rest[1], k.profile.age_band, store.isKidsTester(k.user.id)))) throw new HttpError(404, "not_found");
       const a = await store.audioOf(rest[1]);
       if (!a) throw new HttpError(404, "no_audio");
       return new Response(new Uint8Array(a), { headers: { "Content-Type": "audio/mpeg", "Content-Length": String(a.length), "Cache-Control": "private, max-age=86400" } });
     }
-    if (rest[0] === "admin") { await requireReviewer(req); on(); return Response.json({ items: (await store.adminList(new URL(req.url).searchParams.get("status") ?? undefined)).map((c) => ({ ...c, issues: safetyIssues(c.band, c.title, c.body) })) }); }
+    if (rest[0] === "admin") { await requireReviewer(req); dbOn(); return Response.json({ items: (await store.adminList(new URL(req.url).searchParams.get("status") ?? undefined)).map((c) => ({ ...c, issues: safetyIssues(c.band, c.title, c.body) })) }); }
     const { user } = await guardianAuth(req);
     if (rest[0] === "report" && rest[1]) {
       const p = await store.getProfile(rest[1]);
@@ -147,7 +154,7 @@ export async function kidsDelete(req: Request, rest: string[]) {
 
 export async function kidsPut(req: Request, rest: string[]) {
   try {
-    on();
+    dbOn();
     if (rest[0] === "admin" && rest[1] === "content" && rest[2]) {
       await requireAdmin(req);
       const b = z.object({ title: z.string().min(3).max(90), body: KidsBody }).parse(await req.json());
@@ -160,7 +167,7 @@ export async function kidsPut(req: Request, rest: string[]) {
 
 /** Admin and reviewers: the production line. Two different humans must approve; the second approval makes it "reviewed"; only then can it be published. */
 async function adminPost(req: Request, rest: string[]) {
-  on();
+  dbOn();
   if (rest[0] === "generate") {
     await requireAdmin(req);
     const b = z.object({ band: z.enum(BANDS), kind: z.enum(["story", "lesson"]), topic: z.string().min(3).max(80), ref: z.string().max(40), lang: z.string().optional(), bedtime: z.boolean().optional() }).parse(await req.json());

@@ -3,6 +3,7 @@ import { hashPin } from "../../lib/kids/pin";
 
 process.env.KIDS_TOKEN_SECRET = "t"; process.env.KIDS_ENABLED = "on"; process.env.KIDS_DATABASE_URL = "postgres://x";
 const h = hashPin("4821");
+const testerFlag = { on: false };
 const db = {
   guardian: { user_id: "g1", pin_hash: h.hash, pin_salt: h.salt, failed: 0, locked_until: null as string | null, consent_at: "x", consent_version: "v", daily_limit_min: 30, tz: "America/Sao_Paulo" },
   profiles: [{ id: "11111111-1111-4111-8111-111111111111", guardian_id: "g1", nickname: "Lu", age_band: "3-5", created_at: "" }, { id: "22222222-2222-4222-8222-222222222222", guardian_id: "other", nickname: "X", age_band: "9-11", created_at: "" }],
@@ -16,14 +17,14 @@ db.content.set("c2", { id: "c2", kind: "story", band: "9-11", lang: "pt-BR", slu
 db.content.set("33333333-3333-4333-8333-333333333333", { id: "33333333-3333-4333-8333-333333333333", kind: "story", band: "3-5", lang: "pt-BR", slug: "s3", title: "Rascunho", body, bedtime: false, status: "draft", educator_by: null, theology_by: null, published_at: null });
 
 vi.mock("../../lib/kids/store", () => ({
-  kidsEnabled: () => true, kidsConfigured: () => true,
+  kidsEnabled: () => true, kidsConfigured: () => true, kidsAllowed: () => true, isKidsTester: () => testerFlag.on,
   getGuardian: async (u: string) => (u === "g1" ? db.guardian : null),
   setPinState: async (_u: string, f: number, l: Date | null) => { db.guardian.failed = f; db.guardian.locked_until = l ? l.toISOString() : null; db.states.push([f, l]); },
   listProfiles: async (g: string) => db.profiles.filter((p) => p.guardian_id === g),
   getProfile: async (id: string) => db.profiles.find((p) => p.id === id) ?? null,
   minutesToday: async () => db.used,
-  publishedOne: async (id: string, band: string) => { const c = db.content.get(id); return c && c.status === "published" && c.band === band ? c : null; },
-  publishedList: async (band: string) => [...db.content.values()].filter((c) => c.status === "published" && c.band === band),
+  publishedOne: async (id: string, band: string, tester = false) => { const c = db.content.get(id); return c && (c.status === "published" || tester) && c.band === band ? c : null; },
+  publishedList: async (band: string, _l: string, tester = false) => [...db.content.values()].filter((c) => (c.status === "published" || tester) && c.band === band),
   logActivity: async () => undefined, learnVerse: async () => undefined, pruneActivity: async () => undefined,
   adminOne: async (id: string) => db.content.get(id) ?? null,
   approve: async (id: string, role: string, user: string) => { const c = db.content.get(id)!; c[role === "educator" ? "educator_by" : "theology_by"] = user; },
@@ -78,6 +79,22 @@ describe("Kids content for the child", () => {
     const t = await unlock();
     db.used = 31;
     expect((await (await get(["home"], { "x-kids-token": t })).json()).minutes_left).toBe(0);
+  });
+});
+
+describe("Kids test accounts", () => {
+  it("a tester also sees the unreviewed drafts, everybody else does not", async () => {
+    const t = await unlock();
+    const draft = "33333333-3333-4333-8333-333333333333";
+    db.content.get(draft)!.status = "draft";
+    testerFlag.on = false;
+    expect((await get(["content", draft], { "x-kids-token": t })).status).toBe(404);
+    testerFlag.on = true;
+    const c = await (await get(["content", draft], { "x-kids-token": t })).json();
+    expect(c.review_status).toBe("draft");
+    const home = await (await get(["home"], { "x-kids-token": t })).json();
+    expect(home.stories.some((s: { id: string }) => s.id === draft)).toBe(true);
+    testerFlag.on = false;
   });
 });
 

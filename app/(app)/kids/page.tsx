@@ -16,7 +16,7 @@ export default function KidsPage() {
   const [sess, setSess] = useState<KidsSession | null | undefined>(undefined);
   const [profiles, setProfiles] = useState<KidsProfile[] | null>(null);
   const [home, setHome] = useState<Home | null>(null);
-  const [item, setItem] = useState<{ id: string; title: string; bedtime: boolean; body: KidsBody; audio: boolean } | null>(null);
+  const [item, setItem] = useState<{ id: string; title: string; bedtime: boolean; body: KidsBody; audio: boolean; review?: string } | null>(null);
   const [pinFor, setPinFor] = useState<"unlock" | "exit" | null>(null);
   const [pick, setPick] = useState<string | null>(null);
   const [pin, setPin] = useState("");
@@ -37,7 +37,7 @@ export default function KidsPage() {
   }
   async function open(it: KidsItem) {
     if (!sess) return;
-    try { const c = await kidsContent(sess.token, it.id); setItem({ id: c.id, title: c.title, bedtime: c.bedtime, body: c.body, audio: it.has_audio }); } catch { setMsg(t("kids.error")); }
+    try { const c = await kidsContent(sess.token, it.id); setItem({ id: c.id, title: c.title, bedtime: c.bedtime, body: c.body, audio: it.has_audio, review: c.review_status }); } catch { setMsg(t("kids.error")); }
   }
 
   if (sess === undefined) return <main className="grid min-h-dvh place-items-center"><p className="text-muted">{t("common.loading")}</p></main>;
@@ -85,7 +85,7 @@ function Section({ title, list, onOpen, emoji }: { title: string; list: KidsItem
   if (!list.length) return null;
   return (
     <section className="flex flex-col gap-2"><h2 className="text-xl">{emoji} {title}</h2>
-      {list.map((i) => <button key={i.id} type="button" className={big} onClick={() => onOpen(i)}>{i.title}</button>)}
+      {list.map((i) => <button key={i.id} type="button" className={big} onClick={() => onOpen(i)}>{i.title}{i.status && i.status !== "published" && <span className="ml-2 rounded bg-amber-200 px-2 py-0.5 text-xs font-normal text-black" data-testid="kids-draft-badge">{t("kids.draft.badge")}</span>}</button>)}
     </section>
   );
 }
@@ -102,7 +102,7 @@ function PinBox({ pin, setPin, onOk, label, msg }: { pin: string; setPin(v: stri
 }
 
 /** One scene at a time, big text, optional narration made beforehand; then a choice, the verse to memorize and the activity for home. */
-function Reader({ it, token, onClose }: { it: { id: string; title: string; bedtime: boolean; body: KidsBody; audio: boolean }; token: string; onClose(): void }) {
+function Reader({ it, token, onClose }: { it: { id: string; title: string; bedtime: boolean; body: KidsBody; audio: boolean; review?: string }; token: string; onClose(): void }) {
   const [i, setI] = useState(0);
   const [phase, setPhase] = useState<"read" | "choice" | "verse" | "activity" | "sleep">("read");
   const [reply, setReply] = useState<string | null>(null);
@@ -133,6 +133,7 @@ function Reader({ it, token, onClose }: { it: { id: string; title: string; bedti
   return (
     <section className={`flex flex-col gap-4 rounded-2xl border-2 p-4 ${it.bedtime ? "border-amber-900 bg-zinc-950" : "border-line bg-surface"}`} aria-label={it.title}>
       <h2 className="text-2xl">{it.title}</h2>
+      {it.review && it.review !== "published" && <p className="rounded bg-amber-200 p-2 text-sm text-black" role="note">{t("kids.draft.warning")}</p>}
       {audioUrl && <audio src={audioUrl} controls className="w-full" data-testid="kids-audio" onEnded={() => { if (phase === "read") setPhase(b.choices.length ? "choice" : "verse"); }} />}
       {phase === "read" && <>
         <p className="text-2xl leading-relaxed" data-testid="kids-text">{b.paragraphs[i]}</p>
