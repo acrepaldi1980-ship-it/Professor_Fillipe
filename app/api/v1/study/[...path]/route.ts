@@ -21,6 +21,7 @@ import { referralClaim, referralGet } from "@/lib/engagement/referral";
 import { notificationsGet, notificationsPut, notificationsSubscribe, notifyTick } from "@/lib/notify/handler";
 import { analyze, listOrGet, remove } from "@/lib/rehearsal/handler";
 import { atlasGet } from "@/lib/atlas/handler";
+import { radioDelete, radioGet, radioPost, radioPut } from "@/lib/radio/handler";
 import { theologyGet, theologyProgressPost, theologyQuizPost, theologyTranslatePost } from "@/lib/theology/handler";
 
 export const runtime = "nodejs";
@@ -40,6 +41,7 @@ export async function GET(req: Request, ctx: Ctx) {
   if (kind === "historians") { const p = (await ctx.params).path; return historiansGet(req, p[1], p[2]); }
   if (kind === "josephus") { const p = (await ctx.params).path; return josephusGet(req, p[1], p[2], p[3]); }
   if (kind === "atlas") return atlasGet(arg);
+  if (kind === "radio") return radioGet(req, (await ctx.params).path.slice(1));
   if (kind === "theology") return theologyGet(req, (await ctx.params).path.slice(1));
   if (kind === "streak" && !arg) return streakGet(req);
   if (kind === "referral" && !arg) return referralGet(req);
@@ -56,6 +58,7 @@ export async function POST(req: Request, ctx: Ctx) {
   if (p[0] === "environments" && !p[1]) return envPost(req);
   if (p[0] === "notifications" && p[1] === "subscribe") return notificationsSubscribe(req);
   if (p[0] === "notify-tick" && !p[1]) return notifyTick(req);
+  if (p[0] === "radio") return radioPost(req, p.slice(1));
   if (p[0] === "theology" && p[1] === "progress") return theologyProgressPost(req);
   if (p[0] === "theology" && p[1] === "translate") return theologyTranslatePost(req);
   if (p[0] === "theology" && p[1] === "quiz") return theologyQuizPost(req);
@@ -67,6 +70,7 @@ export async function POST(req: Request, ctx: Ctx) {
 export async function PUT(req: Request, ctx: Ctx) {
   const p = (await ctx.params).path;
   if (p[0] === "notifications" && !p[1]) return notificationsPut(req);
+  if (p[0] === "radio" && !p[1]) return radioPut(req);
   return notFound();
 }
 
@@ -74,5 +78,6 @@ export async function DELETE(req: Request, ctx: Ctx) {
   const p = (await ctx.params).path;
   if (p[0] === "rehearsals" && !p[1]) return remove(req);
   if (p[0] === "environments" && !p[1]) return envDelete(req);
+  if (p[0] === "radio") return radioDelete(req, p.slice(1));
   return notFound();
 }

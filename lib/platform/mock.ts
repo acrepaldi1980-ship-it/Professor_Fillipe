@@ -22,6 +22,7 @@ export function createMockPlatform(overrides: Partial<Platform> = {}): Platform 
     purchases: { openCheckout: async (url) => void calls.push(`purchases.openCheckout:${url}`) },
     haptics: { impact: () => void calls.push("haptics.impact") },
     statusBar: { setStyle: () => void calls.push("statusBar.setStyle") },
+    mediaSession: { isSupported: () => true, setMetadata: () => void calls.push("media.metadata"), setHandler: () => {}, setPlaybackState: () => {}, setPosition: () => {} },
     ...overrides,
   };
   return Object.assign(p, { calls });

@@ -102,6 +102,7 @@ export default function HomePage() {
       <section aria-label={t("home.explore")} className="grid grid-cols-2 gap-2">
         <Link href="/personagens" className="col-span-2 rounded-control border border-line bg-surface p-3"><strong>{t("char.title")}</strong><span className="block text-sm text-muted">{t("char.help")}</span></Link>
         <Link href="/historiadores" className="col-span-2 rounded-control border border-line bg-surface p-3"><strong>{t("hist.title")}</strong><span className="block text-sm text-muted">{t("hist.help")}</span></Link>
+        <Link href="/radio" className="rounded-control border border-line bg-surface p-3" data-testid="radio-link"><strong>{t("home.radio")}</strong><span className="block text-sm text-muted">{t("home.radio.help")}</span></Link>
         <Link href="/atlas" className="rounded-control border border-line bg-surface p-3"><strong>{t("atlas.title")}</strong><span className="block text-sm text-muted">{t("home.atlas.help")}</span></Link>
         <Link href="/curiosidades" className="rounded-control border border-line bg-surface p-3"><strong>{t("cur.title")}</strong><span className="block text-sm text-muted">{t("home.cur.help")}</span></Link>
         {HAS_ARCH && <Link href="/arqueologia" className="rounded-control border border-line bg-surface p-3"><strong>{t("arch.title")}</strong><span className="block text-sm text-muted">{t("home.arch.help")}</span></Link>}

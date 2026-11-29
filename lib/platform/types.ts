@@ -116,6 +116,16 @@ export interface Ambience {
   stop(): void;
 }
 
+/** Lock-screen and headset controls of a long audio (the radio): title, buttons of the phone, the car and the earphones. Optional on a platform without them. */
+export type MediaAction = "play" | "pause" | "seekbackward" | "seekforward" | "previoustrack" | "nexttrack" | "seekto" | "stop";
+export interface MediaSessionControl {
+  isSupported(): boolean;
+  setMetadata(m: { title: string; artist: string; album?: string; artwork?: { src: string; sizes: string; type: string }[] }): void;
+  setHandler(action: MediaAction, cb: ((d: { seekOffset?: number; seekTime?: number }) => void) | null): void;
+  setPlaybackState(state: "playing" | "paused" | "none"): void;
+  setPosition(p: { duration: number; position: number; playbackRate: number }): void;
+}
+
 export interface Platform {
   name: PlatformName;
   microphone: Microphone;
@@ -130,4 +140,5 @@ export interface Platform {
   purchases: Purchases;
   haptics: Haptics;
   statusBar: StatusBar;
+  mediaSession: MediaSessionControl;
 }

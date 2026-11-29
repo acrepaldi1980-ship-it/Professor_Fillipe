@@ -622,3 +622,22 @@ export const getTheologyQuiz = (topicId: string, level: "beginner" | "intermedia
 export interface AtlasPlaceInfo { id: string; en: string; pt: string | null; t: string; lon: number; lat: number; d: string; r: string[]; n: number }
 export const getAtlasNote = (id: string) => apiJson<{ id: string; note: string | null; noteLang: string; noteCredit: string | null }>(`/study/atlas/${encodeURIComponent(id)}`);
 export const getAtlas = () => apiJson<{ places: AtlasPlaceInfo[]; credits: string }>("/study/atlas");
+
+// Rádio do Filipe (Prompt 4.4)
+export interface RadioPrefs { enabled: boolean; minutes: 5 | 10 | 15; music: boolean; tz: string; lang: string; version_id: string | null; voice_commands: boolean; name: string | null }
+export interface RadioChapter { kind: string; title: string; start_s: number }
+export interface RadioEpisodeMeta { id: string; day: string; minutes: number; status: "queued" | "scripting" | "voicing" | "ready" | "failed"; title: string | null; chapters: RadioChapter[] | null; duration_s: number | null; bytes: number | null; error?: string | null }
+export interface RadioPiece { idx: number; kind: string; ref: string | null; text: string; start_s: number | null }
+export const getRadio = () => apiJson<{ prefs: RadioPrefs | null; today: RadioEpisodeMeta | null; episodes: RadioEpisodeMeta[] }>("/study/radio");
+export const putRadio = (p: Partial<RadioPrefs>) => apiJson<{ prefs: RadioPrefs }>("/study/radio", { method: "PUT", body: JSON.stringify(p) });
+export const generateRadio = () => apiJson<{ status: RadioEpisodeMeta["status"]; error: string | null; progress: { done: number | null; total: number | null }; episodeId: string | null }>("/study/radio/generate", { method: "POST", body: "{}" });
+export const getRadioEpisode = (id: string) => apiJson<RadioEpisodeMeta & { pieces: RadioPiece[] }>(`/study/radio/episode/${encodeURIComponent(id)}`);
+/** The MP3 as a blob (the audio route needs the login header, which an <audio src> cannot send; a blob also plays with the screen locked and is kept by the service worker for offline use). */
+export async function fetchRadioAudio(id: string): Promise<Blob> {
+  const res = await apiFetch(`/study/radio/audio/${encodeURIComponent(id)}`);
+  if (!res.ok) throw new Error(`api_error_${res.status}`);
+  return res.blob();
+}
+export const explainRadio = (episodeId: string, piece: number) => apiJson<{ text: string }>("/study/radio/explain", { method: "POST", body: JSON.stringify({ episodeId, piece }) });
+export const createRadioFeed = (rotate = false) => apiJson<{ url: string }>("/study/radio/feed", { method: "POST", body: JSON.stringify({ rotate }) });
+export const revokeRadioFeed = () => apiJson<{ ok: boolean }>("/study/radio/feed", { method: "DELETE" });

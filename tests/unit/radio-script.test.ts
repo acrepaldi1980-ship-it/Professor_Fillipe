@@ -14,7 +14,7 @@ describe("radio script", () => {
   });
   it("budgets the words of each length, Sunday short, and drops the review when there is none", () => {
     const w = (m: 5 | 10 | 15) => Object.values(wordBudget(m, "weekday", true, false)).reduce((a, b) => a + b, 0);
-    expect(w(10)).toBeGreaterThan(1300); expect(w(10)).toBeLessThan(1500);
+    expect(w(10)).toBeGreaterThan(1900); expect(w(10)).toBeLessThan(2200);
     expect(w(5)).toBeLessThan(w(10)); expect(w(15)).toBeGreaterThan(w(10));
     const sun = Object.values(wordBudget(15, "sunday", true, false)).reduce((a, b) => a + b, 0);
     expect(sun).toBeLessThan(w(5) + 100);
@@ -33,7 +33,7 @@ describe("radio script", () => {
     expect(pieces.length).toBeGreaterThan(3);
     for (const p of pieces) { expect(p.length).toBeLessThanOrEqual(240); expect(p).toMatch(/[.!?]$/); }
     expect(pieces.join(" ")).toBe(text);
-    expect(secondsFor("palavra ".repeat(140))).toBeCloseTo(60, 0);
+    expect(secondsFor("palavra ".repeat(205))).toBeCloseTo(60, 0);
   });
   it("estimates the cost of a 10-minute episode in the order of cents", () => {
     const free = estimateEpisode(10);

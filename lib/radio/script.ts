@@ -6,8 +6,8 @@ export type SegmentKind = "opening" | "reading" | "explanation" | "review" | "pr
 export interface ScriptSegment { id: string; kind: SegmentKind; text: string; ref?: string }
 export interface Chapter { kind: SegmentKind; title: string; start_s: number }
 
-/** Spoken pace of the narrator, in words per minute (slower than conversation; measured on the Kokoro voice at speed 0.98). */
-export const WORDS_PER_MINUTE = 140;
+/** Spoken pace of the narrator, in words per minute. MEASURED on the Kokoro voice at speed 0.98: 1,114 words became 315 s (212 wpm); 205 leaves room for the pauses. */
+export const WORDS_PER_MINUTE = 205;
 export const EPISODE_MINUTES = [5, 10, 15] as const;
 export type EpisodeMinutes = (typeof EPISODE_MINUTES)[number];
 

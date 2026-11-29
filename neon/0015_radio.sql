@@ -9,6 +9,8 @@ create table if not exists radio_prefs (
   lang text not null default 'pt-BR',
   version_id text,
   voice_commands boolean not null default true,
+  name text,
+  path_id text,
   updated_at timestamptz not null default now()
 );
 create table if not exists radio_episodes (

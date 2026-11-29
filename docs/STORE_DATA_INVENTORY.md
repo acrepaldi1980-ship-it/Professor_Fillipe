@@ -107,3 +107,7 @@ Atualizar a cada módulo novo (regra de portabilidade f). Situação: **protóti
 ## Selo "Conferido no texto" (4.1)
 - Tabela `verification_log` (Neon, partição 2, papel `cache_rw`): modo, idioma, versão, resultado e similaridade de cada citação conferida. **Sem texto de pergunta, de resposta nem identificação do aluno.** Uso: painel de taxas semanais.
 - Nenhum recurso do aparelho novo; a tela só lê o campo `check` da resposta.
+## Rádio do Filipe (4.4)
+- Dados no Neon (partição 3, papel `radio_rw`): `radio_prefs` (duração, fuso, idioma, versão, primeiro nome usado na abertura), `radio_episodes` (roteiro, capítulos, custo medido), `radio_segments` (áudio MP3 do episódio, apagado após 7 dias), `radio_feeds` (token secreto e revogável do feed RSS). A chave é o identificador da conta; **não** há texto de perguntas nem dados da criança. "Salvar isto" grava uma nota no caderno do aluno (Supabase, com RLS).
+- Recursos do aparelho novos, todos por `lib/platform`: **Media Session** (tela bloqueada, fone, carro; interface `mediaSession`), microfone (comando de voz por toque), armazenamento local (posição de retomada). O áudio para uso offline fica no cache do service worker (apagado ao sair da conta).
+- Feed RSS privado: o link contém um segredo; quem tiver o link ouve os episódios. Pode ser trocado ou desligado. O feed pede `noindex` e `itunes:block`.

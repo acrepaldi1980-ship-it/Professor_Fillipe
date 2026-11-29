@@ -1,4 +1,5 @@
 import type { Platform } from "../types";
+import { WebMediaSession } from "./media-session";
 import { WebAudioPlayer } from "./audio-player";
 import { WebMicrophone } from "./microphone";
 import { WebAmbience } from "./ambience";
@@ -20,5 +21,6 @@ export function createWebPlatform(): Platform {
     purchases: new WebPurchases(),
     haptics: new WebHaptics(),
     statusBar: new WebStatusBar(),
+    mediaSession: new WebMediaSession(),
   };
 }

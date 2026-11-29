@@ -5,7 +5,7 @@
 // Private data is dropped when the student signs out (message "clear"). Nothing else under /api is cached.
 const SHELL = "pf-shell-v3"; // v3: pages are fetched from the network first, so a new deploy never meets an old cached page
 const DATA = "pf-data-v3"; // v3: the Bible text is served from the saved copy first
-const DATA_PATHS = [/^\/api\/v1\/me$/, /^\/api\/v1\/preferences$/, /^\/api\/v1\/bible\//, /^\/api\/v1\/notebook(\?|$)/, /^\/api\/v1\/review\/due/, /^\/api\/v1\/visuals\//, /^\/api\/v1\/sessions\?/];
+const DATA_PATHS = [/^\/api\/v1\/study\/radio(\/audio\/|\/episode\/|$)/, /^\/api\/v1\/me$/, /^\/api\/v1\/preferences$/, /^\/api\/v1\/bible\//, /^\/api\/v1\/notebook(\?|$)/, /^\/api\/v1\/review\/due/, /^\/api\/v1\/visuals\//, /^\/api\/v1\/sessions\?/];
 
 self.addEventListener("install", () => self.skipWaiting());
 self.addEventListener("activate", (e) => e.waitUntil((async () => {
