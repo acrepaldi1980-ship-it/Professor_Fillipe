@@ -1597,5 +1597,12 @@
   "cur.cat.idiomas": "Languages",
   "cur.cat.textos": "Texts and manuscripts",
   "cur.cat.natureza": "Nature",
-  "cur.cat.numeros": "Numbers"
+  "cur.cat.numeros": "Numbers",
+  "kids.game.memory": "Memory game: find the pairs!",
+  "kids.game.card": "Face-down card",
+  "kids.game.won": "Well done! You found all the pairs!",
+  "kids.game.tries": "Tries: {n}",
+  "kids.game.skip": "Skip the game",
+  "kids.game.order": "What happened first? Touch the pictures in the order of the story!",
+  "kids.game.order.help": "Touch the scene that came first."
 }

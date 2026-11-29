@@ -1597,5 +1597,12 @@
   "cur.cat.idiomas": "Idiomas",
   "cur.cat.textos": "Textos y manuscritos",
   "cur.cat.natureza": "Naturaleza",
-  "cur.cat.numeros": "Números"
+  "cur.cat.numeros": "Números",
+  "kids.game.memory": "Juego de memoria: ¡encuentra las parejas!",
+  "kids.game.card": "Carta boca abajo",
+  "kids.game.won": "¡Muy bien! ¡Encontraste todas las parejas!",
+  "kids.game.tries": "Intentos: {n}",
+  "kids.game.skip": "Saltar el juego",
+  "kids.game.order": "¿Qué pasó primero? ¡Toca las figuras en el orden de la historia!",
+  "kids.game.order.help": "Toca primero la escena que ocurrió antes."
 }

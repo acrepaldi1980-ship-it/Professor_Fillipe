@@ -4,6 +4,7 @@
 // a choice, a verse to play like a xylophone, a sticker for the album and a celebration. Bedtime stories are dark, slow, with a lullaby, and the screen goes out by itself.
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Art } from "@/components/kids/art";
+import { MemoryGame, memoryPieces, OrderGame } from "@/components/kids/Games";
 import { friendsOf, Scene } from "@/components/kids/Scene";
 import { getBibleVerses, kidsAudio, kidsProgress, type KidsBody } from "@/lib/api-client";
 import { LANG_INFO } from "@/lib/kids/lang";
@@ -30,7 +31,7 @@ export function StoryPlayer({ it, token, band, onClose }: { it: PlayerItem; toke
   const calm = it.bedtime;
   const scenes: SceneT[] = useMemo(() => b.paragraphs.map((p, i) => { const given = SceneSpec.safeParse(b.scenes?.[i]); return given.success ? given.data : composeScene(p, { bedtime: it.bedtime, band }); }), [b.paragraphs, b.scenes, it.bedtime, band]);
   const [i, setI] = useState(0);
-  const [phase, setPhase] = useState<"read" | "choice" | "verse" | "end" | "activity" | "sleep">("read");
+  const [phase, setPhase] = useState<"read" | "choice" | "verse" | "game" | "end" | "activity" | "sleep">("read");
   const [found, setFound] = useState<Set<number>>(new Set());
   const [reply, setReply] = useState<string | null>(null);
   const [verseText, setVerseText] = useState<string | null>(null);
@@ -143,9 +144,13 @@ export function StoryPlayer({ it, token, band, onClose }: { it: PlayerItem; toke
             <button key={k} type="button" onClick={() => { snd.note(k); setLit((s) => new Set(s).add(k)); }} className={`min-h-12 rounded-xl px-3 text-xl font-bold text-black active:scale-90 ${lit.has(k) ? "kz-wiggle bg-yellow-300" : "bg-white"}`}>{w}</button>
           ))}</p>
           <p className="text-lg">{b.central_truth}</p>
-          <button type="button" className={cta} onClick={() => void finish()}>{t("kids.next")} ▶</button>
+          <button type="button" className={cta} onClick={() => { snd.play("sparkle"); if (it.bedtime) void finish(); else setPhase("game"); }}>{t("kids.next")} ▶</button>
         </div>
       )}
+
+      {phase === "game" && (band === "9-11" || (band === "6-8" && b.paragraphs.length % 2 === 0)
+        ? <OrderGame scenes={scenes} seed={it.id} onDone={() => void finish()} />
+        : <MemoryGame pieces={memoryPieces(scenes, band === "3-5" ? 3 : 4)} seed={it.id} onDone={() => void finish()} />)}
 
       {phase === "end" && (
         <div className="flex flex-col items-center gap-3 text-center" data-testid="kids-end">

@@ -1597,5 +1597,12 @@
   "cur.cat.idiomas": "Lingue",
   "cur.cat.textos": "Testi e manoscritti",
   "cur.cat.natureza": "Natura",
-  "cur.cat.numeros": "Numeri"
+  "cur.cat.numeros": "Numeri",
+  "kids.game.memory": "Gioco della memoria: trova le coppie!",
+  "kids.game.card": "Carta coperta",
+  "kids.game.won": "Bravo! Hai trovato tutte le coppie!",
+  "kids.game.tries": "Tentativi: {n}",
+  "kids.game.skip": "Salta il gioco",
+  "kids.game.order": "Cosa è successo prima? Tocca le figure nell'ordine della storia!",
+  "kids.game.order.help": "Tocca per prima la scena che è venuta prima."
 }
