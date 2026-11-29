@@ -38,7 +38,7 @@ export default function KidsPage() {
   }, []);
   useEffect(() => { if (sess) void loadHome(sess); }, [sess, loadHome]);
   // a guardian that is not in Kids mode yet picks the child
-  useEffect(() => { if (sess === null) void getKids().then((r) => setProfiles(r.profiles)).catch(() => setProfiles([])); }, [sess]);
+  useEffect(() => { if (sess === null) void getKids().then((r) => setProfiles(r.profiles ?? [])).catch(() => setProfiles([])); }, [sess]);
 
   async function unlock() {
     if (!pick) return;

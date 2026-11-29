@@ -21,6 +21,7 @@ async function play(band, match, bedtime, o = {}) {
     window.AudioContext = class extends AC { createOscillator() { window.__snd.osc++; return super.createOscillator(); } createBufferSource() { window.__snd.buf++; return super.createBufferSource(); } };
     // a phone with ONLY a female Portuguese voice (most Android phones): the story must still be read aloud
     if (window.speechSynthesis) {
+      Object.defineProperty(SpeechSynthesisUtterance.prototype, "voice", { set() {}, get() { return null; }, configurable: true });
       window.speechSynthesis.getVoices = () => [{ name: "Maria", lang: "pt-BR", localService: true, default: true, voiceURI: "Maria" }];
       window.speechSynthesis.speak = (u) => { window.__snd.speak++; if (speechMode === "silent") return; setTimeout(() => u.onstart && u.onstart(new Event("start")), 50); setTimeout(() => u.onend && u.onend(new Event("end")), 1800); };
     }
@@ -30,6 +31,7 @@ async function play(band, match, bedtime, o = {}) {
   await p.route("**/api/v1/**", (r) => {
     const path = new URL(r.request().url()).pathname;
     if (path.endsWith("/api/v1/me")) return r.fulfill({ json: ME });
+    if (path.endsWith("/study/kids")) return r.fulfill({ json: { enabled: true, consent_version: "v", guardian: { daily_limit_min: 30, locked_until: null }, profiles: [{ id: "p1", nickname: "Lu", age_band: band }], max_profiles: 4 } });
     if (path.endsWith("/kids/home") && o.home401) return r.fulfill({ status: 401, json: { error: "kids_locked" } });
     if (path.endsWith("/kids/home")) return r.fulfill({ json: { profile: { id: "p1", nickname: "Lu", age_band: band }, minutes_left: 30, stories: list.filter((x) => x.kind === "story" && !x.bedtime), lessons: [], bedtime: list.filter((x) => x.bedtime) } });
     if (path.includes("/kids/content/")) return r.fulfill({ json: { id: d.id, kind: d.kind, title: d.title, bedtime: d.bedtime, review_status: d.status, body: d.body } });

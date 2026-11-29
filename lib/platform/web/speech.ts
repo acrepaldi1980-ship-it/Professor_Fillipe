@@ -137,7 +137,8 @@ export class WebSpeech implements Speech {
     return new Promise<void>((resolve) => {
       const u = new SpeechSynthesisUtterance(text);
       u.lang = voice?.lang ?? PREFERRED[this.lang].tag;
-      if (voice) u.voice = voice;
+      // a voice object the engine no longer knows (voices change while the page is open) must not make the whole sentence fail: the engine then picks its own voice for the language
+      if (voice) { try { u.voice = voice; } catch { /* use the language only */ } }
       // Calm, slightly lower voice: a mature teacher, not an announcer.
       u.rate = opts.rate ?? 0.93;
       u.pitch = opts.pitch ?? 0.92;
