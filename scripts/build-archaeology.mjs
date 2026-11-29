@@ -13,6 +13,8 @@ const FREE = /^(public domain|pd\b|cc0|cc[- ]by(?![- ]?n[cd])(?:[- ]sa)?\b|cc[- 
 const BAD = /\bNC\b|\bND\b|non-?commercial|no[- ]derivs|all rights reserved|fair use/i;
 const fallbackCoords = JSON.parse(readFileSync("seed/arqueologia/coords.json", "utf8")); // findspots of objects and places Wikipedia gives no point for
 const noImages = process.argv.includes("--no-images");
+// --existing-only: do not download anything; keep only the items whose image is already in public/arqueologia (the rest is listed as left out and can be finished later)
+const existingOnly = process.argv.includes("--existing-only");
 mkdirSync("public/arqueologia", { recursive: true });
 
 async function download(url0, to) {
@@ -44,7 +46,8 @@ for (const o of Object.values(raw)) {
   else if (!FREE.test(license) || BAD.test(license) || im.restrictions) why.push(`image license: ${license || "unknown"}${im.restrictions ? ` (restrictions: ${im.restrictions})` : ""}`);
   if (why.length) { skipped.push(`${o.id}: ${why.join("; ")}`); continue; }
   const file = `public/arqueologia/${o.id}.jpg`;
-  if (!noImages && !existsSync(file)) {
+  if (existingOnly && !existsSync(file)) { skipped.push(`${o.id}: image not downloaded yet`); continue; }
+  if (!noImages && !existingOnly && !existsSync(file)) {
     const ok = await download(im.thumb, file);
     if (!ok) { skipped.push(`${o.id}: image download failed`); continue; }
     await sleep(4000);
@@ -52,7 +55,7 @@ for (const o of Object.values(raw)) {
   out.push({
     id: o.id, name: o.name, period: o.period, place: o.place, lat: Number(c.lat.toFixed(4)), lng: Number(c.lon.toFixed(4)), refs: o.refs,
     wiki: o.url, text, image: `/arqueologia/${o.id}.jpg`,
-    credit: { title: im.title.replace(/^File:/, ""), author: im.author.slice(0, 160), license, page: im.page },
+    credit: { title: im.title.replace(/^File:/, ""), author: im.author.slice(0, 160), license: /^no restrictions/i.test(license) ? "Public domain (no known restrictions)" : license, page: im.page },
   });
 }
 writeFileSync("lib/archaeology/items-extra.json", JSON.stringify(out, null, 1));

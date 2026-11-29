@@ -1,1 +1,1634 @@
-[]
+[
+ {
+  "id": "lachish-reliefs",
+  "name": "Relevos de Laquis",
+  "period": "Séc. VII a.C.",
+  "place": "Palácio de Senaqueribe, Nínive (Museu Britânico)",
+  "lat": 36.3594,
+  "lng": 43.1528,
+  "refs": [
+   "2KI.18.14",
+   "2CH.32.9"
+  ],
+  "wiki": "https://en.wikipedia.org/wiki/Lachish_reliefs",
+  "text": "Painéis de pedra do palácio de Senaqueribe, em Nínive, que mostram o cerco e a tomada de Laquis em 701 a.C.: rampa de assalto, aríetes, arqueiros e prisioneiros levados ao exílio. É a ilustração mais detalhada de um cerco do Antigo Testamento.",
+  "image": "/arqueologia/lachish-reliefs.jpg",
+  "credit": {
+   "title": "Lachish inscription.jpeg",
+   "author": "User:oncenawhile",
+   "license": "CC BY-SA 3.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Lachish_inscription.jpeg"
+  }
+ },
+ {
+  "id": "black-obelisk",
+  "name": "Obelisco Negro de Salmaneser III",
+  "period": "Séc. IX a.C.",
+  "place": "Ninrude, Iraque (Museu Britânico)",
+  "lat": 36.0981,
+  "lng": 43.3289,
+  "refs": [
+   "2KI.9.2",
+   "2KI.10.32"
+  ],
+  "wiki": "https://en.wikipedia.org/wiki/Black_Obelisk_of_Shalmaneser_III",
+  "text": "Obelisco do rei assírio Salmaneser III com cenas de tributo. Uma delas mostra Jeú, de Israel, ajoelhado diante do rei: é a única imagem de um rei de Israel feita em seu próprio tempo. Está no Museu Britânico.",
+  "image": "/arqueologia/black-obelisk.jpg",
+  "credit": {
+   "title": "The Black Obelisk of Shalmaneser III, 9th century BC, from Nimrud, Iraq. The British Museum.jpg",
+   "author": "Osama Shukir Muhammed Amin FRCP(Glasg)",
+   "license": "CC BY-SA 4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:The_Black_Obelisk_of_Shalmaneser_III,_9th_century_BC,_from_Nimrud,_Iraq._The_British_Museum.jpg"
+  }
+ },
+ {
+  "id": "kurkh-monolith",
+  "name": "Monólito de Kurkh",
+  "period": "Séc. IX a.C.",
+  "place": "Kurkh, sudeste da Turquia",
+  "lat": 37.825,
+  "lng": 40.54,
+  "refs": [
+   "1KI.16.29",
+   "1KI.22.1"
+  ],
+  "wiki": "https://en.wikipedia.org/wiki/Kurkh_Monoliths",
+  "text": "Estela de Salmaneser III que descreve a batalha de Carcar, em 853 a.C., contra uma coalizão de reis do Oriente Próximo. Entre eles aparece \"Acabe, o israelita\", com 2.000 carros: o texto não está na Bíblia, mas situa o rei Acabe na história assíria.",
+  "image": "/arqueologia/kurkh-monolith.jpg",
+  "credit": {
+   "title": "Karkar.jpg",
+   "author": "Yuber",
+   "license": "Public domain",
+   "page": "https://commons.wikimedia.org/wiki/File:Karkar.jpg"
+  }
+ },
+ {
+  "id": "merneptah-stele",
+  "name": "Estela de Merneptá",
+  "period": "c. 1208 a.C.",
+  "place": "Tebas, Egito (Museu do Cairo)",
+  "lat": 25.7206,
+  "lng": 32.6103,
+  "refs": [
+   "EXO.1.11",
+   "JDG.11.26"
+  ],
+  "wiki": "https://en.wikipedia.org/wiki/Merneptah_Stele",
+  "text": "Estela do faraó Merneptá, de cerca de 1208 a.C., que celebra suas vitórias em Canaã e cita \"Israel\" entre os povos vencidos. É a menção mais antiga a Israel fora da Bíblia e mostra que já havia um povo com esse nome na terra.",
+  "image": "/arqueologia/merneptah-stele.jpg",
+  "credit": {
+   "title": "Merneptah Steli (cropped).jpg",
+   "author": "𐰇𐱅𐰚𐰤",
+   "license": "CC BY-SA 4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Merneptah_Steli_(cropped).jpg"
+  }
+ },
+ {
+  "id": "amarna-letters",
+  "name": "Cartas de Amarna",
+  "period": "Séc. XIV a.C.",
+  "place": "Amarna, Egito",
+  "lat": 27.6453,
+  "lng": 30.905,
+  "refs": [
+   "JOS.10.3",
+   "JDG.1.1"
+  ],
+  "wiki": "https://en.wikipedia.org/wiki/Amarna_letters",
+  "text": "Mais de 380 tabuinhas de argila, em acádio, com cartas de reis de cidades de Canaã ao faraó, no século XIV a.C. Mostram uma terra dividida em cidades-estado, atacada por bandos chamados \"habiru\", e citam o rei de Jerusalém. Ajudam a entender o cenário de Josué e Juízes.",
+  "image": "/arqueologia/amarna-letters.jpg",
+  "credit": {
+   "title": "Five Amarna letters on display at the British Museum, LondonA.jpg",
+   "author": "Osama Shukir Muhammed Amin FRCP(Glasg)",
+   "license": "CC BY-SA 4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Five_Amarna_letters_on_display_at_the_British_Museum,_LondonA.jpg"
+  }
+ },
+ {
+  "id": "gezer-calendar",
+  "name": "Calendário de Gezer",
+  "period": "Séc. X a.C.",
+  "place": "Tel Gezer, Israel (Museu de Istambul)",
+  "lat": 31.8586,
+  "lng": 34.9206,
+  "refs": [
+   "1KI.9.15"
+  ],
+  "wiki": "https://en.wikipedia.org/wiki/Gezer_calendar",
+  "text": "Pequena placa de calcário com sete linhas em hebraico antigo que lista as tarefas do ano agrícola (colheita de cereais, linho, uvas). Do século X a.C., é um dos textos hebraicos mais antigos que conhecemos e mostra um povo que escrevia no tempo de Salomão.",
+  "image": "/arqueologia/gezer-calendar.jpg",
+  "credit": {
+   "title": "Gezer calendar close up.jpg",
+   "author": "oncenawhile",
+   "license": "CC BY-SA 3.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Gezer_calendar_close_up.jpg"
+  }
+ },
+ {
+  "id": "lachish-letters",
+  "name": "Cartas de Laquis",
+  "period": "c. 588 a.C.",
+  "place": "Tel Laquis, Israel",
+  "lat": 31.5649,
+  "lng": 34.8467,
+  "refs": [
+   "JER.34.7",
+   "2KI.25.1"
+  ],
+  "wiki": "https://en.wikipedia.org/wiki/Lachish_letters",
+  "text": "Cartas escritas em cacos de cerâmica (óstracos) por oficiais de Judá pouco antes da queda de Jerusalém, em 588 a.C. Uma delas diz que os sinais de fogo de Azeca já não podiam ser vistos, o que combina com Jeremias 34:7, que cita Laquis e Azeca como últimas cidades fortificadas.",
+  "image": "/arqueologia/lachish-letters.jpg",
+  "credit": {
+   "title": "Steen met inscriptie in het Lahish schrift, Bestanddeelnr 255-6141.jpg",
+   "author": "Willem van de Poll",
+   "license": "CC0",
+   "page": "https://commons.wikimedia.org/wiki/File:Steen_met_inscriptie_in_het_Lahish_schrift,_Bestanddeelnr_255-6141.jpg"
+  }
+ },
+ {
+  "id": "samaria-ostraca",
+  "name": "Óstracos de Samaria",
+  "period": "Séc. VIII a.C.",
+  "place": "Samaria, Cisjordânia",
+  "lat": 32.2802,
+  "lng": 35.1979,
+  "refs": [
+   "1KI.16.24",
+   "AMO.6.1"
+  ],
+  "wiki": "https://en.wikipedia.org/wiki/Samaria_Ostraca",
+  "text": "Cerca de cem cacos de cerâmica com notas de remessas de vinho e azeite a Samaria, escritos em hebraico no século VIII a.C. Citam nomes de clãs de Manassés e de cidades, como os de Números 26, e mostram a administração do reino do norte.",
+  "image": "/arqueologia/samaria-ostraca.jpg",
+  "credit": {
+   "title": "Ostraca House samaria.jpg",
+   "author": "",
+   "license": "Public domain",
+   "page": "https://commons.wikimedia.org/wiki/File:Ostraca_House_samaria.jpg"
+  }
+ },
+ {
+  "id": "arad-ostraca",
+  "name": "Óstracos de Arade",
+  "period": "Séc. VII a.C.",
+  "place": "Tel Arade, Israel",
+  "lat": 31.2833,
+  "lng": 35.125,
+  "refs": [
+   "NUM.21.1",
+   "JDG.1.16"
+  ],
+  "wiki": "https://en.wikipedia.org/wiki/Arad_ostraca",
+  "text": "Mais de cem óstracos achados no forte de Arade, no Neguebe, com ordens e rações a soldados, do século VII a.C. Um deles cita \"a casa de YHWH\", e outros mostram a ameaça de Edom pouco antes da queda de Judá.",
+  "image": "/arqueologia/arad-ostraca.jpg",
+  "credit": {
+   "title": "Bible-Lands-Museum-Yemen-2999.jpg",
+   "author": "Bukvoed",
+   "license": "CC BY 4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Bible-Lands-Museum-Yemen-2999.jpg"
+  }
+ },
+ {
+  "id": "nebuchadnezzar-chronicle",
+  "name": "Crônicas Babilônicas",
+  "period": "Séc. VII a.C.",
+  "place": "Babilônia, Iraque (Museu Britânico)",
+  "lat": 32.5365,
+  "lng": 44.4209,
+  "refs": [
+   "2KI.24.10",
+   "JER.52.28"
+  ],
+  "wiki": "https://en.wikipedia.org/wiki/Babylonian_Chronicles",
+  "text": "Tabuinhas babilônicas que registram ano a ano os fatos do reinado de Nabucodonosor. Uma delas conta que, em 16 de março de 597 a.C., o rei tomou \"a cidade de Judá\" e nomeou um novo rei: é o cerco de Jerusalém de 2 Reis 24, com a data exata.",
+  "image": "/arqueologia/nebuchadnezzar-chronicle.jpg",
+  "credit": {
+   "title": "ABC 05 Early Years of Nebuchadnezzar chronicle.jpg",
+   "author": "Jona Lendering",
+   "license": "CC0",
+   "page": "https://commons.wikimedia.org/wiki/File:ABC_05_Early_Years_of_Nebuchadnezzar_chronicle.jpg"
+  }
+ },
+ {
+  "id": "ishtar-gate",
+  "name": "Portão de Ishtar",
+  "period": "c. 575 a.C.",
+  "place": "Babilônia, Iraque (Museu de Pérgamo, Berlim)",
+  "lat": 32.5433,
+  "lng": 44.4222,
+  "refs": [
+   "DAN.4.30",
+   "ISA.13.19"
+  ],
+  "wiki": "https://en.wikipedia.org/wiki/Ishtar_Gate",
+  "text": "Portão monumental de Babilônia, de tijolos esmaltados em azul com touros e dragões, construído por Nabucodonosor II por volta de 575 a.C. Ele governou a cidade em que viveram Daniel e os exilados de Judá; o portão foi reconstruído no Museu de Pérgamo, em Berlim.",
+  "image": "/arqueologia/ishtar-gate.jpg",
+  "credit": {
+   "title": "Berlín, Museo de Pérgamo 05.jpg",
+   "author": "LBM1948",
+   "license": "CC BY-SA 4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Berl%C3%ADn,_Museo_de_P%C3%A9rgamo_05.jpg"
+  }
+ },
+ {
+  "id": "hammurabi-code",
+  "name": "Código de Hamurábi",
+  "period": "c. 1754 a.C.",
+  "place": "Susa, Irã (Museu do Louvre)",
+  "lat": 32.1892,
+  "lng": 48.2579,
+  "refs": [
+   "EXO.21.24",
+   "GEN.14.1"
+  ],
+  "wiki": "https://en.wikipedia.org/wiki/Code_of_Hammurabi",
+  "text": "Estela de basalto com cerca de 280 leis do rei babilônico Hamurábi, do século XVIII a.C. Várias leis (olho por olho, o boi que chifra, o roubo e o penhor) têm paralelos com Êxodo 21 e 22, mostrando o mundo jurídico em que a Lei de Moisés foi dada.",
+  "image": "/arqueologia/hammurabi-code.jpg",
+  "credit": {
+   "title": "P1050763 Louvre code Hammurabi face rwk.JPG",
+   "author": "Mbzt",
+   "license": "CC BY 3.0",
+   "page": "https://commons.wikimedia.org/wiki/File:P1050763_Louvre_code_Hammurabi_face_rwk.JPG"
+  }
+ },
+ {
+  "id": "ebla-tablets",
+  "name": "Tabuinhas de Ebla",
+  "period": "c. 2400 a.C.",
+  "place": "Tell Mardikh, Síria",
+  "lat": 35.7983,
+  "lng": 36.7981,
+  "refs": [
+   "GEN.10.15",
+   "GEN.14.1"
+  ],
+  "wiki": "https://en.wikipedia.org/wiki/Ebla_tablets",
+  "text": "Arquivo de cerca de 17 mil tabuinhas de argila achadas em Ebla, na Síria, de por volta de 2400 a.C. Mostram uma civilização de escribas, comércio e cidades da região de Canaã bem antes de Abraão, e desfazem a ideia de que a escrita era rara nesse tempo.",
+  "image": "/arqueologia/ebla-tablets.jpg",
+  "credit": {
+   "title": "Calco di tavoletta in terracotta da Ebla - Museo d'Arte Orientale Roma.jpg",
+   "author": "Davide Mauro",
+   "license": "CC BY-SA 4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Calco_di_tavoletta_in_terracotta_da_Ebla_-_Museo_d%27Arte_Orientale_Roma.jpg"
+  }
+ },
+ {
+  "id": "elephantine-papyri",
+  "name": "Papiros de Elefantina",
+  "period": "Séc. V a.C.",
+  "place": "Ilha Elefantina, Egito",
+  "lat": 24.0868,
+  "lng": 32.8863,
+  "refs": [
+   "EZR.6.3",
+   "NEH.1.1"
+  ],
+  "wiki": "https://en.wikipedia.org/wiki/Elephantine_papyri_and_ostraca",
+  "text": "Cartas e contratos em aramaico de uma colônia militar judaica na ilha Elefantina, no Nilo, do século V a.C. Mostram um templo a YHWH, pedidos de ajuda ao governador de Judá e ao filho de Sambalate (o inimigo de Neemias), e a celebração da Páscoa.",
+  "image": "/arqueologia/elephantine-papyri.jpg",
+  "credit": {
+   "title": "Papyrus narrating the story of the wise chancellor Ahiqar. Aramaic script. 5th century BCE. From Elephantine, Egypt. Neues Museum.jpg",
+   "author": "Osama Shukir Muhammed Amin FRCP(Glasg)",
+   "license": "CC BY-SA 4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Papyrus_narrating_the_story_of_the_wise_chancellor_Ahiqar._Aramaic_script._5th_century_BCE._From_Elephantine,_Egypt._Neues_Museum.jpg"
+  }
+ },
+ {
+  "id": "copper-scroll",
+  "name": "Rolo de Cobre",
+  "period": "Séc. I d.C.",
+  "place": "Qumran, Cisjordânia (Museu da Jordânia)",
+  "lat": 31.7416,
+  "lng": 35.4588,
+  "refs": [
+   "MAT.6.19"
+  ],
+  "wiki": "https://en.wikipedia.org/wiki/Copper_Scroll",
+  "text": "Rolo de cobre achado na gruta 3 de Qumran, que lista 64 esconderijos de ouro, prata e objetos. Escrito em hebraico por volta do século I d.C., é diferente dos outros Manuscritos do Mar Morto: ninguém sabe se o tesouro era real ou do Templo.",
+  "image": "/arqueologia/copper-scroll.jpg",
+  "credit": {
+   "title": "Part of Qumran Copper Scroll.jpg",
+   "author": "na",
+   "license": "Public domain",
+   "page": "https://commons.wikimedia.org/wiki/File:Part_of_Qumran_Copper_Scroll.jpg"
+  }
+ },
+ {
+  "id": "temple-scroll",
+  "name": "Rolo do Templo",
+  "period": "Séc. I a.C.",
+  "place": "Qumran, Cisjordânia",
+  "lat": 31.7416,
+  "lng": 35.4588,
+  "refs": [
+   "EZK.40.1"
+  ],
+  "wiki": "https://en.wikipedia.org/wiki/Temple_Scroll",
+  "text": "O maior dos Manuscritos do Mar Morto, com mais de oito metros. Reescreve leis do Pentateuco sobre o templo, as festas e a pureza, com Deus falando na primeira pessoa. Mostra como grupos judeus do século I a.C. liam e aplicavam a Lei.",
+  "image": "/arqueologia/temple-scroll.jpg",
+  "credit": {
+   "title": "Temple Scroll.png",
+   "author": "Israel Museum",
+   "license": "Public domain",
+   "page": "https://commons.wikimedia.org/wiki/File:Temple_Scroll.png"
+  }
+ },
+ {
+  "id": "behistun-inscription",
+  "name": "Inscrição de Behistun",
+  "period": "c. 520 a.C.",
+  "place": "Behistun, Irã",
+  "lat": 34.3906,
+  "lng": 47.4358,
+  "refs": [
+   "EZR.4.5",
+   "EZR.6.1"
+  ],
+  "wiki": "https://en.wikipedia.org/wiki/Behistun_inscription",
+  "text": "Relevo e inscrição do rei Dario I numa rocha do Irã, em três línguas (persa antigo, elamita e babilônico), de cerca de 520 a.C. Foi a chave para decifrar o cuneiforme. Dario é o rei que, em Esdras 6, confirma o decreto de Ciro para reconstruir o templo.",
+  "image": "/arqueologia/behistun-inscription.jpg",
+  "credit": {
+   "title": "کتیبه داریوش ( بیستون(.jpg",
+   "author": "Korosh.091",
+   "license": "CC BY-SA 4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:%DA%A9%D8%AA%DB%8C%D8%A8%D9%87_%D8%AF%D8%A7%D8%B1%DB%8C%D9%88%D8%B4_(_%D8%A8%DB%8C%D8%B3%D8%AA%D9%88%D9%86(.jpg"
+  }
+ },
+ {
+  "id": "nabonidus-chronicle",
+  "name": "Crônica de Nabonido",
+  "period": "Séc. VI a.C.",
+  "place": "Babilônia, Iraque (Museu Britânico)",
+  "lat": 32.5365,
+  "lng": 44.4209,
+  "refs": [
+   "DAN.5.1",
+   "DAN.5.30"
+  ],
+  "wiki": "https://en.wikipedia.org/wiki/Nabonidus_Chronicle",
+  "text": "Tabuinha babilônica que conta, ano por ano, o reinado de Nabonido e a conquista da Babilônia por Ciro, em 539 a.C. A cidade caiu sem batalha; o texto ajuda a entender o contexto de Daniel 5, que cita Belsazar, filho de Nabonido que governava na cidade.",
+  "image": "/arqueologia/nabonidus-chronicle.jpg",
+  "credit": {
+   "title": "Nabonidus's faults and absences were recorded alongside events of his reign. By the autumn of 539 BCE, Babylon had surrendered to the army of king Cyrus to become part of the growing Achaemenid Empire. From Babylon, Iraq, 530-400 BCE.jpg",
+   "author": "Osama Shukir Muhammed Amin FRCP(Glasg)",
+   "license": "CC BY-SA 4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Nabonidus%27s_faults_and_absences_were_recorded_alongside_events_of_his_reign._By_the_autumn_of_539_BCE,_Babylon_had_surrendered_to_the_army_of_king_Cyrus_to_become_part_of_the_growing_Achaemenid_Empire._From_Babylon,_Iraq,_530-400_BCE.jpg"
+  }
+ },
+ {
+  "id": "isaiah-bulla",
+  "name": "Selo atribuído ao profeta Isaías",
+  "period": "Séc. VIII a.C.",
+  "place": "Jerusalém, Ofel",
+  "lat": 31.7723,
+  "lng": 35.238,
+  "refs": [
+   "ISA.1.1",
+   "2KI.19.2"
+  ],
+  "wiki": "https://en.wikipedia.org/wiki/Isaiah_bulla",
+  "text": "Selo de argila achado em Jerusalém, em 2018, com letras que podem ser lidas como \"Isaías, o profeta\" (Yeshayahu nvi). A última palavra está danificada e a leitura é debatida; por isso a ligação com o profeta Isaías é uma possibilidade, não uma certeza.",
+  "image": "/arqueologia/isaiah-bulla.jpg",
+  "credit": {
+   "title": "Cippus - Louvre.jpg",
+   "author": "R Muscat",
+   "license": "CC BY-SA 2.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Cippus_-_Louvre.jpg"
+  }
+ },
+ {
+  "id": "khirbet-qeiyafa",
+  "name": "Khirbet Qeiyafa",
+  "period": "c. 1000 a.C.",
+  "place": "Vale de Elá, Israel",
+  "lat": 31.6964,
+  "lng": 34.9572,
+  "refs": [
+   "1SA.17.1",
+   "1SA.17.2"
+  ],
+  "wiki": "https://en.wikipedia.org/wiki/Khirbet_Qeiyafa",
+  "text": "Cidade fortificada do vale de Elá, de cerca de 1000 a.C., com muralha de casamatas e duas portas, no cenário de Davi e Golias. Achou-se um óstraco com um dos textos alfabéticos mais antigos conhecidos (os estudiosos discutem se é hebraico), o que mostra escrita na região no tempo de Davi.",
+  "image": "/arqueologia/khirbet-qeiyafa.jpg",
+  "credit": {
+   "title": "Israel outline jerusalem.png",
+   "author": "Ynhockey",
+   "license": "CC BY-SA 3.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Israel_outline_jerusalem.png"
+  }
+ },
+ {
+  "id": "city-of-david",
+  "name": "Cidade de Davi (sítio arqueológico)",
+  "period": "Séc. X a.C. em diante",
+  "place": "Jerusalém, Israel",
+  "lat": 31.7736,
+  "lng": 35.2356,
+  "refs": [
+   "2SA.5.7",
+   "1KI.8.1"
+  ],
+  "wiki": "https://en.wikipedia.org/wiki/City_of_David_(archaeological_site)",
+  "text": "Colina ao sul do monte do Templo onde ficava a Jerusalém dos tempos de Davi. As escavações revelaram muros, casas, o túnel de Ezequias e o tanque de Siloé; foram achados selos com nomes que a Bíblia cita, como Gemarias e Jucal (Jeremias 36 e 38).",
+  "image": "/arqueologia/city-of-david.jpg",
+  "credit": {
+   "title": "עיר דוד 2.JPG",
+   "author": "Omerm",
+   "license": "CC BY-SA 4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:%D7%A2%D7%99%D7%A8_%D7%93%D7%95%D7%93_2.JPG"
+  }
+ },
+ {
+  "id": "warrens-shaft",
+  "name": "Poço de Warren",
+  "period": "Séc. XVIII a.C. em diante",
+  "place": "Jerusalém, Cidade de Davi",
+  "lat": 31.7731,
+  "lng": 35.2361,
+  "refs": [
+   "2SA.5.8"
+  ],
+  "wiki": "https://en.wikipedia.org/wiki/Warren%27s_Shaft",
+  "text": "Sistema de poço e túnel que leva da cidade de Jerusalém antiga à fonte de Giom. Foi descoberto por Charles Warren em 1867. Alguns estudiosos o ligam à entrada de Joabe em 2 Samuel 5:8, mas a interpretação é muito debatida.",
+  "image": "/arqueologia/warrens-shaft.jpg",
+  "credit": {
+   "title": "City of david - Warren's shaft Pir IMG 4894.jpg",
+   "author": "Deror avi",
+   "license": "CC BY-SA 3.0",
+   "page": "https://commons.wikimedia.org/wiki/File:City_of_david_-_Warren%27s_shaft_Pir_IMG_4894.jpg"
+  }
+ },
+ {
+  "id": "broad-wall",
+  "name": "Muro Largo de Jerusalém",
+  "period": "Séc. VIII a.C.",
+  "place": "Jerusalém, Bairro Judeu",
+  "lat": 31.7761,
+  "lng": 35.2319,
+  "refs": [
+   "NEH.3.8",
+   "ISA.22.10"
+  ],
+  "wiki": "https://en.wikipedia.org/wiki/Broad_Wall_(Jerusalem)",
+  "text": "Trecho de muralha de cerca de sete metros de espessura, do século VIII a.C., achado no Bairro Judeu de Jerusalém. Os arqueólogos o ligam às obras defensivas de Ezequias (Isaías 22:10 e 2 Crônicas 32:5), quando a cidade cresceu com refugiados do norte.",
+  "image": "/arqueologia/broad-wall.jpg",
+  "credit": {
+   "title": "Broadwall8.jpg",
+   "author": "יעקב",
+   "license": "CC BY-SA 3.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Broadwall8.jpg"
+  }
+ },
+ {
+  "id": "pool-of-siloam",
+  "name": "Tanque de Siloé",
+  "period": "Séc. I d.C.",
+  "place": "Jerusalém, Cidade de Davi",
+  "lat": 31.7706,
+  "lng": 35.235,
+  "refs": [
+   "JHN.9.7"
+  ],
+  "wiki": "https://en.wikipedia.org/wiki/Pool_of_Siloam",
+  "text": "Tanque na ponta da Cidade de Davi onde Jesus mandou o cego lavar os olhos (João 9). Em 2004 foram achados degraus de um grande tanque do período do Segundo Templo, onde peregrinos se purificavam antes de subir ao Templo.",
+  "image": "/arqueologia/pool-of-siloam.jpg",
+  "credit": {
+   "title": "Pool of Siloam and Lower (Old) Pool in the Ordnance Survey of Jerusalem.png",
+   "author": "File:1865 Ordnance Survey of Jerusalem Old City full map.jpg",
+   "license": "Public domain",
+   "page": "https://commons.wikimedia.org/wiki/File:Pool_of_Siloam_and_Lower_(Old)_Pool_in_the_Ordnance_Survey_of_Jerusalem.png"
+  }
+ },
+ {
+  "id": "pool-of-bethesda",
+  "name": "Tanque de Betesda",
+  "period": "Séc. I d.C.",
+  "place": "Jerusalém, Bairro Muçulmano",
+  "lat": 31.7814,
+  "lng": 35.2358,
+  "refs": [
+   "JHN.5.2"
+  ],
+  "wiki": "https://en.wikipedia.org/wiki/Pool_of_Bethesda",
+  "text": "Dois grandes tanques de Jerusalém, perto da Porta das Ovelhas, onde Jesus curou um paralítico (João 5). As escavações mostraram cinco pórticos do século I, como João descreve, e uma igreja bizantina construída sobre o local.",
+  "image": "/arqueologia/pool-of-bethesda.jpg",
+  "credit": {
+   "title": "Jerusalem Bethesda BW 1.JPG",
+   "author": "Berthold Werner",
+   "license": "Public domain",
+   "page": "https://commons.wikimedia.org/wiki/File:Jerusalem_Bethesda_BW_1.JPG"
+  }
+ },
+ {
+  "id": "temple-mount",
+  "name": "Monte do Templo",
+  "period": "Séc. X a.C. em diante",
+  "place": "Jerusalém, Israel",
+  "lat": 31.7781,
+  "lng": 35.2358,
+  "refs": [
+   "2CH.3.1",
+   "GEN.22.2"
+  ],
+  "wiki": "https://en.wikipedia.org/wiki/Temple_Mount",
+  "text": "Plataforma de pedra de cerca de 14 hectares onde ficaram os templos de Salomão e de Herodes, e onde hoje estão a Cúpula da Rocha e a mesquita de Al-Aqsa. Tradição liga o lugar a Moriá (Gênesis 22 e 2 Crônicas 3:1). Escavações no monte são restritas.",
+  "image": "/arqueologia/temple-mount.jpg",
+  "credit": {
+   "title": "Jerusalem-2013(2)-Aerial-Temple Mount-(south exposure).jpg",
+   "author": "Godot13",
+   "license": "CC BY-SA 4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Jerusalem-2013(2)-Aerial-Temple_Mount-(south_exposure).jpg"
+  }
+ },
+ {
+  "id": "western-wall",
+  "name": "Muro das Lamentações (Muro Ocidental)",
+  "period": "Séc. I a.C.",
+  "place": "Jerusalém, Israel",
+  "lat": 31.7767,
+  "lng": 35.2345,
+  "refs": [
+   "MRK.13.1"
+  ],
+  "wiki": "https://en.wikipedia.org/wiki/Western_Wall",
+  "text": "Trecho do muro de contenção do monte do Templo, construído por Herodes, o Grande, no século I a.C. Os blocos de baixo pesam toneladas. Jesus disse aos discípulos que dali não ficaria \"pedra sobre pedra\" (Marcos 13:2); o Templo foi destruído em 70 d.C.",
+  "image": "/arqueologia/western-wall.jpg",
+  "credit": {
+   "title": "Westernwall2.jpg",
+   "author": "Golasso",
+   "license": "CC BY-SA 4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Westernwall2.jpg"
+  }
+ },
+ {
+  "id": "robinsons-arch",
+  "name": "Arco de Robinson",
+  "period": "Séc. I a.C.",
+  "place": "Jerusalém, Monte do Templo",
+  "lat": 31.7762,
+  "lng": 35.2342,
+  "refs": [
+   "LUK.21.5"
+  ],
+  "wiki": "https://en.wikipedia.org/wiki/Robinson%27s_Arch",
+  "text": "Resto do arco que levava, por uma escadaria, da rua ao monte do Templo, na época de Herodes. As pedras caídas na rua abaixo, quando os romanos destruíram o templo em 70 d.C., ainda estão onde caíram e ilustram a profecia de Lucas 21:6.",
+  "image": "/arqueologia/robinsons-arch.jpg",
+  "credit": {
+   "title": "The remains of Robinson's Arch on the western side of the Temple Mount.jpg",
+   "author": "Brian Jeffery Beggerly from S'pore (Singapore), Singapore",
+   "license": "CC BY 2.0",
+   "page": "https://commons.wikimedia.org/wiki/File:The_remains_of_Robinson%27s_Arch_on_the_western_side_of_the_Temple_Mount.jpg"
+  }
+ },
+ {
+  "id": "theodotus-inscription",
+  "name": "Inscrição de Teodoto",
+  "period": "Séc. I d.C.",
+  "place": "Jerusalém, Ofel",
+  "lat": 31.7731,
+  "lng": 35.2352,
+  "refs": [
+   "ACT.6.9"
+  ],
+  "wiki": "https://en.wikipedia.org/wiki/Theodotos_inscription",
+  "text": "Inscrição grega achada na Cidade de Davi, do século I d.C., que lembra a construção de uma sinagoga por Teodoto, sacerdote e chefe da sinagoga, para a leitura da Lei e o ensino dos mandamentos. É uma das provas mais claras de sinagogas em Jerusalém antes de 70 d.C. (Atos 6:9).",
+  "image": "/arqueologia/theodotus-inscription.jpg",
+  "credit": {
+   "title": "8V2A3067 (47715698331).jpg",
+   "author": "Andrey Zeigarnik from Raanana, Israel",
+   "license": "CC BY-SA 2.0",
+   "page": "https://commons.wikimedia.org/wiki/File:8V2A3067_(47715698331).jpg"
+  }
+ },
+ {
+  "id": "caesarea-maritima",
+  "name": "Cesareia Marítima",
+  "period": "Séc. I a.C.",
+  "place": "Costa de Israel",
+  "lat": 32.5,
+  "lng": 34.8917,
+  "refs": [
+   "ACT.10.1",
+   "ACT.23.23"
+  ],
+  "wiki": "https://en.wikipedia.org/wiki/Caesarea_Maritima",
+  "text": "Porto construído por Herodes, o Grande, entre 22 e 10 a.C., e capital romana da Judeia. Ali Pedro batizou Cornélio (Atos 10), Paulo foi preso por dois anos (Atos 23 a 26) e foi achada a inscrição que cita Pôncio Pilatos. Restam o teatro, o hipódromo e o aqueduto.",
+  "image": "/arqueologia/caesarea-maritima.jpg",
+  "credit": {
+   "title": "Caesarea.JPG",
+   "author": "The original uploader was אסף.צ at Hebrew Wikipedia.",
+   "license": "Public domain",
+   "page": "https://commons.wikimedia.org/wiki/File:Caesarea.JPG"
+  }
+ },
+ {
+  "id": "masada",
+  "name": "Massada",
+  "period": "Séc. I a.C.",
+  "place": "Deserto da Judeia, Israel",
+  "lat": 31.3156,
+  "lng": 35.3539,
+  "refs": [
+   "MAT.2.16"
+  ],
+  "wiki": "https://en.wikipedia.org/wiki/Masada",
+  "text": "Fortaleza e palácio de Herodes no alto de um penhasco sobre o mar Morto. Em 73 ou 74 d.C., depois da queda de Jerusalém, foi o último reduto dos zelotes contra Roma. Escavações mostraram rampa de cerco romana, cisternas e restos dos palácios.",
+  "image": "/arqueologia/masada.jpg",
+  "credit": {
+   "title": "Israel-2013-Aerial 21-Masada.jpg",
+   "author": "Godot13",
+   "license": "CC BY-SA 4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Israel-2013-Aerial_21-Masada.jpg"
+  }
+ },
+ {
+  "id": "machaerus",
+  "name": "Maqueronte",
+  "period": "Séc. I d.C.",
+  "place": "Jordânia",
+  "lat": 31.5675,
+  "lng": 35.6242,
+  "refs": [
+   "MRK.6.17",
+   "MAT.14.3"
+  ],
+  "wiki": "https://en.wikipedia.org/wiki/Machaerus",
+  "text": "Fortaleza de Herodes no deserto a leste do mar Morto, onde segundo Josefo João Batista foi preso e decapitado. Foi destruída pelos romanos em 72 d.C. Marcos 6:17-29 conta a prisão e a morte de João, a mando de Herodes Antipas.",
+  "image": "/arqueologia/machaerus.jpg",
+  "credit": {
+   "title": "Machaerus Panorama.jpg",
+   "author": "",
+   "license": "Public domain",
+   "page": "https://commons.wikimedia.org/wiki/File:Machaerus_Panorama.jpg"
+  }
+ },
+ {
+  "id": "qumran",
+  "name": "Qumran",
+  "period": "Séc. II a.C. a I d.C.",
+  "place": "Mar Morto, Cisjordânia",
+  "lat": 31.7408,
+  "lng": 35.4586,
+  "refs": [
+   "ISA.40.3",
+   "MAT.3.3"
+  ],
+  "wiki": "https://en.wikipedia.org/wiki/Qumran",
+  "text": "Assentamento junto ao mar Morto, perto das grutas onde, em 1947, foram achados os Manuscritos do Mar Morto. A comunidade que ali viveu copiou e guardou livros bíblicos e outros escritos do século III a.C. ao século I d.C. Ali se cumpriu a ideia de \"preparar o caminho no deserto\" (Isaías 40:3).",
+  "image": "/arqueologia/qumran.jpg",
+  "credit": {
+   "title": "Kumeran4.jpg",
+   "author": "Tamarah",
+   "license": "CC BY-SA 2.5",
+   "page": "https://commons.wikimedia.org/wiki/File:Kumeran4.jpg"
+  }
+ },
+ {
+  "id": "tel-gezer",
+  "name": "Tel Gezer",
+  "period": "Idade do Bronze e do Ferro",
+  "place": "Israel",
+  "lat": 31.859,
+  "lng": 34.919,
+  "refs": [
+   "JOS.10.33",
+   "1KI.9.16"
+  ],
+  "wiki": "https://en.wikipedia.org/wiki/Gezer",
+  "text": "Cidade do vale de Aijalon, dada por dote pelo faraó a Salomão (1 Reis 9:16), que a reconstruiu. Escavações acharam um portão de seis câmaras, igual aos de Megido e Hazor, e o Calendário de Gezer. É um dos sítios que mais mostram a atividade de Salomão.",
+  "image": "/arqueologia/tel-gezer.jpg",
+  "credit": {
+   "title": "88338 gazar mound PikiWiki Israel.jpg",
+   "author": "זאב שטיין",
+   "license": "CC BY 2.5",
+   "page": "https://commons.wikimedia.org/wiki/File:88338_gazar_mound_PikiWiki_Israel.jpg"
+  }
+ },
+ {
+  "id": "tel-lachish",
+  "name": "Tel Laquis (Laquis)",
+  "period": "Séc. XVIII a.C. a VI a.C.",
+  "place": "Sefelá, Israel",
+  "lat": 31.565,
+  "lng": 34.8489,
+  "refs": [
+   "JOS.10.3",
+   "2KI.18.14"
+  ],
+  "wiki": "https://en.wikipedia.org/wiki/Tel_Lachish",
+  "text": "Segunda cidade mais importante de Judá depois de Jerusalém, tomada por Senaqueribe em 701 a.C. e depois por Nabucodonosor. Escavações acharam a rampa de cerco assíria, as portas da cidade, valas comuns e as cartas de Laquis.",
+  "image": "/arqueologia/tel-lachish.jpg",
+  "credit": {
+   "title": "LachishFrontGate.jpg",
+   "author": "Wilson44691",
+   "license": "CC BY-SA 3.0",
+   "page": "https://commons.wikimedia.org/wiki/File:LachishFrontGate.jpg"
+  }
+ },
+ {
+  "id": "tel-beer-sheva",
+  "name": "Tel Berseba",
+  "period": "Séc. XII a VIII a.C.",
+  "place": "Neguebe, Israel",
+  "lat": 31.2447,
+  "lng": 34.8408,
+  "refs": [
+   "GEN.21.31",
+   "1KI.19.3"
+  ],
+  "wiki": "https://en.wikipedia.org/wiki/Tel_Be%27er_Sheva",
+  "text": "Cidade fortificada do Neguebe, que marca o limite sul de Israel (\"de Dã a Berseba\"). Escavações acharam um poço profundo e um altar de chifres desmontado, o que lembra as reformas de Ezequias (2 Reis 18:4). Foi povoada desde o tempo dos patriarcas (Gênesis 21 e 26).",
+  "image": "/arqueologia/tel-beer-sheva.jpg",
+  "credit": {
+   "title": "Tel Be'er Sheva Overview 2007041.JPG",
+   "author": "gugganij",
+   "license": "CC BY-SA 3.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Tel_Be%27er_Sheva_Overview_2007041.JPG"
+  }
+ },
+ {
+  "id": "tel-arad",
+  "name": "Tel Arade",
+  "period": "Idade do Ferro",
+  "place": "Neguebe, Israel",
+  "lat": 31.2833,
+  "lng": 35.125,
+  "refs": [
+   "NUM.21.1",
+   "JDG.1.16"
+  ],
+  "wiki": "https://en.wikipedia.org/wiki/Tel_Arad",
+  "text": "Cidade e fortaleza judaicas no Neguebe. Foi achado ali um santuário do século VIII a.C., desativado no tempo de Ezequias ou Josias, e os óstracos de Arade, com nomes bíblicos. Números 21:1 e Juízes 1:16 citam a região.",
+  "image": "/arqueologia/tel-arad.jpg",
+  "credit": {
+   "title": "Tel arad fortress.JPG",
+   "author": "",
+   "license": "Public domain",
+   "page": "https://commons.wikimedia.org/wiki/File:Tel_arad_fortress.JPG"
+  }
+ },
+ {
+  "id": "shiloh",
+  "name": "Siló",
+  "period": "Séc. XII a.C. a XI a.C.",
+  "place": "Cisjordânia",
+  "lat": 32.0556,
+  "lng": 35.2897,
+  "refs": [
+   "1SA.1.3",
+   "JOS.18.1"
+  ],
+  "wiki": "https://en.wikipedia.org/wiki/Shiloh_(biblical_city)",
+  "text": "Local do tabernáculo e da arca antes de Davi, onde Samuel foi criado por Eli (1 Samuel 1 a 4). As escavações mostram uma cidade destruída por volta de 1050 a.C., o que combina com a lembrança em Jeremias 7:12 de que Deus destruiu Siló.",
+  "image": "/arqueologia/shiloh.jpg",
+  "credit": {
+   "title": "Ancient Shiloh IMG 2924.JPG",
+   "author": "Deror Avi",
+   "license": "CC BY-SA 4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Ancient_Shiloh_IMG_2924.JPG"
+  }
+ },
+ {
+  "id": "shechem",
+  "name": "Siquém (Tell Balata)",
+  "period": "Idade do Bronze e do Ferro",
+  "place": "Nablus, Cisjordânia",
+  "lat": 32.2136,
+  "lng": 35.282,
+  "refs": [
+   "GEN.12.6",
+   "JOS.24.1"
+  ],
+  "wiki": "https://en.wikipedia.org/wiki/Shechem",
+  "text": "Cidade central de Canaã onde Abraão construiu um altar (Gênesis 12), Josué renovou a aliança (Josué 24) e Jeroboão se estabeleceu (1 Reis 12). Achou-se um grande templo-fortaleza cananeu que combina com o \"templo de Baal-Berite\" de Juízes 9.",
+  "image": "/arqueologia/shechem.jpg",
+  "credit": {
+   "title": "Tell Balata.jpg",
+   "author": "TrickyH",
+   "license": "CC BY-SA 4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Tell_Balata.jpg"
+  }
+ },
+ {
+  "id": "samaria",
+  "name": "Samaria (Sebaste)",
+  "period": "Séc. IX a.C.",
+  "place": "Cisjordânia",
+  "lat": 32.2764,
+  "lng": 35.195,
+  "refs": [
+   "1KI.16.24",
+   "JHN.4.4"
+  ],
+  "wiki": "https://en.wikipedia.org/wiki/Samaria_(ancient_city)",
+  "text": "Capital do reino do norte, fundada por Onri no século IX a.C. (1 Reis 16:24). Escavações revelaram o palácio dos reis com marfins, que lembram a \"casa de marfim\" de Acabe (1 Reis 22:39), e os óstracos de Samaria. Foi tomada pela Assíria em 722 a.C.",
+  "image": "/arqueologia/samaria.jpg",
+  "credit": {
+   "title": "2016 WLM - OVEDC - Shomron capital of the Kingdom of Israel 067.jpg",
+   "author": "Ovedc",
+   "license": "CC BY-SA 4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:2016_WLM_-_OVEDC_-_Shomron_capital_of_the_Kingdom_of_Israel_067.jpg"
+  }
+ },
+ {
+  "id": "dothan",
+  "name": "Dotã",
+  "period": "Idade do Bronze e do Ferro",
+  "place": "Cisjordânia",
+  "lat": 32.4135,
+  "lng": 35.2399,
+  "refs": [
+   "GEN.37.17",
+   "2KI.6.13"
+  ],
+  "wiki": "https://en.wikipedia.org/wiki/Tel_Dothan",
+  "text": "Colina do norte da Cisjordânia onde José encontrou os irmãos (Gênesis 37:17) e onde Eliseu viu os exércitos celestes (2 Reis 6). Escavações mostram uma cidade ocupada da Idade do Bronze à Idade do Ferro.",
+  "image": "/arqueologia/dothan.jpg",
+  "credit": {
+   "title": "Tel Dotan3.jpg",
+   "author": "Netanel h",
+   "license": "CC BY-SA 4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Tel_Dotan3.jpg"
+  }
+ },
+ {
+  "id": "gibeon",
+  "name": "Gibeão (El-Jib)",
+  "period": "Idade do Ferro",
+  "place": "Cisjordânia",
+  "lat": 31.8514,
+  "lng": 35.1844,
+  "refs": [
+   "JOS.9.3",
+   "2SA.2.13"
+  ],
+  "wiki": "https://en.wikipedia.org/wiki/Al_Jib",
+  "text": "Cidade a norte de Jerusalém cujos habitantes enganaram Josué (Josué 9) e onde foi o grande tanque de 2 Samuel 2:13. Foram achados cabos de jarras com a inscrição \"Gibeão\" e o poço em espiral, com 79 degraus.",
+  "image": "/arqueologia/gibeon.jpg",
+  "credit": {
+   "title": "Eljibcenter9840.JPG",
+   "author": "יעקב",
+   "license": "CC BY-SA 3.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Eljibcenter9840.JPG"
+  }
+ },
+ {
+  "id": "ashkelon",
+  "name": "Ascalom",
+  "period": "Idade do Bronze ao Ferro",
+  "place": "Costa de Israel",
+  "lat": 31.6667,
+  "lng": 34.5667,
+  "refs": [
+   "JDG.14.19",
+   "JER.47.5"
+  ],
+  "wiki": "https://en.wikipedia.org/wiki/Ashkelon",
+  "text": "Grande porto filisteu, um dos cinco da Pentápole (Josué 13:3). Escavações acharam uma abóbada de tijolos do Bronze Médio, um bezerro de bronze de 1550 a.C. e um grande cemitério de cães da época persa. A Bíblia fala de Ascalom em Juízes 14, 1 Samuel 6 e Jeremias 47.",
+  "image": "/arqueologia/ashkelon.jpg",
+  "credit": {
+   "title": "93439 marina ashkelon PikiWiki Israel.jpg",
+   "author": "דוידי ורדי",
+   "license": "CC BY 2.5",
+   "page": "https://commons.wikimedia.org/wiki/File:93439_marina_ashkelon_PikiWiki_Israel.jpg"
+  }
+ },
+ {
+  "id": "tell-es-safi",
+  "name": "Gate (Tell es-Safi)",
+  "period": "Idade do Bronze e do Ferro",
+  "place": "Sefelá, Israel",
+  "lat": 31.7042,
+  "lng": 34.8469,
+  "refs": [
+   "1SA.17.4",
+   "1SA.21.10"
+  ],
+  "wiki": "https://en.wikipedia.org/wiki/Tell_es-Safi",
+  "text": "Provável Gate, a cidade do gigante Golias (1 Samuel 17). Escavações revelaram uma das maiores cidades filisteias, destruída pelo rei Hazael de Damasco (2 Reis 12:17). Um caco do século X a.C. traz nomes parecidos com Golias, mas que são de origem indo-europeia ou anatólica.",
+  "image": "/arqueologia/tell-es-safi.jpg",
+  "credit": {
+   "title": "Tel-Tsafit-206.jpg",
+   "author": "Bukvoed",
+   "license": "CC BY 3.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Tel-Tsafit-206.jpg"
+  }
+ },
+ {
+  "id": "tyre",
+  "name": "Tiro",
+  "period": "Idade do Bronze ao período romano",
+  "place": "Líbano",
+  "lat": 33.2708,
+  "lng": 35.1961,
+  "refs": [
+   "EZK.26.1",
+   "MAT.15.21"
+  ],
+  "wiki": "https://en.wikipedia.org/wiki/Tyre,_Lebanon",
+  "text": "Cidade fenícia cujo rei Hirão ajudou Davi e Salomão com cedros e artesãos (1 Reis 5). Ezequiel 26 a 28 anuncia sua queda. Alexandre, o Grande, a tomou em 332 a.C., depois de construir uma rampa até a ilha.",
+  "image": "/arqueologia/tyre.jpg",
+  "credit": {
+   "title": "SubmergedEgyptianHarbour TyreSour Lebanon RomanDeckert04112019.jpg",
+   "author": "RomanDeckert",
+   "license": "CC BY-SA 4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:SubmergedEgyptianHarbour_TyreSour_Lebanon_RomanDeckert04112019.jpg"
+  }
+ },
+ {
+  "id": "sidon",
+  "name": "Sidom",
+  "period": "Idade do Bronze ao período romano",
+  "place": "Líbano",
+  "lat": 33.5606,
+  "lng": 35.3758,
+  "refs": [
+   "GEN.10.15",
+   "MAT.15.21"
+  ],
+  "wiki": "https://en.wikipedia.org/wiki/Sidon",
+  "text": "Cidade fenícia, mãe de Tiro, onde Jesus esteve na região (Mateus 15:21) e onde Jezabel nasceu (1 Reis 16:31). Foi centro de artesanato de vidro e púrpura. Escavações acharam sarcófagos reais, como o do rei Eshmunazar II.",
+  "image": "/arqueologia/sidon.jpg",
+  "credit": {
+   "title": "View from Sidon's Sea Castle, Sidon, Lebanon.jpg",
+   "author": "Vyacheslav Argenberg",
+   "license": "CC BY 4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:View_from_Sidon%27s_Sea_Castle,_Sidon,_Lebanon.jpg"
+  }
+ },
+ {
+  "id": "byblos",
+  "name": "Biblos (Gebal)",
+  "period": "Idade do Bronze ao período romano",
+  "place": "Líbano",
+  "lat": 34.1236,
+  "lng": 35.6519,
+  "refs": [
+   "1KI.5.18",
+   "EZK.27.9"
+  ],
+  "wiki": "https://en.wikipedia.org/wiki/Byblos",
+  "text": "Cidade fenícia, uma das mais antigas do mundo, de onde veio o papiro e o nome grego \"biblos\" (livro), origem da palavra \"Bíblia\". Ezequiel 27:9 cita os \"anciãos de Gebal\" (Biblos) como calafetadores de navios de Tiro. O alfabeto fenício, de onde vem o hebraico, foi achado aqui.",
+  "image": "/arqueologia/byblos.jpg",
+  "credit": {
+   "title": "Byblos Libanon 2003.JPG",
+   "author": "Orient at de.wikipedia",
+   "license": "CC BY-SA 2.0 de",
+   "page": "https://commons.wikimedia.org/wiki/File:Byblos_Libanon_2003.JPG"
+  }
+ },
+ {
+  "id": "mari",
+  "name": "Mari",
+  "period": "Séc. XVIII a.C.",
+  "place": "Tell Hariri, Síria",
+  "lat": 34.5494,
+  "lng": 40.89,
+  "refs": [
+   "GEN.11.31",
+   "GEN.24.10"
+  ],
+  "wiki": "https://en.wikipedia.org/wiki/Mari,_Syria",
+  "text": "Grande cidade do rio Eufrates, centro de comércio entre a Mesopotâmia e a Síria no século XVIII a.C. Seu arquivo de mais de 20 mil tabuinhas cita lugares com nomes que lembram a família de Abraão (Terá, Naor, Harã; Gênesis 11) e fala de profetas que levavam mensagens de deuses aos reis.",
+  "image": "/arqueologia/mari.jpg",
+  "credit": {
+   "title": "MariZiggurat.jpg",
+   "author": "Heretiq",
+   "license": "CC BY-SA 2.5",
+   "page": "https://commons.wikimedia.org/wiki/File:MariZiggurat.jpg"
+  }
+ },
+ {
+  "id": "ur",
+  "name": "Ur dos Caldeus",
+  "period": "Séc. XXI a.C.",
+  "place": "Tell el-Mukayyar, Iraque",
+  "lat": 30.9617,
+  "lng": 46.1051,
+  "refs": [
+   "GEN.11.28",
+   "GEN.15.7"
+  ],
+  "wiki": "https://en.wikipedia.org/wiki/Ur",
+  "text": "Cidade da Suméria, no sul do Iraque, de onde a família de Abraão saiu (Gênesis 11:31). Escavações de Woolley, entre 1922 e 1934, acharam o zigurate, as tumbas reais e casas de dois andares do tempo de Abraão. O texto bíblico a chama \"Ur dos caldeus\".",
+  "image": "/arqueologia/ur.jpg",
+  "credit": {
+   "title": "Urimki inscription.jpg",
+   "author": "Steve Harris",
+   "license": "CC BY-SA 2.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Urimki_inscription.jpg"
+  }
+ },
+ {
+  "id": "nineveh",
+  "name": "Nínive",
+  "period": "Séc. VII a.C.",
+  "place": "Mossul, Iraque",
+  "lat": 36.3594,
+  "lng": 43.1528,
+  "refs": [
+   "JON.1.2",
+   "NAM.1.1"
+  ],
+  "wiki": "https://en.wikipedia.org/wiki/Nineveh",
+  "text": "Capital da Assíria no tempo de Senaqueribe e Assurbanipal, a cidade a que Jonas foi enviado. Escavações acharam a biblioteca de Assurbanipal, com mais de 30 mil tabuinhas (inclusive o épico de Gilgamesh), os relevos de Laquis e o palácio de Senaqueribe. Naum 3 anuncia sua queda em 612 a.C.",
+  "image": "/arqueologia/nineveh.jpg",
+  "credit": {
+   "title": "Nineveh - Mashki Gate.jpg",
+   "author": "Omar Siddeeq Yousif",
+   "license": "CC BY-SA 4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Nineveh_-_Mashki_Gate.jpg"
+  }
+ },
+ {
+  "id": "babylon",
+  "name": "Babilônia",
+  "period": "Séc. VI a.C.",
+  "place": "Hila, Iraque",
+  "lat": 32.5425,
+  "lng": 44.4211,
+  "refs": [
+   "DAN.4.30",
+   "REV.18.2"
+  ],
+  "wiki": "https://en.wikipedia.org/wiki/Babylon",
+  "text": "Capital do império de Nabucodonosor, a cidade das listas de Daniel, do exílio e do Apocalipse. Escavações de Koldewey acharam o portão de Ishtar, a via das procissões e as bases do zigurate (a \"torre de Babel\"). Hoje está parcialmente reconstruída pelo regime de Saddam Hussein.",
+  "image": "/arqueologia/babylon.jpg",
+  "credit": {
+   "title": "Ishtar Gate.jpg",
+   "author": "David Stanley",
+   "license": "CC BY-SA 3.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Ishtar_Gate.jpg"
+  }
+ },
+ {
+  "id": "persepolis",
+  "name": "Persépolis",
+  "period": "Séc. VI a.C.",
+  "place": "Fars, Irã",
+  "lat": 29.935,
+  "lng": 52.89,
+  "refs": [
+   "EST.1.1",
+   "EZR.1.1"
+  ],
+  "wiki": "https://en.wikipedia.org/wiki/Persepolis",
+  "text": "Capital cerimonial dos reis persas Dario I e Xerxes I, fundada por volta de 518 a.C. Os relevos mostram delegações de todo o império levando tributos. Foi destruída por Alexandre em 330 a.C. O livro de Ester se passa na corte persa de Susã (Ester 1:2).",
+  "image": "/arqueologia/persepolis.jpg",
+  "credit": {
+   "title": "2018-09-21 Iran, Persepolis, Tachara (from the southeast).jpg",
+   "author": "Laurens R. Krol",
+   "license": "CC BY 4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:2018-09-21_Iran,_Persepolis,_Tachara_(from_the_southeast).jpg"
+  }
+ },
+ {
+  "id": "susa",
+  "name": "Susã",
+  "period": "Séc. V a.C.",
+  "place": "Cuzistão, Irã",
+  "lat": 32.1906,
+  "lng": 48.2578,
+  "refs": [
+   "NEH.1.1",
+   "EST.1.2"
+  ],
+  "wiki": "https://en.wikipedia.org/wiki/Susa",
+  "text": "Capital de inverno dos reis persas, onde viveram Neemias (Neemias 1:1) e Ester (Ester 1:2). Escavações acharam o palácio de Dario e o Código de Hamurábi. É também o cenário de Daniel 8:2.",
+  "image": "/arqueologia/susa.jpg",
+  "credit": {
+   "title": "History of Egypt, Chaldea, Syria, Babylonia and Assyria (1903) (14584070300).jpg",
+   "author": "Internet Archive Book Images",
+   "license": "Public domain (no known restrictions)",
+   "page": "https://commons.wikimedia.org/wiki/File:History_of_Egypt,_Chaldea,_Syria,_Babylonia_and_Assyria_(1903)_(14584070300).jpg"
+  }
+ },
+ {
+  "id": "hattusa",
+  "name": "Hattusa",
+  "period": "Séc. XIV a.C.",
+  "place": "Bogazkale, Turquia",
+  "lat": 40.0197,
+  "lng": 34.6153,
+  "refs": [
+   "GEN.23.10",
+   "2KI.7.6"
+  ],
+  "wiki": "https://en.wikipedia.org/wiki/Hattusa",
+  "text": "Capital do império hitita, na Turquia, com grandes muros, portões e uma biblioteca de tabuinhas em acádio e hitita. Os hititas aparecem na Bíblia como vizinhos de Abraão (Gênesis 23) e no tempo de Davi, onde Urias era \"hitita\" (2 Samuel 11).",
+  "image": "/arqueologia/hattusa.jpg",
+  "credit": {
+   "title": "Lion Gate, Hattusa 13 (cropped).jpg",
+   "author": "Carole Raddato from FRANKFURT, Germany",
+   "license": "CC BY-SA 2.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Lion_Gate,_Hattusa_13_(cropped).jpg"
+  }
+ },
+ {
+  "id": "karnak",
+  "name": "Karnak (relevo de Sisaque)",
+  "period": "Séc. X a.C.",
+  "place": "Luxor, Egito",
+  "lat": 25.7183,
+  "lng": 32.6583,
+  "refs": [
+   "1KI.14.25",
+   "2CH.12.2"
+  ],
+  "wiki": "https://en.wikipedia.org/wiki/Karnak",
+  "text": "Maior complexo de templos do antigo Egito, em Tebas. Numa parede está o relevo do faraó Sisaque (Sheshonq I) com a lista de cidades tomadas em Judá e Israel, por volta de 925 a.C., o que coincide com a invasão de Roboão em 1 Reis 14:25 e 2 Crônicas 12.",
+  "image": "/arqueologia/karnak.jpg",
+  "credit": {
+   "title": "Temple de Louxor 68.jpg",
+   "author": "René Hourdry",
+   "license": "CC BY-SA 4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Temple_de_Louxor_68.jpg"
+  }
+ },
+ {
+  "id": "tanis",
+  "name": "Tânis (Zoã)",
+  "period": "Séc. XI a.C.",
+  "place": "Delta do Nilo, Egito",
+  "lat": 30.9769,
+  "lng": 31.88,
+  "refs": [
+   "NUM.13.22",
+   "PSA.78.12"
+  ],
+  "wiki": "https://en.wikipedia.org/wiki/Tanis",
+  "text": "Cidade do delta do Nilo, capital do Egito no século XI a.C. Salmo 78:12 cita \"o campo de Zoã\" (Tânis) como cenário das maravilhas de Deus no Egito. Escavações de Montet, em 1939 e 1940, acharam tumbas reais com tesouros de ouro e prata.",
+  "image": "/arqueologia/tanis.jpg",
+  "credit": {
+   "title": "Ruins of Tanis.jpg",
+   "author": "Original uploader was Markh at en.wikipedia",
+   "license": "Public domain",
+   "page": "https://commons.wikimedia.org/wiki/File:Ruins_of_Tanis.jpg"
+  }
+ },
+ {
+  "id": "pi-ramesses",
+  "name": "Pi-Ramessés (Ramessés)",
+  "period": "Séc. XIII a.C.",
+  "place": "Delta do Nilo, Egito",
+  "lat": 30.7989,
+  "lng": 31.8358,
+  "refs": [
+   "EXO.1.11",
+   "EXO.12.37"
+  ],
+  "wiki": "https://en.wikipedia.org/wiki/Pi-Ramesses",
+  "text": "Capital do faraó Ramsés II no delta do Nilo (hoje Qantir), e provavelmente a \"Ramessés\" de Êxodo 1:11 e 12:37, uma das cidades-armazéns construídas pelos hebreus. Escavações acharam palácios, estábulos e oficinas de bronze.",
+  "image": "/arqueologia/pi-ramesses.jpg",
+  "credit": {
+   "title": "Kolossalstatue Qantir.JPG",
+   "author": "Iri-en-achti",
+   "license": "Public domain",
+   "page": "https://commons.wikimedia.org/wiki/File:Kolossalstatue_Qantir.JPG"
+  }
+ },
+ {
+  "id": "timna-valley",
+  "name": "Vale de Timna",
+  "period": "Idade do Bronze e do Ferro",
+  "place": "Arabá, Israel",
+  "lat": 29.7878,
+  "lng": 34.9889,
+  "refs": [
+   "NUM.10.29"
+  ],
+  "wiki": "https://en.wikipedia.org/wiki/Timna_Valley",
+  "text": "Vale do deserto de Arabá, ao norte de Eilat, com minas de cobre exploradas por milhares de anos. Foi encontrado um santuário egípcio à deusa Hator e, ao lado, um santuário midianita com uma serpente de cobre, o que lembra Números 21:9 e 10:29.",
+  "image": "/arqueologia/timna-valley.jpg",
+  "credit": {
+   "title": "Timna 7.JPG",
+   "author": "Little Savage",
+   "license": "Public domain",
+   "page": "https://commons.wikimedia.org/wiki/File:Timna_7.JPG"
+  }
+ },
+ {
+  "id": "tel-rehov",
+  "name": "Tel Reobe",
+  "period": "Séc. X a.C.",
+  "place": "Vale do Jordão, Israel",
+  "lat": 32.4572,
+  "lng": 35.5231,
+  "refs": [
+   "1KI.19.16"
+  ],
+  "wiki": "https://en.wikipedia.org/wiki/Tel_Rehov",
+  "text": "Grande cidade do vale do Jordão, onde foram achados mais de 30 colmeias de barro com abelhas do século X ou IX a.C. É a prova mais antiga de apicultura em Israel e ilumina a \"terra que mana leite e mel\" (Êxodo 3:8).",
+  "image": "/arqueologia/tel-rehov.jpg",
+  "credit": {
+   "title": "Ktovet recov AA.jpg",
+   "author": "דניאל ונטורה",
+   "license": "CC BY-SA 3.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Ktovet_recov_AA.jpg"
+  }
+ },
+ {
+  "id": "korazin",
+  "name": "Corazim",
+  "period": "Séc. I a IV d.C.",
+  "place": "Galileia, Israel",
+  "lat": 32.9111,
+  "lng": 35.5628,
+  "refs": [
+   "MAT.11.21"
+  ],
+  "wiki": "https://en.wikipedia.org/wiki/Chorazin",
+  "text": "Cidade da Galileia, perto de Cafarnaum, onde Jesus fez milagres e que ele repreendeu (Mateus 11:21). Restos mostram uma sinagoga de basalto negro, dos séculos III a IV, e casas antigas.",
+  "image": "/arqueologia/korazin.jpg",
+  "credit": {
+   "title": "Korazim-view.jpg",
+   "author": "Lev.Tsimbler",
+   "license": "CC BY-SA 4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Korazim-view.jpg"
+  }
+ },
+ {
+  "id": "nazareth-inscription",
+  "name": "Inscrição de Nazaré (edito contra a violação de túmulos)",
+  "period": "Séc. I d.C.",
+  "place": "Nazaré, Galileia",
+  "lat": 32.7067,
+  "lng": 35.3015,
+  "refs": [
+   "MAT.28.13"
+  ],
+  "wiki": "https://en.wikipedia.org/wiki/Nazareth_Inscription",
+  "text": "Placa de mármore com um édito imperial em grego que ordena castigo contra quem violar túmulos. É da primeira metade do século I, de um imperador que não é nomeado (Augusto, Tibério ou Cláudio), e foi levada a Paris em 1878; diz-se que veio de Nazaré. Alguns a ligam à reação romana ao túmulo vazio (Mateus 28:11-15), mas isso é só hipótese.",
+  "image": "/arqueologia/nazareth-inscription.jpg",
+  "credit": {
+   "title": "Cabinet des Médailes, Paris - Nazareth Edict.JPG",
+   "author": "Poulpy",
+   "license": "CC BY-SA 3.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Cabinet_des_M%C3%A9dailes,_Paris_-_Nazareth_Edict.JPG"
+  }
+ },
+ {
+  "id": "nazareth-village",
+  "name": "Nazaré (casa do século I)",
+  "period": "Séc. I d.C.",
+  "place": "Galileia, Israel",
+  "lat": 32.7019,
+  "lng": 35.3033,
+  "refs": [
+   "LUK.1.26",
+   "MAT.2.23"
+  ],
+  "wiki": "https://en.wikipedia.org/wiki/Nazareth",
+  "text": "Vila da Galileia onde Jesus cresceu (Lucas 2:39). Escavações mostram uma aldeia pequena de agricultores do século I, com cisternas, lagares e uma casa de pedra sob o convento das Irmãs de Nazaré. Não há prova de que fosse grande, o que combina com João 1:46.",
+  "image": "/arqueologia/nazareth-village.jpg",
+  "credit": {
+   "title": "Nazareth Panorama Dafna Tal IMOT (14532097313).jpg",
+   "author": "Israel_photo_gallery",
+   "license": "CC BY-SA 2.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Nazareth_Panorama_Dafna_Tal_IMOT_(14532097313).jpg"
+  }
+ },
+ {
+  "id": "tiberias",
+  "name": "Tiberíades",
+  "period": "Séc. I d.C.",
+  "place": "Mar da Galileia, Israel",
+  "lat": 32.7944,
+  "lng": 35.5333,
+  "refs": [
+   "JHN.6.1",
+   "JHN.21.1"
+  ],
+  "wiki": "https://en.wikipedia.org/wiki/Tiberias",
+  "text": "Cidade fundada por Herodes Antipas por volta de 20 d.C., às margens do mar da Galileia, que ele chamou assim em honra a Tibério. Depois de 135 tornou-se centro do judaísmo, onde foi escrito o Talmude de Jerusalém. João 6:23 e 21:1 a citam.",
+  "image": "/arqueologia/tiberias.jpg",
+  "credit": {
+   "title": "92250 tiberias PikiWiki Israel.jpg",
+   "author": "דוידי ורדי",
+   "license": "CC BY 2.5",
+   "page": "https://commons.wikimedia.org/wiki/File:92250_tiberias_PikiWiki_Israel.jpg"
+  }
+ },
+ {
+  "id": "holy-sepulchre",
+  "name": "Igreja do Santo Sepulcro",
+  "period": "Séc. IV d.C.",
+  "place": "Jerusalém, Israel",
+  "lat": 31.7783,
+  "lng": 35.2297,
+  "refs": [
+   "MAT.27.60",
+   "JHN.19.41"
+  ],
+  "wiki": "https://en.wikipedia.org/wiki/Church_of_the_Holy_Sepulchre",
+  "text": "Basílica construída pelo imperador Constantino por volta de 326-335 d.C. sobre o local que a tradição cristã de Jerusalém identificava com o Calvário e o túmulo de Jesus. Escavações mostraram que o lugar era uma pedreira fora dos muros do tempo de Jesus, com túmulos do século I (João 19:41).",
+  "image": "/arqueologia/holy-sepulchre.jpg",
+  "credit": {
+   "title": "Church of the Holy Sepulchre by Gerd Eichmann (cropped).jpg",
+   "author": "Gerd Eichmann",
+   "license": "CC BY-SA 4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Church_of_the_Holy_Sepulchre_by_Gerd_Eichmann_(cropped).jpg"
+  }
+ },
+ {
+  "id": "nativity-church",
+  "name": "Igreja da Natividade",
+  "period": "Séc. VI d.C.",
+  "place": "Belém, Cisjordânia",
+  "lat": 31.7043,
+  "lng": 35.2076,
+  "refs": [
+   "MAT.2.1",
+   "LUK.2.4"
+  ],
+  "wiki": "https://en.wikipedia.org/wiki/Church_of_the_Nativity",
+  "text": "Basílica construída no local em que a tradição cristã de Belém lembra o nascimento de Jesus. A primeira igreja é de Constantino (século IV); a atual é de Justiniano (século VI) e é uma das igrejas mais antigas em uso do mundo. Mateus 2 e Lucas 2 contam o nascimento.",
+  "image": "/arqueologia/nativity-church.jpg",
+  "credit": {
+   "title": "Church of the Nativity (7703592746).jpg",
+   "author": "Neil Ward",
+   "license": "CC BY 2.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Church_of_the_Nativity_(7703592746).jpg"
+  }
+ },
+ {
+  "id": "jacobs-well",
+  "name": "Poço de Jacó",
+  "period": "Séc. I d.C.",
+  "place": "Nablus, Cisjordânia",
+  "lat": 32.2133,
+  "lng": 35.2792,
+  "refs": [
+   "JHN.4.6"
+  ],
+  "wiki": "https://en.wikipedia.org/wiki/Jacob%27s_Well",
+  "text": "Poço antigo, de mais de 30 metros de profundidade, junto a Siquém, ligado a Jacó (Gênesis 33:19) e ao encontro de Jesus com a samaritana (João 4:6). A tradição cristã o conserva desde o século IV, e hoje está numa igreja ortodoxa.",
+  "image": "/arqueologia/jacobs-well.jpg",
+  "credit": {
+   "title": "Jacob's Well in 2013.jpg",
+   "author": "Jeremiah K Garrett",
+   "license": "CC BY-SA 3.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Jacob%27s_Well_in_2013.jpg"
+  }
+ },
+ {
+  "id": "emmaus-nicopolis",
+  "name": "Emaús-Nicópolis",
+  "period": "Séc. I d.C.",
+  "place": "Israel",
+  "lat": 31.8392,
+  "lng": 34.9894,
+  "refs": [
+   "LUK.24.13"
+  ],
+  "wiki": "https://en.wikipedia.org/wiki/Emmaus",
+  "text": "Cidade a oeste de Jerusalém, destruída em 70 d.C. e refeita pelos romanos como Nicópolis, uma das candidatas ao Emaús do caminho dos discípulos (Lucas 24:13). Outras são Abu Gosh e Motza; a distância de \"sessenta estádios\" não é resolvida.",
+  "image": "/arqueologia/emmaus-nicopolis.jpg",
+  "credit": {
+   "title": "Emmaus Nicopolis basilica.JPG",
+   "author": "Emmaus",
+   "license": "CC BY-SA 3.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Emmaus_Nicopolis_basilica.JPG"
+  }
+ },
+ {
+  "id": "bethany",
+  "name": "Betânia (Al-Eizariya)",
+  "period": "Séc. I d.C.",
+  "place": "Cisjordânia",
+  "lat": 31.77,
+  "lng": 35.2644,
+  "refs": [
+   "JHN.11.1"
+  ],
+  "wiki": "https://en.wikipedia.org/wiki/Bethany",
+  "text": "Aldeia no monte das Oliveiras onde moravam Maria, Marta e Lázaro, e onde Jesus ressuscitou Lázaro (João 11). Hoje é Al-Eizariya, que vem do nome árabe \"Lázaro\", e tem um túmulo venerado desde o século IV.",
+  "image": "/arqueologia/bethany.jpg",
+  "credit": {
+   "title": "הנוף למתחם אוגוסטה ויקטוריה.jpg",
+   "author": "Tomer hu",
+   "license": "CC BY-SA 3.0",
+   "page": "https://commons.wikimedia.org/wiki/File:%D7%94%D7%A0%D7%95%D7%A3_%D7%9C%D7%9E%D7%AA%D7%97%D7%9D_%D7%90%D7%95%D7%92%D7%95%D7%A1%D7%98%D7%94_%D7%95%D7%99%D7%A7%D7%98%D7%95%D7%A8%D7%99%D7%94.jpg"
+  }
+ },
+ {
+  "id": "gethsemane",
+  "name": "Getsêmani",
+  "period": "Séc. I d.C.",
+  "place": "Monte das Oliveiras, Jerusalém",
+  "lat": 31.7794,
+  "lng": 35.2402,
+  "refs": [
+   "MAT.26.36"
+  ],
+  "wiki": "https://en.wikipedia.org/wiki/Gethsemane",
+  "text": "Jardim ao pé do monte das Oliveiras, onde Jesus orou antes da prisão (Mateus 26:36). O nome vem do hebraico \"lagar de azeite\". Oliveiras muito antigas e uma gruta com lagares mostram o uso do lugar no século I.",
+  "image": "/arqueologia/gethsemane.jpg",
+  "credit": {
+   "title": "Jerusalem Gethsemane tango7174.jpg",
+   "author": "Tango7174",
+   "license": "CC BY-SA 4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Jerusalem_Gethsemane_tango7174.jpg"
+  }
+ },
+ {
+  "id": "temple-artemis",
+  "name": "Templo de Ártemis (Éfeso)",
+  "period": "Séc. VI a.C.",
+  "place": "Éfeso, Turquia",
+  "lat": 37.9497,
+  "lng": 27.3639,
+  "refs": [
+   "ACT.19.27"
+  ],
+  "wiki": "https://en.wikipedia.org/wiki/Temple_of_Artemis",
+  "text": "Um dos sete templos maravilhosos do mundo antigo, com mais de 120 colunas, em Éfeso. Atos 19 conta que os ourives, liderados por Demétrio, fizeram um tumulto por medo de perder o comércio das imagens da deusa. Resta uma única coluna remontada.",
+  "image": "/arqueologia/temple-artemis.jpg",
+  "credit": {
+   "title": "Miniaturk 009.jpg",
+   "author": "autor fotografie Zee Prime\n\nOriginal uploader was Zee Prime at cs.wikipedia",
+   "license": "CC BY-SA 3.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Miniaturk_009.jpg"
+  }
+ },
+ {
+  "id": "corinth-bema",
+  "name": "Corinto (Bema)",
+  "period": "Séc. I d.C.",
+  "place": "Peloponeso, Grécia",
+  "lat": 37.9053,
+  "lng": 22.8802,
+  "refs": [
+   "ACT.18.12"
+  ],
+  "wiki": "https://en.wikipedia.org/wiki/Ancient_Corinth",
+  "text": "Plataforma de pedra na praça de Corinto onde os magistrados romanos julgavam. Aqui os judeus levaram Paulo diante do procônsul Gálio, por volta de 51 d.C. (Atos 18:12). Foi achada uma inscrição com o nome de Erasto, tesoureiro da cidade (Romanos 16:23).",
+  "image": "/arqueologia/corinth-bema.jpg",
+  "credit": {
+   "title": "Ravel 1008.2.jpg",
+   "author": "CNG",
+   "license": "CC BY-SA 3.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Ravel_1008.2.jpg"
+  }
+ },
+ {
+  "id": "gallio-inscription",
+  "name": "Inscrição de Gálio (Delfos)",
+  "period": "c. 52 d.C.",
+  "place": "Delfos, Grécia",
+  "lat": 38.4824,
+  "lng": 22.501,
+  "refs": [
+   "ACT.18.12"
+  ],
+  "wiki": "https://en.wikipedia.org/wiki/Delphi_Inscription",
+  "text": "Fragmentos de uma carta do imperador Cláudio, achados em Delfos, que citam Lúcio Júnio Gálio como procônsul da Acaia. Permite datar o tempo de Paulo em Corinto (Atos 18:12) entre 51 e 52 d.C. e é um ponto firme na cronologia do Novo Testamento.",
+  "image": "/arqueologia/gallio-inscription.jpg",
+  "credit": {
+   "title": "Delphes Gallion.jpg",
+   "author": "Gérard",
+   "license": "CC BY-SA 4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Delphes_Gallion.jpg"
+  }
+ },
+ {
+  "id": "thessalonica",
+  "name": "Tessalônica",
+  "period": "Séc. I d.C.",
+  "place": "Macedônia, Grécia",
+  "lat": 40.6403,
+  "lng": 22.9356,
+  "refs": [
+   "ACT.17.1"
+  ],
+  "wiki": "https://en.wikipedia.org/wiki/Thessaloniki",
+  "text": "Capital da Macedônia, onde Paulo pregou na sinagoga por três sábados (Atos 17:1-9) e fundou a igreja a quem escreveu 1 e 2 Tessalonicenses. Restos do fórum romano e do Arco de Galério. Politarcas são citados em Atos 17:6 e em inscrições da cidade.",
+  "image": "/arqueologia/thessalonica.jpg",
+  "credit": {
+   "title": "Tessaloniki BW 2017-10-05 18-22-47.jpg",
+   "author": "Berthold Werner",
+   "license": "CC BY-SA 3.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Tessaloniki_BW_2017-10-05_18-22-47.jpg"
+  }
+ },
+ {
+  "id": "pergamon",
+  "name": "Pérgamo",
+  "period": "Séc. I d.C.",
+  "place": "Turquia",
+  "lat": 39.1325,
+  "lng": 27.1842,
+  "refs": [
+   "REV.2.12"
+  ],
+  "wiki": "https://en.wikipedia.org/wiki/Pergamon",
+  "text": "Cidade do Apocalipse, onde estava \"o trono de Satanás\" (Apocalipse 2:12-13). Tinha um grande altar a Zeus, templos ao imperador, uma biblioteca de 200 mil rolos e um santuário de Asclépio. O pergaminho recebeu o nome da cidade.",
+  "image": "/arqueologia/pergamon.jpg",
+  "credit": {
+   "title": "Acropolis - Bergama (Pergamon) - Turkey - 10 (5747249729).jpg",
+   "author": "Adam Jones from Kelowna, BC, Canada",
+   "license": "CC BY-SA 2.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Acropolis_-_Bergama_(Pergamon)_-_Turkey_-_10_(5747249729).jpg"
+  }
+ },
+ {
+  "id": "smyrna",
+  "name": "Esmirna",
+  "period": "Séc. I d.C.",
+  "place": "Izmir, Turquia",
+  "lat": 38.4186,
+  "lng": 27.1392,
+  "refs": [
+   "REV.2.8"
+  ],
+  "wiki": "https://en.wikipedia.org/wiki/Smyrna",
+  "text": "Cidade portuária (hoje Izmir), uma das sete igrejas do Apocalipse (2:8-11), elogiada por fidelidade na tribulação. Foi sede de Policarpo, discípulo de João, martirizado por volta de 155. Restam a ágora romana e um teatro.",
+  "image": "/arqueologia/smyrna.jpg",
+  "credit": {
+   "title": "Agora of Smyrna, built during the Hellenistic era at the base of Pagos Hill and totally rebuilt under Marcus Aurelius after the destructive 178 AD earthquake, Izmir, Turkey (18702047681).jpg",
+   "author": "Carole Raddato from FRANKFURT, Germany",
+   "license": "CC BY-SA 2.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Agora_of_Smyrna,_built_during_the_Hellenistic_era_at_the_base_of_Pagos_Hill_and_totally_rebuilt_under_Marcus_Aurelius_after_the_destructive_178_AD_earthquake,_Izmir,_Turkey_(18702047681).jpg"
+  }
+ },
+ {
+  "id": "sardis",
+  "name": "Sardes",
+  "period": "Séc. I d.C.",
+  "place": "Turquia",
+  "lat": 38.4883,
+  "lng": 28.0403,
+  "refs": [
+   "REV.3.1"
+  ],
+  "wiki": "https://en.wikipedia.org/wiki/Sardis",
+  "text": "Capital do reino da Lídia, uma das sete igrejas do Apocalipse (3:1-6), censurada por ter \"nome de que vive, mas está morta\". Escavações revelaram uma das maiores sinagogas antigas e o templo de Ártemis.",
+  "image": "/arqueologia/sardis.jpg",
+  "credit": {
+   "title": "The Bath-Gymnasium complex at Sardis, late 2nd - early 3rd century AD, Sardis, Turkey (17098680002).jpg",
+   "author": "Carole Raddato from FRANKFURT, Germany",
+   "license": "CC BY-SA 2.0",
+   "page": "https://commons.wikimedia.org/wiki/File:The_Bath-Gymnasium_complex_at_Sardis,_late_2nd_-_early_3rd_century_AD,_Sardis,_Turkey_(17098680002).jpg"
+  }
+ },
+ {
+  "id": "hierapolis",
+  "name": "Hierápolis",
+  "period": "Séc. I d.C.",
+  "place": "Pamukkale, Turquia",
+  "lat": 37.925,
+  "lng": 29.1258,
+  "refs": [
+   "COL.4.13"
+  ],
+  "wiki": "https://en.wikipedia.org/wiki/Hierapolis",
+  "text": "Cidade de águas termais ao lado de Laodiceia e Colossos (Colossenses 4:13). Tem um grande teatro, uma necrópole e o martírio de Filipe, segundo a tradição cristã. As fontes de calcário formaram as cascatas brancas de Pamukkale.",
+  "image": "/arqueologia/hierapolis.jpg",
+  "credit": {
+   "title": "Hierapolis 01.jpg",
+   "author": "Bernard Gagnon",
+   "license": "CC BY-SA 3.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Hierapolis_01.jpg"
+  }
+ },
+ {
+  "id": "antioch-pisidia",
+  "name": "Antioquia da Pisídia",
+  "period": "Séc. I d.C.",
+  "place": "Turquia",
+  "lat": 38.3061,
+  "lng": 31.1892,
+  "refs": [
+   "ACT.13.14"
+  ],
+  "wiki": "https://en.wikipedia.org/wiki/Antioch_of_Pisidia",
+  "text": "Colônia romana da Pisídia onde Paulo pregou na sinagoga e disse que se voltaria aos gentios (Atos 13:14-52). Escavações acharam a sinagoga, uma igreja do século IV e a via romana, a Via Sebaste, que levava a Icônio.",
+  "image": "/arqueologia/antioch-pisidia.jpg",
+  "credit": {
+   "title": "Antiocheia in Psidia.jpg",
+   "author": "Maderibeyza at Turkish Wikipedia",
+   "license": "CC BY-SA 3.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Antiocheia_in_Psidia.jpg"
+  }
+ },
+ {
+  "id": "antioch-syria",
+  "name": "Antioquia da Síria",
+  "period": "Séc. I d.C.",
+  "place": "Antáquia, Turquia",
+  "lat": 36.2047,
+  "lng": 36.1817,
+  "refs": [
+   "ACT.11.26",
+   "ACT.13.1"
+  ],
+  "wiki": "https://en.wikipedia.org/wiki/Antioch",
+  "text": "Terceira maior cidade do império romano, onde os discípulos foram chamados \"cristãos\" pela primeira vez (Atos 11:26) e de onde Paulo e Barnabé partiram em missão (Atos 13). Hoje é Antáquia (Turquia); restam uma gruta-igreja e mosaicos.",
+  "image": "/arqueologia/antioch-syria.jpg",
+  "credit": {
+   "title": "Antioch on the Orontes en.svg",
+   "author": "UndercoverClassicist",
+   "license": "CC BY-SA 4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Antioch_on_the_Orontes_en.svg"
+  }
+ }
+]
