@@ -211,3 +211,7 @@ Nenhum.
 ## Filipe Kids: story games (2026-11-29)
 - `components/kids/Games.tsx`: memory game (pairs from the story's own pictures) and "what happened first?" (order the scenes). Shown after the verse, before the end of each non-bedtime story; skippable, no timer, no score loss.
 - Game choice by age band; i18n keys `kids.game.*` in 4 languages. Unit tests 1027 pass, tsc/eslint clean.
+
+### Decisões tomadas — Filipe Kids liberado (2026-11-29)
+- O dono informou que a **revisão jurídica do Kids foi feita e aprovada**. Decisão: ligar `KIDS_ENABLED=on` em produção (`scripts/deploy-vercel.mjs` agora envia a variável).
+- **Atenção:** os 60 textos continuam como rascunho (nenhum com as duas aprovações de pessoas diferentes em `/admin/kids`); até serem publicados, o catálogo público fica vazio. O plano Família segue inativo até o dono definir o preço.
