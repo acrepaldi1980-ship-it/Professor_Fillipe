@@ -3,7 +3,7 @@
 // Filipe Kids: what the child sees. No text field, no chat with the AI, no outside link, no ads, no purchases, no ranking. Everything is written beforehand and published after two human reviews.
 // The only way out is the guardian's PIN. Choices are touches on ready options.
 import Link from "next/link";
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { kidsContent, kidsExit, kidsHome, kidsUnlock, getKids, type KidsItem, type KidsProfile } from "@/lib/api-client";
 import { Art } from "@/components/kids/art";
 import { Scene } from "@/components/kids/Scene";
