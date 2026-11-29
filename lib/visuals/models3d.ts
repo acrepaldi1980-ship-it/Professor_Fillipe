@@ -21,6 +21,7 @@ export interface Model3D {
 
 import { MODELS_3D_EXTRA } from "./models3d-extra";
 import { MODELS_3D_EXTRA2 } from "./models3d-extra2";
+import { MODELS_3D_EXTRA3 } from "./models3d-extra3";
 
 const CORE_MODELS_3D: Model3D[] = [
   { id: "ark_covenant", name: "A Arca da Aliança", camera: [3.4, 2.6, 4.6],
@@ -61,7 +62,7 @@ const CORE_MODELS_3D: Model3D[] = [
     ] },
 ];
 
-export const MODELS_3D: Model3D[] = [...CORE_MODELS_3D, ...MODELS_3D_EXTRA, ...MODELS_3D_EXTRA2];
+export const MODELS_3D: Model3D[] = [...CORE_MODELS_3D, ...MODELS_3D_EXTRA, ...MODELS_3D_EXTRA2, ...MODELS_3D_EXTRA3];
 
 /** Themes of the catalog, so the student can browse by subject (the models built in code; uploaded ones carry their own theme). */
 export const THEME_OF: Record<string, string> = {
@@ -70,5 +71,7 @@ export const THEME_OF: Record<string, string> = {
   four_room_house: "Vida no tempo da Bíblia", synagogue_first_century: "Vida no tempo da Bíblia", jerusalem_herod: "Vida no tempo da Bíblia",
   empty_tomb: "Jesus e os Evangelhos", bethesda_pool: "Jesus e os Evangelhos", galilee_boat: "Jesus e os Evangelhos", upper_room: "Jesus e os Evangelhos", jacob_well: "Jesus e os Evangelhos",
   paul_ship: "Atos e as viagens de Paulo",
+  sheepfold: "Jesus e os Evangelhos", passover_table: "Antigo Testamento", cana_jars: "Jesus e os Evangelhos", olive_press: "Jesus e os Evangelhos",
+  israel_camp: "Antigo Testamento", city_gate: "Vida no tempo da Bíblia", threshing_floor: "Vida no tempo da Bíblia", qumran_scriptorium: "Vida no tempo da Bíblia",
 };
 export const themeOf = (id: string) => THEME_OF[id] ?? "Outros";

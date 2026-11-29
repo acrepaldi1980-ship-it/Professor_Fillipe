@@ -14,6 +14,7 @@ import { Ground, Studio } from "./scenes3d/scenes";
 import { ArkScene, TabernacleScene, TempleScene } from "./scenes3d/scenes";
 import { EXTRA_SCENES } from "./scenes3d/scenes-extra";
 import { EXTRA_SCENES_2 } from "./scenes3d/scenes-extra2";
+import { EXTRA_SCENES_3 } from "./scenes3d/scenes-extra3";
 
 const reduced = () => typeof window !== "undefined" && window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
 
@@ -49,7 +50,7 @@ export default function Model3DView({ modelId, onOpenRef, remote, onPick }: { mo
   const model = code ?? (rm ? asModel(rm) : undefined);
   const [sel, setSel] = useState<Hotspot | null>(null);
   if (!model) return failed ? <p role="alert" className="text-sm">{t("model3d.error")}</p> : <p role="status" className="text-sm text-muted">{t("word.loading")}</p>;
-  const Scene = code ? (EXTRA_SCENES[model.id] ?? EXTRA_SCENES_2[model.id] ?? (model.id === "ark_covenant" ? ArkScene : model.id === "tabernacle" ? TabernacleScene : TempleScene)) : () => (rm?.file_url ? <GlbScene url={rm.file_url} onPick={onPick} /> : null);
+  const Scene = code ? (EXTRA_SCENES[model.id] ?? EXTRA_SCENES_2[model.id] ?? EXTRA_SCENES_3[model.id] ?? (model.id === "ark_covenant" ? ArkScene : model.id === "tabernacle" ? TabernacleScene : TempleScene)) : () => (rm?.file_url ? <GlbScene url={rm.file_url} onPick={onPick} /> : null);
   return (
     <figure className="flex h-full min-h-[360px] flex-col gap-2" aria-label={model.name}>
       <div className="min-h-[280px] flex-1 overflow-hidden rounded-control border border-line bg-[#e9dfc8]" role="img" aria-label={model.alt}>
