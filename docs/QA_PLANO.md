@@ -25,3 +25,20 @@ Os testes criam usuários descartáveis pela API de gestão do Supabase (`script
 7. **Caderno e revisão**: o que se salva em qualquer tela volta intacto no Caderno, com a referência.
 8. **Idiomas**: trocar entre português, inglês, espanhol e italiano mantém a tela e traduz os nomes dos livros nas referências.
 9. **Voltar/avançar do navegador e recarregar** em cada tela com parâmetro na URL (`?id=`, `?r=`, `?e=`): o conteúdo continua o mesmo.
+
+## Resultado da rodada de 29/11/2026 (sem login)
+| Verificação | Resultado |
+| --- | --- |
+| Lint (`--max-warnings 0`), tipos, portabilidade, build estático | passam |
+| Testes de unidade | **1.012 de 1.012** em 97 arquivos |
+| Chamadas de visitante a todas as rotas da API (74 rotas, 4 métodos, 296 chamadas) | **0 problemas**: nenhuma 5xx, nenhuma rota protegida abre para visitante |
+| Páginas públicas (início, termos, privacidade, fontes e licenças, como citamos, instalar, feedback, login) em celular e computador: links, botões, imagens, nomes acessíveis, rolagem, erros do navegador | **0 problemas** em 434 verificações |
+| Arqueologia: 101 itens com imagem servida, crédito (autor, licença, página do Commons) e referências válidas | passam |
+
+**Defeitos reais encontrados e corrigidos:**
+1. O botão "Entrar com Google" levava a uma página de erro (`Unsupported provider: missing OAuth secret`): o Google está ligado no Supabase, mas sem o Client Secret. O botão agora só aparece com `NEXT_PUBLIC_GOOGLE_LOGIN=on`. **Para ligar de volta:** configurar o Google em Supabase → Authentication → Providers (Client ID e Secret) e definir a variável.
+2. Três itens da arqueologia (Ostraca de Samaria, Maqueronte, Tel Arad) tinham crédito sem autor: agora dizem "Autor não informado no Commons (ver a página)".
+3. O código de Naum estava errado (`NAH`, o correto é `NAM`) em Nínive.
+4. O lint da raiz varria a pasta gerada da Cloudflare (`.open-next`): agora é ignorada.
+
+**Ainda NÃO coberto (precisa do token do Supabase):** as telas do app com login (Estudo, Atlas, Teologia, Rádio, Kids, Caderno, Revisão, Trilhas, Planos, Igreja, Admin), os fluxos de ponta a ponta e o contrato da API com os 3 papéis. Roteiro em "Roteiro de nada perde a referência", acima.
