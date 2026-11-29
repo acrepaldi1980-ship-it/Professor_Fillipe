@@ -13,7 +13,7 @@ export const MODELS_3D_EXTRA3: Model3D[] = [
       { id: "shepherd", label: "O pastor", text: "O bom pastor dá a vida pelas ovelhas, procura a que se perdeu e a traz de volta nos ombros.", refs: ["JHN.10.11", "LUK.15.4-LUK.15.6"], at: [0.55, 1.9, -3.3] },
       { id: "staff", label: "O cajado", text: "A vara e o cajado do pastor conduziam, defendiam e consolavam.", refs: ["PSA.23.4"], at: [0.95, 1.6, -3.3] },
     ] },
-  { id: "passover_table", name: "A mesa da Páscoa", camera: [3, 4, 6],
+  { id: "passover_table", name: "A mesa da Páscoa", camera: [3.2, 4.6, 8.2],
     alt: "Modelo 3D de uma mesa baixa de madeira com um cordeiro assado, pães sem fermento, ervas amargas e uma taça, e ao lado a porta de uma casa com o sangue marcado nos dois batentes e na verga.",
     note: "Êxodo 12: o cordeiro sem defeito, o sangue nos batentes, o pão sem fermento e as ervas amargas. A mesa é esquemática: a primeira Páscoa foi comida às pressas, em pé, e o texto não descreve a mesa.",
     hotspots: [
@@ -23,7 +23,7 @@ export const MODELS_3D_EXTRA3: Model3D[] = [
       { id: "door", label: "O sangue na porta", text: "O sangue nos dois batentes e na verga era o sinal: quando o Senhor visse o sangue, passaria por cima daquela casa.", refs: ["EXO.12.7", "EXO.12.13"], at: [-2.55, 2.3, -0.8] },
       { id: "meaning", label: "A festa para sempre", text: "A Páscoa seria lembrada de geração em geração. Paulo vê em Cristo a nossa Páscoa.", refs: ["EXO.12.14", "1CO.5.7-1CO.5.8"], at: [0, 1.6, 0] },
     ] },
-  { id: "cana_jars", name: "As seis talhas de Caná", camera: [0, 4, 8],
+  { id: "cana_jars", name: "As seis talhas de Caná", camera: [0, 4.6, 12.5],
     alt: "Modelo 3D de seis talhas de pedra em fila sobre um piso de pedra: as três primeiras com água clara e as três últimas com vinho escuro, e um cântaro à parte.",
     note: "João 2:6 diz que eram seis talhas de pedra para as purificações dos judeus, de duas a três metretas cada uma. A cena mostra três com água e três com vinho só para ensinar; o texto não diz em que ordem o vinho apareceu.",
     hotspots: [
@@ -41,7 +41,7 @@ export const MODELS_3D_EXTRA3: Model3D[] = [
       { id: "jars", label: "Os cântaros", text: "O azeite era guardado em vasos de barro, para a cozinha, a luz, o cuidado do corpo e a unção.", refs: ["1KI.17.14", "PSA.23.5"], at: [-1.6, 0.9, 1.3] },
       { id: "gethsemane", label: "Getsêmani", text: "Jesus foi com os discípulos a um lugar chamado Getsêmani, entre as oliveiras, e orou ali antes de ser preso.", refs: ["MAT.26.36-MAT.26.39", "LUK.22.39-LUK.22.44"], at: [2.6, 2.4, -1.5] },
     ] },
-  { id: "israel_camp", name: "O acampamento de Israel", camera: [0, 16, 15],
+  { id: "israel_camp", name: "O acampamento de Israel", camera: [0, 21, 19],
     alt: "Modelo 3D do acampamento de Israel visto de cima: no centro o Tabernáculo com o pátio, em volta as tendas dos levitas, e ao redor, com três tribos de cada lado, as tendas das doze tribos com suas bandeiras.",
     note: "Números 2 diz como as tribos acampavam: três ao leste, ao sul, ao oeste e ao norte, a certa distância da tenda. O texto não dá a distância exata nem a forma das tendas; aqui são esquemáticas, e a ordem dos lados segue Números 2.",
     hotspots: [
@@ -51,7 +51,7 @@ export const MODELS_3D_EXTRA3: Model3D[] = [
       { id: "banners", label: "As bandeiras", text: "Cada um acampava junto à sua bandeira e ao estandarte da sua família.", refs: ["NUM.2.2", "NUM.2.34"], at: [6.4, 1.6, 0] },
       { id: "twelve", label: "As doze tribos", text: "Doze tribos, uma família: o povo da aliança, organizado e conduzido por Deus no deserto.", refs: ["NUM.1.1-NUM.1.4", "NUM.2.32-NUM.2.34"], at: [0, 2.2, -6.8] },
     ] },
-  { id: "city_gate", name: "A porta da cidade", camera: [0, 4, 9],
+  { id: "city_gate", name: "A porta da cidade", camera: [0, 5, 14],
     alt: "Modelo 3D da porta de uma cidade antiga: duas torres de pedra com uma passagem coberta, portas de madeira nas duas pontas e bancos de pedra dentro, onde dez homens estão sentados.",
     note: "As portas das cidades eram o lugar de negócios e de justiça. O livro de Rute mostra Boaz reunindo dez anciãos na porta. A planta é esquemática, a partir das portas de Megido, Hazor e Gezer.",
     hotspots: [

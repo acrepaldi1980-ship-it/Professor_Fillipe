@@ -69,7 +69,7 @@ try {
   say("the GLB file is served publicly and is a real GLB", fileRes.ok && head === "glTF");
   const list = await (await fetch(`${BASE}/api/v1/visuals/models`)).json();
   const mine = list.models.find((m) => m.id === "casa_de_pedro");
-  say("student catalog lists built-in and uploaded models (22 = 20 + 1 test model + any existing)", list.models.filter((m) => m.source === "code").length === 20 && !!mine && mine.source === "upload");
+  say("student catalog lists built-in and uploaded models (30 = 28 + 1 test model + any existing)", list.models.filter((m) => m.source === "code").length === 28 && !!mine && mine.source === "upload");
   say("catalog has themes to browse by", list.themes.includes("Jesus e os Evangelhos") && list.themes.length >= 4);
   const full = (await (await fetch(`${BASE}/api/v1/visuals/models?id=casa_de_pedro`)).json()).model;
   say("one uploaded model comes with hotspots, camera, license and sources", full?.hotspots?.length === 1 && full.license === "CC0 1.0" && full.sources.length === 1 && full.camera.length === 3);
