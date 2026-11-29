@@ -12,7 +12,7 @@ for (const lang of langs) {
     if (await cachedExplain(t.id, lang)) { skip++; continue; }
     const t0 = Date.now();
     let ex = await writeExplain(t.id, lang).catch(() => null);
-    if (!ex) { await new Promise((r) => setTimeout(r, 4000)); ex = await writeExplain(t.id, lang).catch(() => null); }
+    if (!ex) { await new Promise((r) => setTimeout(r, 30000)); ex = await writeExplain(t.id, lang).catch(() => null); if (!ex) await new Promise((r) => setTimeout(r, 60000)); }
     if (ex) { ok++; console.log(`OK   ${lang} ${t.id} (${Date.now() - t0} ms)`); } else { fail++; console.log(`FAIL ${lang} ${t.id}`); }
     await new Promise((r) => setTimeout(r, 1500));
   }
