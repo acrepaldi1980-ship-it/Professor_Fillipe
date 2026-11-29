@@ -374,3 +374,529 @@ Toda obra ingerida na base precisa de uma ficha aqui antes de ser habilitada (`w
 | Tradução para Tradutores, NT (`por_tftp_nt`) | CC BY-SA 4.0 (Ellis W. Deibler, Jr.), obra derivada marcada | idem; texto sem alterações |
 | Bíblia Portuguesa Mundial, deuterocanônicos (`por_mundial_dc`) | Domínio público | idem |
 | Hodge, Systematic Theology 1 a 3; Finney, Lectures on Systematic Theology; Schaff, Creeds of Christendom 1 a 3 | Domínio público (autores falecidos até 1893, edições até 1877) | portão `lib/knowledge/licenses.ts`; origem CCEL; ficha em `source_catalog` |
+
+## Obras do Projeto Gutenberg ingeridas em 28 e 29/11/2026 (história, geografia e arqueologia)
+
+Fichas geradas a partir do catálogo (`source_catalog`, Neon) pelo portão de licenças `lib/knowledge/licenses.ts`: obra publicada nos EUA até 1930 e autor morto há mais de 70 anos. Origem: Project Gutenberg (domínio público nos EUA e nos países de vida mais 70 anos). Coleta em 2026-11-29. Obras em inglês, com tradução automática sob demanda e rótulo na tela.
+
+## pg_10478 — Beacon Lights of History, Volume 02: Jewish Heroes and Prophets
+- Autor(es): Lord, John
+- Edição e ano de publicação: 1894
+- Licença: public_domain (domínio público)
+- Crédito exigido (texto exato): Texto de domínio público (autores e tradutores falecidos até 1894). Fonte: Project Gutenberg, ebook nº 10478 (https://www.gutenberg.org/ebooks/10478); texto-base de Lord, John, 1810-1894.
+- Fonte (URL): https://www.gutenberg.org/ebooks/10478
+- Data da coleta: 2026-11-29
+- Observações: tipo history, idioma en.
+
+## pg_10887 — Babylonian and Assyrian Literature
+- Autor(es): Wilson, Epiphanius
+- Edição e ano de publicação: 1916
+- Licença: public_domain (domínio público)
+- Crédito exigido (texto exato): Texto de domínio público (autores e tradutores falecidos até 1916). Fonte: Project Gutenberg, ebook nº 10887 (https://www.gutenberg.org/ebooks/10887); texto-base de Wilson, Epiphanius, 1845-1916.
+- Fonte (URL): https://www.gutenberg.org/ebooks/10887
+- Data da coleta: 2026-11-29
+- Observações: tipo history, idioma en.
+
+## pg_10924 — The Lands of the Saracen Pictures of Palestine, Asia Minor, Sicily, and Spain
+- Autor(es): Taylor, Bayard
+- Edição e ano de publicação: 1878
+- Licença: public_domain (domínio público)
+- Crédito exigido (texto exato): Texto de domínio público (autores e tradutores falecidos até 1878). Fonte: Project Gutenberg, ebook nº 10924 (https://www.gutenberg.org/ebooks/10924); texto-base de Taylor, Bayard, 1825-1878.
+- Fonte (URL): https://www.gutenberg.org/ebooks/10924
+- Data da coleta: 2026-11-29
+- Observações: tipo history, idioma en.
+
+## pg_11701 — The Makers and Teachers of Judaism From the Fall of Jerusalem to the Death of Herod the Great
+- Autor(es): Kent, Charles Foster
+- Edição e ano de publicação: 1925
+- Licença: public_domain (domínio público)
+- Crédito exigido (texto exato): Texto de domínio público (autores e tradutores falecidos até 1925). Fonte: Project Gutenberg, ebook nº 11701 (https://www.gutenberg.org/ebooks/11701); texto-base de Kent, Charles Foster, 1867-1925.
+- Fonte (URL): https://www.gutenberg.org/ebooks/11701
+- Data da coleta: 2026-11-29
+- Observações: tipo history, idioma en.
+
+## pg_12434 — Twelve Studies on the Making of a Nation: The Beginnings of Israel's History
+- Autor(es): Kent, Charles Foster; Jenks, Jeremiah Whipple
+- Edição e ano de publicação: 1929
+- Licença: public_domain (domínio público)
+- Crédito exigido (texto exato): Texto de domínio público (autores e tradutores falecidos até 1929). Fonte: Project Gutenberg, ebook nº 12434 (https://www.gutenberg.org/ebooks/12434); texto-base de Kent, Charles Foster, 1867-1925.
+- Fonte (URL): https://www.gutenberg.org/ebooks/12434
+- Data da coleta: 2026-11-29
+- Observações: tipo history, idioma en.
+
+## pg_12561 — A Visit to the Holy Land, Egypt, and Italy
+- Autor(es): Pfeiffer, Ida; Dulcken, H. W. (Henry William)
+- Edição e ano de publicação: 1894
+- Licença: public_domain (domínio público)
+- Crédito exigido (texto exato): Texto de domínio público (autores e tradutores falecidos até 1894). Fonte: Project Gutenberg, ebook nº 12561 (https://www.gutenberg.org/ebooks/12561); texto-base de Pfeiffer, Ida, 1797-1858.
+- Fonte (URL): https://www.gutenberg.org/ebooks/12561
+- Data da coleta: 2026-11-29
+- Observações: tipo history, idioma en.
+
+## pg_12976 — Early Israel and the Surrounding Nations
+- Autor(es): Sayce, A. H. (Archibald Henry)
+- Edição e ano de publicação: 1933
+- Licença: public_domain (domínio público)
+- Crédito exigido (texto exato): Texto de domínio público (autores e tradutores falecidos até 1933). Fonte: Project Gutenberg, ebook nº 12976 (https://www.gutenberg.org/ebooks/12976); texto-base de Sayce, A. H. (Archibald Henry), 1845-1933.
+- Fonte (URL): https://www.gutenberg.org/ebooks/12976
+- Data da coleta: 2026-11-29
+- Observações: tipo history, idioma en.
+
+## pg_13678 — Chapters on Jewish literature
+- Autor(es): Abrahams, Israel
+- Edição e ano de publicação: 1925
+- Licença: public_domain (domínio público)
+- Crédito exigido (texto exato): Texto de domínio público (autores e tradutores falecidos até 1925). Fonte: Project Gutenberg, ebook nº 13678 (https://www.gutenberg.org/ebooks/13678); texto-base de Abrahams, Israel, 1858-1925.
+- Fonte (URL): https://www.gutenberg.org/ebooks/13678
+- Data da coleta: 2026-11-29
+- Observações: tipo history, idioma en.
+
+## pg_14328 — The Consolation of Philosophy
+- Autor(es): Boethius; James, H. R. (Henry Rosher)
+- Edição e ano de publicação: 1931
+- Licença: public_domain (domínio público)
+- Crédito exigido (texto exato): Texto de domínio público (autores e tradutores falecidos até 1931). Fonte: Project Gutenberg, ebook nº 14328 (https://www.gutenberg.org/ebooks/14328); texto-base de Boethius, 480-525?.
+- Fonte (URL): https://www.gutenberg.org/ebooks/14328
+- Data da coleta: 2026-11-29
+- Observações: tipo philosophy, idioma en.
+
+## pg_14400 — Manual of Egyptian Archaeology and Guide to the Study of Antiquities in Egypt
+- Autor(es): Maspero, G. (Gaston); Edwards, Amelia B.
+- Edição e ano de publicação: 1916
+- Licença: public_domain (domínio público)
+- Crédito exigido (texto exato): Texto de domínio público (autores e tradutores falecidos até 1916). Fonte: Project Gutenberg, ebook nº 14400 (https://www.gutenberg.org/ebooks/14400); texto-base de Maspero, G. (Gaston), 1846-1916.
+- Fonte (URL): https://www.gutenberg.org/ebooks/14400
+- Data da coleta: 2026-11-29
+- Observações: tipo archaeology, idioma en.
+
+## pg_14405 — Patriarchal Palestine
+- Autor(es): Sayce, A. H. (Archibald Henry)
+- Edição e ano de publicação: 1933
+- Licença: public_domain (domínio público)
+- Crédito exigido (texto exato): Texto de domínio público (autores e tradutores falecidos até 1933). Fonte: Project Gutenberg, ebook nº 14405 (https://www.gutenberg.org/ebooks/14405); texto-base de Sayce, A. H. (Archibald Henry), 1845-1933.
+- Fonte (URL): https://www.gutenberg.org/ebooks/14405
+- Data da coleta: 2026-11-29
+- Observações: tipo history, idioma en.
+
+## pg_15663 — Ancient Egypt
+- Autor(es): Rawlinson, George; Gilman, Arthur
+- Edição e ano de publicação: 1909
+- Licença: public_domain (domínio público)
+- Crédito exigido (texto exato): Texto de domínio público (autores e tradutores falecidos até 1909). Fonte: Project Gutenberg, ebook nº 15663 (https://www.gutenberg.org/ebooks/15663); texto-base de Rawlinson, George, 1812-1902.
+- Fonte (URL): https://www.gutenberg.org/ebooks/15663
+- Data da coleta: 2026-11-29
+- Observações: tipo history, idioma en.
+
+## pg_16161 — The Seven Great Monarchies Of The Ancient Eastern World, Vol 1: Chaldaea The History, Geography, And Antiquities Of Chaldaea, Assyria, Babylon, Media, Persia, Parthia, And Sassanian or New Persian Emp
+- Autor(es): Rawlinson, George
+- Edição e ano de publicação: 1902
+- Licença: public_domain (domínio público)
+- Crédito exigido (texto exato): Texto de domínio público (autores e tradutores falecidos até 1902). Fonte: Project Gutenberg, ebook nº 16161 (https://www.gutenberg.org/ebooks/16161); texto-base de Rawlinson, George, 1812-1902.
+- Fonte (URL): https://www.gutenberg.org/ebooks/16161
+- Data da coleta: 2026-11-29
+- Observações: tipo history, idioma en.
+
+## pg_16162 — The Seven Great Monarchies Of The Ancient Eastern World, Vol 2: Assyria The History, Geography, And Antiquities Of Chaldaea, Assyria, Babylon, Media, Persia, Parthia, And Sassanian or New Persian Empi
+- Autor(es): Rawlinson, George
+- Edição e ano de publicação: 1902
+- Licença: public_domain (domínio público)
+- Crédito exigido (texto exato): Texto de domínio público (autores e tradutores falecidos até 1902). Fonte: Project Gutenberg, ebook nº 16162 (https://www.gutenberg.org/ebooks/16162); texto-base de Rawlinson, George, 1812-1902.
+- Fonte (URL): https://www.gutenberg.org/ebooks/16162
+- Data da coleta: 2026-11-29
+- Observações: tipo history, idioma en.
+
+## pg_16163 — The Seven Great Monarchies Of The Ancient Eastern World, Vol 3: Media The History, Geography, And Antiquities Of Chaldaea, Assyria, Babylon, Media, Persia, Parthia, And Sassanian or New Persian Empire
+- Autor(es): Rawlinson, George
+- Edição e ano de publicação: 1902
+- Licença: public_domain (domínio público)
+- Crédito exigido (texto exato): Texto de domínio público (autores e tradutores falecidos até 1902). Fonte: Project Gutenberg, ebook nº 16163 (https://www.gutenberg.org/ebooks/16163); texto-base de Rawlinson, George, 1812-1902.
+- Fonte (URL): https://www.gutenberg.org/ebooks/16163
+- Data da coleta: 2026-11-29
+- Observações: tipo history, idioma en.
+
+## pg_16164 — The Seven Great Monarchies Of The Ancient Eastern World, Vol 4: Babylon The History, Geography, And Antiquities Of Chaldaea, Assyria, Babylon, Media, Persia, Parthia, And Sassanian or New Persian Empi
+- Autor(es): Rawlinson, George
+- Edição e ano de publicação: 1902
+- Licença: public_domain (domínio público)
+- Crédito exigido (texto exato): Texto de domínio público (autores e tradutores falecidos até 1902). Fonte: Project Gutenberg, ebook nº 16164 (https://www.gutenberg.org/ebooks/16164); texto-base de Rawlinson, George, 1812-1902.
+- Fonte (URL): https://www.gutenberg.org/ebooks/16164
+- Data da coleta: 2026-11-29
+- Observações: tipo history, idioma en.
+
+## pg_16165 — The Seven Great Monarchies Of The Ancient Eastern World, Vol 5: Persia The History, Geography, And Antiquities Of Chaldaea, Assyria, Babylon, Media, Persia, Parthia, And Sassanian or New Persian Empir
+- Autor(es): Rawlinson, George
+- Edição e ano de publicação: 1902
+- Licença: public_domain (domínio público)
+- Crédito exigido (texto exato): Texto de domínio público (autores e tradutores falecidos até 1902). Fonte: Project Gutenberg, ebook nº 16165 (https://www.gutenberg.org/ebooks/16165); texto-base de Rawlinson, George, 1812-1902.
+- Fonte (URL): https://www.gutenberg.org/ebooks/16165
+- Data da coleta: 2026-11-29
+- Observações: tipo history, idioma en.
+
+## pg_16166 — The Seven Great Monarchies Of The Ancient Eastern World, Vol 6: Parthia The History, Geography, And Antiquities Of Chaldaea, Assyria, Babylon, Media, Persia, Parthia, And Sassanian or New Persian Empi
+- Autor(es): Rawlinson, George
+- Edição e ano de publicação: 1902
+- Licença: public_domain (domínio público)
+- Crédito exigido (texto exato): Texto de domínio público (autores e tradutores falecidos até 1902). Fonte: Project Gutenberg, ebook nº 16166 (https://www.gutenberg.org/ebooks/16166); texto-base de Rawlinson, George, 1812-1902.
+- Fonte (URL): https://www.gutenberg.org/ebooks/16166
+- Data da coleta: 2026-11-29
+- Observações: tipo history, idioma en.
+
+## pg_16167 — The Seven Great Monarchies Of The Ancient Eastern World, Vol 7: The Sassanian or New Persian Empire The History, Geography, And Antiquities Of Chaldaea, Assyria, Babylon, Media, Persia, Parthia, And S
+- Autor(es): Rawlinson, George
+- Edição e ano de publicação: 1902
+- Licença: public_domain (domínio público)
+- Crédito exigido (texto exato): Texto de domínio público (autores e tradutores falecidos até 1902). Fonte: Project Gutenberg, ebook nº 16167 (https://www.gutenberg.org/ebooks/16167); texto-base de Rawlinson, George, 1812-1902.
+- Fonte (URL): https://www.gutenberg.org/ebooks/16167
+- Data da coleta: 2026-11-29
+- Observações: tipo history, idioma en.
+
+## pg_16653 — Myths of Babylonia and Assyria
+- Autor(es): Mackenzie, Donald A. (Donald Alexander)
+- Edição e ano de publicação: 1936
+- Licença: public_domain (domínio público)
+- Crédito exigido (texto exato): Texto de domínio público (autores e tradutores falecidos até 1936). Fonte: Project Gutenberg, ebook nº 16653 (https://www.gutenberg.org/ebooks/16653); texto-base de Mackenzie, Donald A. (Donald Alexander), 1873-1936.
+- Fonte (URL): https://www.gutenberg.org/ebooks/16653
+- Data da coleta: 2026-11-29
+- Observações: tipo history, idioma en.
+
+## pg_17321 — History of Egypt, Chaldea, Syria, Babylonia, and Assyria in the Light of Recent Discovery
+- Autor(es): King, L. W. (Leonard William); Hall, H. R. (Harry Reginald)
+- Edição e ano de publicação: 1930
+- Licença: public_domain (domínio público)
+- Crédito exigido (texto exato): Texto de domínio público (autores e tradutores falecidos até 1930). Fonte: Project Gutenberg, ebook nº 17321 (https://www.gutenberg.org/ebooks/17321); texto-base de King, L. W. (Leonard William), 1869-1919.
+- Fonte (URL): https://www.gutenberg.org/ebooks/17321
+- Data da coleta: 2026-11-29
+- Observações: tipo history, idioma en.
+
+## pg_19378 — Oriental Encounters: Palestine and Syria, 1894-6
+- Autor(es): Pickthall, Marmaduke William
+- Edição e ano de publicação: 1936
+- Licença: public_domain (domínio público)
+- Crédito exigido (texto exato): Texto de domínio público (autores e tradutores falecidos até 1936). Fonte: Project Gutenberg, ebook nº 19378 (https://www.gutenberg.org/ebooks/19378); texto-base de Pickthall, Marmaduke William, 1875-1936.
+- Fonte (URL): https://www.gutenberg.org/ebooks/19378
+- Data da coleta: 2026-11-29
+- Observações: tipo history, idioma en.
+
+## pg_2030 — Legends of Babylon and Egypt in Relation to Hebrew Tradition
+- Autor(es): King, L. W. (Leonard William)
+- Edição e ano de publicação: 1919
+- Licença: public_domain (domínio público)
+- Crédito exigido (texto exato): Texto de domínio público (autores e tradutores falecidos até 1919). Fonte: Project Gutenberg, ebook nº 2030 (https://www.gutenberg.org/ebooks/2030); texto-base de King, L. W. (Leonard William), 1869-1919.
+- Fonte (URL): https://www.gutenberg.org/ebooks/2030
+- Data da coleta: 2026-11-29
+- Observações: tipo history, idioma en.
+
+## pg_2069 — The Religion of Babylonia and Assyria
+- Autor(es): Pinches, Theophilus G. (Theophilus Goldridge)
+- Edição e ano de publicação: 1934
+- Licença: public_domain (domínio público)
+- Crédito exigido (texto exato): Texto de domínio público (autores e tradutores falecidos até 1934). Fonte: Project Gutenberg, ebook nº 2069 (https://www.gutenberg.org/ebooks/2069); texto-base de Pinches, Theophilus G. (Theophilus Goldridge), 1856-1934.
+- Fonte (URL): https://www.gutenberg.org/ebooks/2069
+- Data da coleta: 2026-11-29
+- Observações: tipo history, idioma en.
+
+## pg_20758 — The Religion of Babylonia and Assyria
+- Autor(es): Jastrow, Morris
+- Edição e ano de publicação: 1921
+- Licença: public_domain (domínio público)
+- Crédito exigido (texto exato): Texto de domínio público (autores e tradutores falecidos até 1921). Fonte: Project Gutenberg, ebook nº 20758 (https://www.gutenberg.org/ebooks/20758); texto-base de Jastrow, Morris, 1861-1921.
+- Fonte (URL): https://www.gutenberg.org/ebooks/20758
+- Data da coleta: 2026-11-29
+- Observações: tipo history, idioma en.
+
+## pg_2331 — History of Phoenicia
+- Autor(es): Rawlinson, George
+- Edição e ano de publicação: 1902
+- Licença: public_domain (domínio público)
+- Crédito exigido (texto exato): Texto de domínio público (autores e tradutores falecidos até 1902). Fonte: Project Gutenberg, ebook nº 2331 (https://www.gutenberg.org/ebooks/2331); texto-base de Rawlinson, George, 1812-1902.
+- Fonte (URL): https://www.gutenberg.org/ebooks/2331
+- Data da coleta: 2026-11-29
+- Observações: tipo history, idioma en.
+
+## pg_24654 — Chaldea: From the Earliest Times to the Rise of Assyria
+- Autor(es): Ragozin, Zénaïde A. (Zénaïde Alexeïevna)
+- Edição e ano de publicação: 1924
+- Licença: public_domain (domínio público)
+- Crédito exigido (texto exato): Texto de domínio público (autores e tradutores falecidos até 1924). Fonte: Project Gutenberg, ebook nº 24654 (https://www.gutenberg.org/ebooks/24654); texto-base de Ragozin, Zénaïde A. (Zénaïde Alexeïevna), 1835-1924.
+- Fonte (URL): https://www.gutenberg.org/ebooks/24654
+- Data da coleta: 2026-11-29
+- Observações: tipo history, idioma en.
+
+## pg_25080 — Babylonians and Assyrians
+- Autor(es): Sayce, A. H. (Archibald Henry)
+- Edição e ano de publicação: 1933
+- Licença: public_domain (domínio público)
+- Crédito exigido (texto exato): Texto de domínio público (autores e tradutores falecidos até 1933). Fonte: Project Gutenberg, ebook nº 25080 (https://www.gutenberg.org/ebooks/25080); texto-base de Sayce, A. H. (Archibald Henry), 1845-1933.
+- Fonte (URL): https://www.gutenberg.org/ebooks/25080
+- Data da coleta: 2026-11-29
+- Observações: tipo history, idioma en.
+
+## pg_26705 — The Caravan Route between Egypt and Syria
+- Autor(es): Ludwig Salvator, Archduke of Austria; Hesse-Wartegg, Ernst von
+- Edição e ano de publicação: 1918
+- Licença: public_domain (domínio público)
+- Crédito exigido (texto exato): Texto de domínio público (autores e tradutores falecidos até 1918). Fonte: Project Gutenberg, ebook nº 26705 (https://www.gutenberg.org/ebooks/26705); texto-base de Ludwig Salvator, Archduke of Austria, 1847-1915.
+- Fonte (URL): https://www.gutenberg.org/ebooks/26705
+- Data da coleta: 2026-11-29
+- Observações: tipo history, idioma en.
+
+## pg_28072 — A history of art in Chaldæa & Assyria, Vol. 1 (of 2)
+- Autor(es): Perrot, Georges; Chipiez, Charles; Armstrong, Walter, Sir
+- Edição e ano de publicação: 1918
+- Licença: public_domain (domínio público)
+- Crédito exigido (texto exato): Texto de domínio público (autores e tradutores falecidos até 1918). Fonte: Project Gutenberg, ebook nº 28072 (https://www.gutenberg.org/ebooks/28072); texto-base de Perrot, Georges, 1832-1914.
+- Fonte (URL): https://www.gutenberg.org/ebooks/28072
+- Data da coleta: 2026-11-29
+- Observações: tipo history, idioma en.
+
+## pg_28674 — Babylonian and Assyrian Laws, Contracts and Letters
+- Autor(es): Johns, C. H. W. (Claude Hermann Walter)
+- Edição e ano de publicação: 1920
+- Licença: public_domain (domínio público)
+- Crédito exigido (texto exato): Texto de domínio público (autores e tradutores falecidos até 1920). Fonte: Project Gutenberg, ebook nº 28674 (https://www.gutenberg.org/ebooks/28674); texto-base de Johns, C. H. W. (Claude Hermann Walter), 1857-1920.
+- Fonte (URL): https://www.gutenberg.org/ebooks/28674
+- Data da coleta: 2026-11-29
+- Observações: tipo history, idioma en.
+
+## pg_3723 — A Ride Across Palestine
+- Autor(es): Trollope, Anthony
+- Edição e ano de publicação: 1882
+- Licença: public_domain (domínio público)
+- Crédito exigido (texto exato): Texto de domínio público (autores e tradutores falecidos até 1882). Fonte: Project Gutenberg, ebook nº 3723 (https://www.gutenberg.org/ebooks/3723); texto-base de Trollope, Anthony, 1815-1882.
+- Fonte (URL): https://www.gutenberg.org/ebooks/3723
+- Data da coleta: 2026-11-29
+- Observações: tipo history, idioma en.
+
+## pg_38732 — The Old Testament in the Light of the Historical Records and Legends of Assyria and Babylonia
+- Autor(es): Pinches, Theophilus G. (Theophilus Goldridge)
+- Edição e ano de publicação: 1934
+- Licença: public_domain (domínio público)
+- Crédito exigido (texto exato): Texto de domínio público (autores e tradutores falecidos até 1934). Fonte: Project Gutenberg, ebook nº 38732 (https://www.gutenberg.org/ebooks/38732); texto-base de Pinches, Theophilus G. (Theophilus Goldridge), 1856-1934.
+- Fonte (URL): https://www.gutenberg.org/ebooks/38732
+- Data da coleta: 2026-11-29
+- Observações: tipo history, idioma en.
+
+## pg_38843 — The Egypt of the Hebrews and Herodotos
+- Autor(es): Sayce, A. H. (Archibald Henry)
+- Edição e ano de publicação: 1933
+- Licença: public_domain (domínio público)
+- Crédito exigido (texto exato): Texto de domínio público (autores e tradutores falecidos até 1933). Fonte: Project Gutenberg, ebook nº 38843 (https://www.gutenberg.org/ebooks/38843); texto-base de Sayce, A. H. (Archibald Henry), 1845-1933.
+- Fonte (URL): https://www.gutenberg.org/ebooks/38843
+- Data da coleta: 2026-11-29
+- Observações: tipo history, idioma en.
+
+## pg_39897 — Discoveries Among the Ruins of Nineveh and Babylon
+- Autor(es): Layard, Austen Henry
+- Edição e ano de publicação: 1894
+- Licença: public_domain (domínio público)
+- Crédito exigido (texto exato): Texto de domínio público (autores e tradutores falecidos até 1894). Fonte: Project Gutenberg, ebook nº 39897 (https://www.gutenberg.org/ebooks/39897); texto-base de Layard, Austen Henry, 1817-1894.
+- Fonte (URL): https://www.gutenberg.org/ebooks/39897
+- Data da coleta: 2026-11-29
+- Observações: tipo history, idioma en.
+
+## pg_40243 — The Hittites
+- Autor(es): Sayce, A. H. (Archibald Henry)
+- Edição e ano de publicação: 1933
+- Licença: public_domain (domínio público)
+- Crédito exigido (texto exato): Texto de domínio público (autores e tradutores falecidos até 1933). Fonte: Project Gutenberg, ebook nº 40243 (https://www.gutenberg.org/ebooks/40243); texto-base de Sayce, A. H. (Archibald Henry), 1845-1933.
+- Fonte (URL): https://www.gutenberg.org/ebooks/40243
+- Data da coleta: 2026-11-29
+- Observações: tipo theology, idioma en.
+
+## pg_41140 — Bible Atlas: A Manual of Biblical Geography and History
+- Autor(es): Hurlbut, Jesse Lyman; Vincent, John Heyl
+- Edição e ano de publicação: 1930
+- Licença: public_domain (domínio público)
+- Crédito exigido (texto exato): Texto de domínio público (autores e tradutores falecidos até 1930). Fonte: Project Gutenberg, ebook nº 41140 (https://www.gutenberg.org/ebooks/41140); texto-base de Hurlbut, Jesse Lyman, 1843-1930.
+- Fonte (URL): https://www.gutenberg.org/ebooks/41140
+- Data da coleta: 2026-11-29
+- Observações: tipo history, idioma en.
+
+## pg_42033 — Assyria
+- Autor(es): Sayce, A. H. (Archibald Henry)
+- Edição e ano de publicação: 1933
+- Licença: public_domain (domínio público)
+- Crédito exigido (texto exato): Texto de domínio público (autores e tradutores falecidos até 1933). Fonte: Project Gutenberg, ebook nº 42033 (https://www.gutenberg.org/ebooks/42033); texto-base de Sayce, A. H. (Archibald Henry), 1845-1933.
+- Fonte (URL): https://www.gutenberg.org/ebooks/42033
+- Data da coleta: 2026-11-29
+- Observações: tipo history, idioma en.
+
+## pg_43503 — The Origin of Paul's Religion
+- Autor(es): Machen, J. Gresham (John Gresham)
+- Edição e ano de publicação: 1937
+- Licença: public_domain (domínio público)
+- Crédito exigido (texto exato): Texto de domínio público (autores e tradutores falecidos até 1937). Fonte: Project Gutenberg, ebook nº 43503 (https://www.gutenberg.org/ebooks/43503); texto-base de Machen, J. Gresham (John Gresham), 1881-1937.
+- Fonte (URL): https://www.gutenberg.org/ebooks/43503
+- Data da coleta: 2026-11-29
+- Observações: tipo theology, idioma en.
+
+## pg_46641 — Tent Work in Palestine: A Record of Discovery and Adventure
+- Autor(es): Conder, C. R. (Claude Reignier); Whymper, Josiah Wood
+- Edição e ano de publicação: 1910
+- Licença: public_domain (domínio público)
+- Crédito exigido (texto exato): Texto de domínio público (autores e tradutores falecidos até 1910). Fonte: Project Gutenberg, ebook nº 46641 (https://www.gutenberg.org/ebooks/46641); texto-base de Conder, C. R. (Claude Reignier), 1848-1910.
+- Fonte (URL): https://www.gutenberg.org/ebooks/46641
+- Data da coleta: 2026-11-29
+- Observações: tipo history, idioma en.
+
+## pg_49345 — A History of Sumer and Akkad An account of the early races of Babylonia from prehistoric times to the foundation of the Babylonian monarchy
+- Autor(es): King, L. W. (Leonard William)
+- Edição e ano de publicação: 1919
+- Licença: public_domain (domínio público)
+- Crédito exigido (texto exato): Texto de domínio público (autores e tradutores falecidos até 1919). Fonte: Project Gutenberg, ebook nº 49345 (https://www.gutenberg.org/ebooks/49345); texto-base de King, L. W. (Leonard William), 1869-1919.
+- Fonte (URL): https://www.gutenberg.org/ebooks/49345
+- Data da coleta: 2026-11-29
+- Observações: tipo history, idioma en.
+
+## pg_50626 — Manual of Oriental Antiquities
+- Autor(es): Babelon, Ernest; Evetts, B. T. A. (Basil Thomas Alfred)
+- Edição e ano de publicação: 1929
+- Licença: public_domain (domínio público)
+- Crédito exigido (texto exato): Texto de domínio público (autores e tradutores falecidos até 1929). Fonte: Project Gutenberg, ebook nº 50626 (https://www.gutenberg.org/ebooks/50626); texto-base de Babelon, Ernest, 1854-1924.
+- Fonte (URL): https://www.gutenberg.org/ebooks/50626
+- Data da coleta: 2026-11-29
+- Observações: tipo history, idioma en.
+
+## pg_52570 — Ten years' digging in Egypt, 1881-1891
+- Autor(es): Petrie, W. M. Flinders (William Matthew Flinders)
+- Edição e ano de publicação: 1942
+- Licença: public_domain (domínio público)
+- Crédito exigido (texto exato): Texto de domínio público (autores e tradutores falecidos até 1942). Fonte: Project Gutenberg, ebook nº 52570 (https://www.gutenberg.org/ebooks/52570); texto-base de Petrie, W. M. Flinders (William Matthew Flinders), 1853-1942.
+- Fonte (URL): https://www.gutenberg.org/ebooks/52570
+- Data da coleta: 2026-11-29
+- Observações: tipo history, idioma en.
+
+## pg_60319 — Jerusalem, the City of Herod and Saladin
+- Autor(es): Besant, Walter; Palmer, Edward Henry
+- Edição e ano de publicação: 1901
+- Licença: public_domain (domínio público)
+- Crédito exigido (texto exato): Texto de domínio público (autores e tradutores falecidos até 1901). Fonte: Project Gutenberg, ebook nº 60319 (https://www.gutenberg.org/ebooks/60319); texto-base de Besant, Walter, 1836-1901.
+- Fonte (URL): https://www.gutenberg.org/ebooks/60319
+- Data da coleta: 2026-11-29
+- Observações: tipo history, idioma en.
+
+## pg_61662 — The People of Palestine An enlarged edition of "The Peasantry of Palestine, Life, Manners and Customs of the Village"
+- Autor(es): Grant, Elihu
+- Edição e ano de publicação: 1942
+- Licença: public_domain (domínio público)
+- Crédito exigido (texto exato): Texto de domínio público (autores e tradutores falecidos até 1942). Fonte: Project Gutenberg, ebook nº 61662 (https://www.gutenberg.org/ebooks/61662); texto-base de Grant, Elihu, 1873-1942.
+- Fonte (URL): https://www.gutenberg.org/ebooks/61662
+- Data da coleta: 2026-11-29
+- Observações: tipo history, idioma en.
+
+## pg_62434 — The Life and Times of Akhnaton, Pharaoh of Egypt
+- Autor(es): Weigall, Arthur E. P. Brome (Arthur Edward Pearse Brome)
+- Edição e ano de publicação: 1934
+- Licença: public_domain (domínio público)
+- Crédito exigido (texto exato): Texto de domínio público (autores e tradutores falecidos até 1934). Fonte: Project Gutenberg, ebook nº 62434 (https://www.gutenberg.org/ebooks/62434); texto-base de Weigall, Arthur E. P. Brome (Arthur Edward Pearse Brome), 1880-1934.
+- Fonte (URL): https://www.gutenberg.org/ebooks/62434
+- Data da coleta: 2026-11-29
+- Observações: tipo history, idioma en.
+
+## pg_63311 — Methods & Aims in Archaeology
+- Autor(es): Petrie, W. M. Flinders (William Matthew Flinders)
+- Edição e ano de publicação: 1942
+- Licença: public_domain (domínio público)
+- Crédito exigido (texto exato): Texto de domínio público (autores e tradutores falecidos até 1942). Fonte: Project Gutenberg, ebook nº 63311 (https://www.gutenberg.org/ebooks/63311); texto-base de Petrie, W. M. Flinders (William Matthew Flinders), 1853-1942.
+- Fonte (URL): https://www.gutenberg.org/ebooks/63311
+- Data da coleta: 2026-11-29
+- Observações: tipo archaeology, idioma en.
+
+## pg_63731 — Syria, the Desert & the Sown
+- Autor(es): Bell, Gertrude Lowthian; Sargent, John Singer
+- Edição e ano de publicação: 1926
+- Licença: public_domain (domínio público)
+- Crédito exigido (texto exato): Texto de domínio público (autores e tradutores falecidos até 1926). Fonte: Project Gutenberg, ebook nº 63731 (https://www.gutenberg.org/ebooks/63731); texto-base de Bell, Gertrude Lowthian, 1868-1926.
+- Fonte (URL): https://www.gutenberg.org/ebooks/63731
+- Data da coleta: 2026-11-29
+- Observações: tipo history, idioma en.
+
+## pg_6559 — Assyrian Historiography: A Source Study
+- Autor(es): Olmstead, A. T. (Albert Ten Eyck)
+- Edição e ano de publicação: 1945
+- Licença: public_domain (domínio público)
+- Crédito exigido (texto exato): Texto de domínio público (autores e tradutores falecidos até 1945). Fonte: Project Gutenberg, ebook nº 6559 (https://www.gutenberg.org/ebooks/6559); texto-base de Olmstead, A. T. (Albert Ten Eyck), 1880-1945.
+- Fonte (URL): https://www.gutenberg.org/ebooks/6559
+- Data da coleta: 2026-11-29
+- Observações: tipo history, idioma en.
+
+## pg_67742 — The archæology of the cuneiform inscriptions
+- Autor(es): Sayce, A. H. (Archibald Henry)
+- Edição e ano de publicação: 1933
+- Licença: public_domain (domínio público)
+- Crédito exigido (texto exato): Texto de domínio público (autores e tradutores falecidos até 1933). Fonte: Project Gutenberg, ebook nº 67742 (https://www.gutenberg.org/ebooks/67742); texto-base de Sayce, A. H. (Archibald Henry), 1845-1933.
+- Fonte (URL): https://www.gutenberg.org/ebooks/67742
+- Data da coleta: 2026-11-29
+- Observações: tipo history, idioma en.
+
+## pg_70537 — The city of Jerusalem
+- Autor(es): Conder, C. R. (Claude Reignier)
+- Edição e ano de publicação: 1910
+- Licença: public_domain (domínio público)
+- Crédito exigido (texto exato): Texto de domínio público (autores e tradutores falecidos até 1910). Fonte: Project Gutenberg, ebook nº 70537 (https://www.gutenberg.org/ebooks/70537); texto-base de Conder, C. R. (Claude Reignier), 1848-1910.
+- Fonte (URL): https://www.gutenberg.org/ebooks/70537
+- Data da coleta: 2026-11-29
+- Observações: tipo history, idioma en.
+
+## pg_70796 — An account of the manners and customs of the modern Egyptians
+- Autor(es): Lane, Edward William
+- Edição e ano de publicação: 1876
+- Licença: public_domain (domínio público)
+- Crédito exigido (texto exato): Texto de domínio público (autores e tradutores falecidos até 1876). Fonte: Project Gutenberg, ebook nº 70796 (https://www.gutenberg.org/ebooks/70796); texto-base de Lane, Edward William, 1801-1876.
+- Fonte (URL): https://www.gutenberg.org/ebooks/70796
+- Data da coleta: 2026-11-29
+- Observações: tipo history, idioma en.
+
+## pg_7096 — The Babylonian Story of the Deluge as Told by Assyrian Tablets from Nineveh The Discovery of the Tablets at Nineveh by Layard, Rassam and Smith
+- Autor(es): Budge, E. A. Wallis (Ernest Alfred Wallis), Sir
+- Edição e ano de publicação: 1934
+- Licença: public_domain (domínio público)
+- Crédito exigido (texto exato): Texto de domínio público (autores e tradutores falecidos até 1934). Fonte: Project Gutenberg, ebook nº 7096 (https://www.gutenberg.org/ebooks/7096); texto-base de Budge, E. A. Wallis (Ernest Alfred Wallis), Sir, 1857-1934.
+- Fonte (URL): https://www.gutenberg.org/ebooks/7096
+- Data da coleta: 2026-11-29
+- Observações: tipo history, idioma en.
+
+## pg_75684 — A century of excavation in the land of the Pharaohs
+- Autor(es): Baikie, James
+- Edição e ano de publicação: 1931
+- Licença: public_domain (domínio público)
+- Crédito exigido (texto exato): Texto de domínio público (autores e tradutores falecidos até 1931). Fonte: Project Gutenberg, ebook nº 75684 (https://www.gutenberg.org/ebooks/75684); texto-base de Baikie, James, 1866-1931.
+- Fonte (URL): https://www.gutenberg.org/ebooks/75684
+- Data da coleta: 2026-11-29
+- Observações: tipo archaeology, idioma en.
+
+## pg_77217 — Social life among the Assyrians and Babylonians
+- Autor(es): Sayce, A. H. (Archibald Henry)
+- Edição e ano de publicação: 1933
+- Licença: public_domain (domínio público)
+- Crédito exigido (texto exato): Texto de domínio público (autores e tradutores falecidos até 1933). Fonte: Project Gutenberg, ebook nº 77217 (https://www.gutenberg.org/ebooks/77217); texto-base de Sayce, A. H. (Archibald Henry), 1845-1933.
+- Fonte (URL): https://www.gutenberg.org/ebooks/77217
+- Data da coleta: 2026-11-29
+- Observações: tipo history, idioma en.
+
+## pg_8860 — Palestine, or, the Holy Land: From the Earliest Period to the Present Time
+- Autor(es): Russell, Michael
+- Edição e ano de publicação: 1848
+- Licença: public_domain (domínio público)
+- Crédito exigido (texto exato): Texto de domínio público (autores e tradutores falecidos até 1848). Fonte: Project Gutenberg, ebook nº 8860 (https://www.gutenberg.org/ebooks/8860); texto-base de Russell, Michael, 1781-1848.
+- Fonte (URL): https://www.gutenberg.org/ebooks/8860
+- Data da coleta: 2026-11-29
+- Observações: tipo history, idioma en.
+
+## pg_8884 — Travels in Syria and the Holy Land
+- Autor(es): Burckhardt, John Lewis
+- Edição e ano de publicação: 1817
+- Licença: public_domain (domínio público)
+- Crédito exigido (texto exato): Texto de domínio público (autores e tradutores falecidos até 1817). Fonte: Project Gutenberg, ebook nº 8884 (https://www.gutenberg.org/ebooks/8884); texto-base de Burckhardt, John Lewis, 1784-1817.
+- Fonte (URL): https://www.gutenberg.org/ebooks/8884
+- Data da coleta: 2026-11-29
+- Observações: tipo history, idioma en.
+
+## pg_9914 — The Babylonian Legends of the Creation
+- Autor(es): Budge, E. A. Wallis (Ernest Alfred Wallis), Sir
+- Edição e ano de publicação: 1934
+- Licença: public_domain (domínio público)
+- Crédito exigido (texto exato): Texto de domínio público (autores e tradutores falecidos até 1934). Fonte: Project Gutenberg, ebook nº 9914 (https://www.gutenberg.org/ebooks/9914); texto-base de Budge, E. A. Wallis (Ernest Alfred Wallis), Sir, 1857-1934.
+- Fonte (URL): https://www.gutenberg.org/ebooks/9914
+- Data da coleta: 2026-11-29
+- Observações: tipo history, idioma en.
