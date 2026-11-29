@@ -1,6 +1,16 @@
 import type { NextConfig } from "next";
 
+// CF_BUILD=1: the Cloudflare Workers build (npm run build:cf). Workers cannot load native modules or the local models, and the script size is limited (3 MB gzip on the free plan),
+// so those modules are replaced by a stub and the features use the remote services (see docs/CLOUDFLARE.md).
+const cf = !!process.env.CF_BUILD;
+const stub = require("node:path").resolve(__dirname, "lib/cloudflare/unavailable.ts");
 const nextConfig: NextConfig = {
+  ...(cf ? {
+    webpack: (config: { resolve: { alias: Record<string, string> } }) => {
+      for (const m of ["@huggingface/transformers", "onnxruntime-node", "onnxruntime-common", "sharp", "pdfkit", "sherpa-onnx-node", "sherpa-onnx-linux-x64", "fontkit", "brotli"]) config.resolve.alias[m] = stub;
+      return config;
+    },
+  } : {}),
   // NEXT_STATIC=1 is used only by scripts/check-static-build.mjs (the Capacitor-ready build, spec 10.6.1).
   ...(process.env.NEXT_STATIC ? { output: "export" as const, images: { unoptimized: true } } : {}),
   // The local embedding model (transformers.js + ONNX) runs inside the API function: keep it out of the bundler
@@ -22,7 +32,7 @@ const nextConfig: NextConfig = {
       },
     ];
   },
-  serverExternalPackages: ["@huggingface/transformers", "onnxruntime-node", "onnxruntime-common", "sharp", "pdfkit", "sherpa-onnx-node", "sherpa-onnx-linux-x64"],
+  serverExternalPackages: cf ? [] : ["@huggingface/transformers", "onnxruntime-node", "onnxruntime-common", "sharp", "pdfkit", "sherpa-onnx-node", "sherpa-onnx-linux-x64"],
   // The tracer cannot see the native ONNX runtime (loaded dynamically): include it explicitly, Linux x64 only.
   outputFileTracingIncludes: {
     "/api/v1/teacher/**": ["models/**"],
