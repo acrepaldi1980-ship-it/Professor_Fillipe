@@ -55,7 +55,7 @@ for (const o of Object.values(raw)) {
   out.push({
     id: o.id, name: o.name, period: o.period, place: o.place, lat: Number(c.lat.toFixed(4)), lng: Number(c.lon.toFixed(4)), refs: o.refs,
     wiki: o.url, text, image: `/arqueologia/${o.id}.jpg`,
-    credit: { title: im.title.replace(/^File:/, ""), author: im.author.slice(0, 160), license: /^no restrictions/i.test(license) ? "Public domain (no known restrictions)" : license, page: im.page },
+    credit: { title: im.title.replace(/^File:/, ""), author: (im.author || "").slice(0, 160) || "Autor não informado no Commons (ver a página)", license: /^no restrictions/i.test(license) ? "Public domain (no known restrictions)" : license, page: im.page },
   });
 }
 writeFileSync("lib/archaeology/items-extra.json", JSON.stringify(out, null, 1));
