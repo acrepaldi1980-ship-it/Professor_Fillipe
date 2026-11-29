@@ -215,3 +215,4 @@ Nenhum.
 ### Decisões tomadas — Filipe Kids liberado (2026-11-29)
 - O dono informou que a **revisão jurídica do Kids foi feita e aprovada**. Decisão: ligar `KIDS_ENABLED=on` em produção (`scripts/deploy-vercel.mjs` agora envia a variável).
 - **Atenção:** os 60 textos continuam como rascunho (nenhum com as duas aprovações de pessoas diferentes em `/admin/kids`); até serem publicados, o catálogo público fica vazio. O plano Família segue inativo até o dono definir o preço.
+- **Plano Família: R$ 49,90/mês** (decisão do dono, 2026-11-29). Migração `supabase/migrations/0052_family_plan_price.sql` define o preço e ativa o plano; **o dono precisa rodar este SQL no Supabase** (SQL Editor). Preço anual ainda não definido.
