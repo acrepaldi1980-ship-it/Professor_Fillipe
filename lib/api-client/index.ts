@@ -644,7 +644,7 @@ export const revokeRadioFeed = () => apiJson<{ ok: boolean }>("/study/radio/feed
 
 // Filipe Kids (Prompt 4.6): off until the owner turns it on (KIDS_ENABLED)
 export interface KidsProfile { id: string; nickname: string; age_band: "3-5" | "6-8" | "9-11" }
-export interface KidsItem { id: string; kind: "story" | "lesson"; title: string; bedtime: boolean; has_audio: boolean; status?: "draft" | "reviewed" | "published" }
+export interface KidsItem { id: string; kind: "story" | "lesson"; title: string; bedtime: boolean; has_audio: boolean; blurb?: string | null; status?: "draft" | "reviewed" | "published" }
 export interface KidsBody { paragraphs: string[]; central_truth: string; verse_ref: string; verse_rhyme: string; choices: { question: string; options: { text: string; reply: string }[] }[]; activity: { kind: string; title: string; steps: string[]; materials: string[] }; prayer?: string; source_ref: string }
 export const kidsStatus = () => apiJson<{ enabled: boolean }>("/study/kids/status");
 export const getKids = () => apiJson<{ enabled: boolean; consent_version: string; guardian: { daily_limit_min: number; locked_until: string | null } | null; profiles: KidsProfile[]; max_profiles: number }>("/study/kids");

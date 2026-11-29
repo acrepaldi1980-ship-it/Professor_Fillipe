@@ -22,7 +22,7 @@ const RULES: Rule[] = [
   { re: /\b(arca|noe)\b/, ids: ["ark"], layer: "back" },
   { re: /\b(arco[- ]?iris)\b/, ids: ["rainbow"], layer: "sky" },
   { re: /\b(baleia|grande peixe|jonas)\b/, ids: ["whale"], layer: "mid" },
-  { re: /\b(barco|barca|pescador|pescadores|pescar|redes?)\b/, ids: ["boat"], layer: "mid" },
+  { re: /\b(barco|barcos|barca|barquinho|barquinhos|pescador|pescadores|pescar|redes?)\b/, ids: ["boat"], layer: "mid" },
   { re: /\b(peixes?|peixinhos?)\b/, ids: ["fish", "fish"], layer: "front" },
   { re: /\b(ovelhas?|ovelhinhas?|cordeiros?|rebanho|pastor(es)?)\b/, ids: ["sheep", "shepherd", "sheep"], layer: "front" },
   { re: /\b(le(ao|oes)|leaozinho)\b/, ids: ["lion"], layer: "front" },
@@ -80,10 +80,10 @@ export function composeScene(text: string, opts: { bedtime?: boolean; band?: "3-
     : has(t, /\b(noite|lua|estrelas?|escuro|dormir|dormiu|sono)\b/) ? "night"
     : has(t, /\b(entardecer|por do sol|tarde)\b/) ? "sunset"
     : has(t, /\b(amanhecer|manha|alvorada)\b/) ? "dawn"
-    : has(t, /\b(mar|ondas?|barco|barca|lago|galileia|peixe|peixes|baleia)\b/) ? "sea"
+    : has(t, /\b(mar|ondas?|barco|barcos|barca|barquinho|lago|galileia|peixe|peixes|baleia)\b/) ? "sea"
     : has(t, /\b(deserto|areia|camelos?|tendas?)\b/) ? "desert"
     : "day";
-  const ground: SceneT["ground"] = has(t, /\b(mar|ondas?|barco|barca|lago|rio|galileia|baleia|nadou|nadar|arca|dilu(vio)?)\b/) ? "water" : sky === "desert" ? "sand" : has(t, /\b(montanha|monte|colina|serra)\b/) ? "hills" : "grass";
+  const ground: SceneT["ground"] = has(t, /\b(mar|ondas?|barco|barcos|barca|barquinho|barquinhos|lago|rio|galileia|baleia|nadou|nadar|arca|dilu(vio)?|chuva forte)\b/) ? "water" : sky === "desert" ? "sand" : has(t, /\b(montanha|monte|colina|serra)\b/) ? "hills" : "grass";
 
   const picked: { id: ArtName; layer: Rule["layer"] }[] = [];
   const seen = new Map<ArtName, number>();

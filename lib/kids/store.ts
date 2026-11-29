@@ -31,8 +31,8 @@ export const deleteGuardian = (userId: string) => q(`delete from kids_guardians 
 
 const COLS = `id, kind, band, lang, slug, title, body, bedtime, status, educator_by, theology_by, published_at`;
 /** `tester`: the owner's test accounts also see unreviewed drafts (marked as such on screen) so the whole experience can be checked before the human reviews; everybody else sees only published content. */
-export const publishedList = (band: Band, lang: string, tester = false) => q<Pick<KidsContentRow, "id" | "kind" | "title" | "bedtime" | "status"> & { has_audio: boolean }>(
-  `select c.id, c.kind, c.title, c.bedtime, c.status, exists (select 1 from kids_audio a where a.content_id = c.id) as has_audio from kids_content c where (c.status = 'published' or $3::boolean) and c.band = $1 and c.lang = $2 order by c.kind, c.title`, [band, lang, tester]);
+export const publishedList = (band: Band, lang: string, tester = false) => q<Pick<KidsContentRow, "id" | "kind" | "title" | "bedtime" | "status"> & { has_audio: boolean; blurb: string | null }>(
+  `select c.id, c.kind, c.title, c.bedtime, c.status, left(c.body->'paragraphs'->>0, 240) as blurb, exists (select 1 from kids_audio a where a.content_id = c.id) as has_audio from kids_content c where (c.status = 'published' or $3::boolean) and c.band = $1 and c.lang = $2 order by c.kind, c.title`, [band, lang, tester]);
 export const publishedOne = async (id: string, band: Band, tester = false) => (await q<KidsContentRow>(`select ${COLS} from kids_content where id = $1 and (status = 'published' or $3::boolean) and band = $2`, [id, band, tester]))[0] ?? null;
 export const audioOf = async (id: string) => { const r = (await q<{ mp3: string }>(`select encode(mp3,'base64') as mp3 from kids_audio where content_id = $1`, [id]))[0]; return r ? Buffer.from(r.mp3, "base64") : null; };
 

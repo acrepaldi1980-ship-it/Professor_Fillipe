@@ -13,7 +13,7 @@ await seed.evaluate(async (v) => { await new Promise((res) => { const r = indexe
 await seed.close();
 const p = await ctx.newPage();
 const errs = []; p.on("pageerror", (e) => errs.push(String(e).slice(0, 200))); p.on("console", (m) => { if (m.type() === "error" && !/status of (401|404)|favicon/.test(m.text())) errs.push(m.text().slice(0, 200)); });
-const list = drafts.filter((x) => x.band === band).slice(0, 8).map((x) => ({ id: x.id, kind: x.kind, title: x.title, bedtime: x.bedtime, has_audio: false, status: x.status }));
+const list = [d, ...drafts.filter((x) => x.band === band && x.id !== d.id).slice(0, 7)].map((x) => ({ id: x.id, kind: x.kind, title: x.title, bedtime: x.bedtime, has_audio: false, status: x.status, blurb: x.body.paragraphs[0] }));
 await p.route("**/api/v1/**", (r) => {
   const u = new URL(r.request().url()); const path = u.pathname;
   if (path.endsWith("/api/v1/me")) return r.fulfill({ json: ME });
@@ -29,6 +29,8 @@ await p.locator("[data-testid=kids-card]", { hasText: d.title }).first().click()
 await p.waitForSelector("[data-testid=kids-story]"); await p.waitForTimeout(1000);
 await p.screenshot({ path: `${out}-1.png`, fullPage: true });
 const n = d.body.paragraphs.length;
-for (let k = 1; k < Math.min(n, 3); k++) { await p.locator("[data-testid=kids-next]").click(); await p.waitForTimeout(800); await p.screenshot({ path: `${out}-${k + 1}.png`, fullPage: true }); }
+for (let k = 1; k < n; k++) { await p.locator("[data-testid=kids-next]").click(); await p.waitForTimeout(500); if (k < 3) await p.screenshot({ path: `${out}-${k + 1}.png`, fullPage: true }); }
+await p.waitForTimeout(600); await p.screenshot({ path: `${out}-choice.png`, fullPage: true });
+const opt = p.locator("main button.min-h-16").first(); if (await opt.count()) { await opt.click(); await p.waitForTimeout(500); await p.screenshot({ path: `${out}-reply.png`, fullPage: true }); await p.locator("main button", { hasText: /Continuar|▶/ }).last().click(); await p.waitForTimeout(600); await p.screenshot({ path: `${out}-verse.png`, fullPage: true }); }
 console.log("ok", d.title, "errors:", errs.length, errs.slice(0, 3).join(" | "));
 await b.close();

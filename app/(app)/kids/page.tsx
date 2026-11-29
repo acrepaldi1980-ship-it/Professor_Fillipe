@@ -72,7 +72,7 @@ export default function KidsPage() {
   return (
     <main className={`min-h-dvh p-4 ${dark ? "bg-[#070b24] text-amber-100" : ""}`} style={dark ? undefined : { background: "linear-gradient(#bfe9ff 0%, #e9f8ff 40%, #fff4d6 100%)" }} data-testid="kids-home">
       <div className="mx-auto flex max-w-xl flex-col gap-4">
-        <header className="flex items-start justify-between gap-2">
+        <header className={`flex items-start justify-between gap-2 ${item ? "hidden" : ""}`}>
           <button type="button" onClick={hoot} className="flex items-center gap-2 text-left" aria-label={t("kids.owl.hello")}>
             <span className="h-20 w-20 shrink-0"><Art id="owl" /></span>
             <span className="rounded-2xl rounded-bl-none bg-white px-4 py-2 text-lg font-bold text-black shadow">{owl ?? t("kids.hello").replace("{name}", sess.profile.nickname)}<span className="block text-sm font-normal text-black/70">{t("kids.owl.hello")}</span></span>
@@ -109,7 +109,7 @@ function Section({ title, list, onOpen, emoji, band, bed }: { title: string; lis
         {list.map((i) => (
           <li key={i.id}>
             <button type="button" onClick={() => onOpen(i)} className="block w-full overflow-hidden rounded-3xl border-4 border-white bg-white text-left shadow-lg active:scale-95" data-testid="kids-card">
-              <Scene spec={composeScene(i.title, { bedtime: bed, band })} still className="!rounded-none" />
+              <Scene spec={composeScene(`${i.title}. ${i.blurb ?? ""}`, { bedtime: bed, band })} still className="!rounded-none" />
               <span className="flex items-center justify-between gap-2 p-3 text-xl font-bold text-black"><span>{i.title}{i.status && i.status !== "published" && <span className="ml-2 rounded bg-amber-200 px-2 py-0.5 text-xs font-normal" data-testid="kids-draft-badge">{t("kids.draft.badge")}</span>}</span><span aria-hidden className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-primary text-primary-ink">▶</span></span>
             </button>
           </li>
