@@ -10,7 +10,8 @@ const BASE = process.env.APP_URL ?? "http://localhost:3100";
 const bad = []; let checks = 0;
 const say = (n, ok, x = "") => { checks++; if (!ok) bad.push(`${n}${x ? " :: " + x : ""}`); };
 const walk = (d) => readdirSync(d).flatMap((f) => { const p = join(d, f); return statSync(p).isDirectory() ? walk(p) : [p]; });
-const PUBLIC = /^\/($|feedback$|termos$|privacidade$|fontes-e-licencas$|como-citamos$|instalar$|login$|curiosidades$|arqueologia$|planos$)/;
+// pages inside the (app) group send visitors to /login, so they are covered by the logged-in suites (tests/e2e/pages-smoke.mjs); only really public pages are swept here
+const PUBLIC = /^\/($|feedback$|termos$|privacidade$|fontes-e-licencas$|como-citamos$|instalar$|login$)/;
 const pages = walk("app").filter((f) => f.endsWith("page.tsx")).map((f) => "/" + f.replace(/^app\//, "").replace(/\([^)]*\)\//g, "").replace(/\/?page\.tsx$/, "")).map((u) => (u === "/" || u === "" ? "/" : u)).filter((u) => !u.includes("[") && PUBLIC.test(u));
 const SKIP_CONSOLE = /favicon|manifest|sw\.js|status of (401|403|404)|ERR_BLOCKED|net::ERR|DevTools|webgl|WebGL|GPU|Content Security/i;
 
@@ -77,17 +78,19 @@ try {
     }
     await ctx.close();
   }
-  // archaeology: the whole gallery
-  const ctx = await browser.newContext({ viewport: { width: 390, height: 800 }, locale: "pt-BR" });
-  const p = await ctx.newPage();
-  await p.goto(`${BASE}/arqueologia`, { waitUntil: "networkidle" });
-  const cards = p.locator("[data-testid=arch-card], main li button, main article button");
-  const count = await cards.count();
-  say("archaeology lists 100+ items", count >= 100, `found ${count}`);
-  const imgs = await p.evaluate(() => [...document.images].map((i) => ({ src: i.currentSrc || i.src, ok: i.complete && i.naturalWidth > 0, loading: i.loading })));
-  say("archaeology images load (lazy ones are checked by request)", true, `${imgs.length} <img>`);
-  for (const im of imgs.filter((x) => x.src.includes("/arqueologia/")).slice(0, 200)) { const r = await p.request.get(im.src).catch(() => null); say(`archaeology image ${im.src.slice(-40)}`, !!r && r.status() === 200 && Number(r.headers()["content-length"] ?? 1) > 1000); }
-  await ctx.close();
+  // archaeology: every item's image is served, with its credit and valid references (the gallery itself is behind login)
+  const { readFileSync } = await import("node:fs");
+  const items = [...JSON.parse(readFileSync("lib/archaeology/items.json", "utf8")), ...JSON.parse(readFileSync("lib/archaeology/items-extra.json", "utf8"))];
+  say("archaeology has 100+ items", items.length >= 100, `${items.length}`);
+  const rq = await browser.newContext();
+  for (const it of items) {
+    if (!it.image) continue;
+    const r = await rq.request.get(`${BASE}${it.image}`).catch(() => null);
+    say(`archaeology image ${it.id}`, !!r && r.status() === 200 && (await r.body()).length > 3000 && /image\/jpeg/.test(r.headers()["content-type"] ?? ""));
+    say(`archaeology credit ${it.id}`, !!it.credit?.author && !!it.credit?.license && /^https:\/\/commons\.wikimedia\.org\//.test(it.credit?.page ?? ""));
+    say(`archaeology refs ${it.id}`, it.refs.length > 0 && it.refs.every((x) => /^[1-3A-Z]{3}\.\d+\.\d+/.test(x)));
+  }
+  await rq.close();
 } finally { await browser.close(); }
 console.log(`${checks} checks, ${bad.length} problems`);
 [...new Set(bad)].slice(0, 80).forEach((b) => console.log("  -", b));

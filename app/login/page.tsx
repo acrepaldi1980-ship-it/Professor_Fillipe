@@ -54,8 +54,11 @@ export default function LoginPage() {
             <Field id="email" type="email" inputMode="email" autoComplete="email" required label={t("login.email")} value={email} onChange={(e) => setEmail(e.target.value)} />
             <Button type="submit" disabled={state === "sending" || !email}>{t("login.send")}</Button>
           </form>
-          <p className="text-center text-sm text-muted">{t("login.or")}</p>
-          <Button type="button" variant="ghost" onClick={() => void google()}>{t("login.google")}</Button>
+          {/* Google sign-in is shown only when it is set up in Supabase (Client ID and Secret): otherwise the button leads to an error page. Turn it on with NEXT_PUBLIC_GOOGLE_LOGIN=on. */}
+          {process.env.NEXT_PUBLIC_GOOGLE_LOGIN === "on" && <>
+            <p className="text-center text-sm text-muted">{t("login.or")}</p>
+            <Button type="button" variant="ghost" onClick={() => void google()}>{t("login.google")}</Button>
+          </>}
         </>
       )}
 
