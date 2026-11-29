@@ -2,16 +2,21 @@
 
 // Signed-in area: login and onboarding guard + bottom navigation. All data comes through lib/api-client.
 import { useEffect, useState } from "react";
-import { useRouter } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import { BottomNav } from "@/components/ui/BottomNav";
 import { getMe, warmUp } from "@/lib/api-client";
 import { currentSession } from "@/lib/auth/client";
 import { getPlatform } from "@/lib/platform";
 import { t } from "@/lib/i18n";
+import { allowedWhileLocked, getKidsSession } from "@/lib/kids/lock";
 
 export default function AppLayout({ children }: { children: React.ReactNode }) {
   const router = useRouter();
+  const pathname = usePathname();
   const [ready, setReady] = useState(false);
+  const inKids = pathname === "/kids" || pathname.startsWith("/kids/");
+  // a child is using this device: nothing outside the Kids area opens until the guardian's PIN is typed
+  useEffect(() => { if (!inKids) void getKidsSession().then((k) => { if (k && !allowedWhileLocked(pathname)) router.replace("/kids"); }); }, [pathname, inKids, router]);
 
   useEffect(() => {
     let cancelled = false;
@@ -41,7 +46,7 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
   return (
     <div className="mx-auto flex min-h-dvh max-w-2xl flex-col">
       <div className="flex-1">{children}</div>
-      <BottomNav />
+      {!inKids && <BottomNav />}
     </div>
   );
 }

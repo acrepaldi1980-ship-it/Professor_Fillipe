@@ -641,3 +641,29 @@ export async function fetchRadioAudio(id: string): Promise<Blob> {
 export const explainRadio = (episodeId: string, piece: number) => apiJson<{ text: string }>("/study/radio/explain", { method: "POST", body: JSON.stringify({ episodeId, piece }) });
 export const createRadioFeed = (rotate = false) => apiJson<{ url: string }>("/study/radio/feed", { method: "POST", body: JSON.stringify({ rotate }) });
 export const revokeRadioFeed = () => apiJson<{ ok: boolean }>("/study/radio/feed", { method: "DELETE" });
+
+// Filipe Kids (Prompt 4.6): off until the owner turns it on (KIDS_ENABLED)
+export interface KidsProfile { id: string; nickname: string; age_band: "3-5" | "6-8" | "9-11" }
+export interface KidsItem { id: string; kind: "story" | "lesson"; title: string; bedtime: boolean; has_audio: boolean }
+export interface KidsBody { paragraphs: string[]; central_truth: string; verse_ref: string; verse_rhyme: string; choices: { question: string; options: { text: string; reply: string }[] }[]; activity: { kind: string; title: string; steps: string[]; materials: string[] }; prayer?: string; source_ref: string }
+export const kidsStatus = () => apiJson<{ enabled: boolean }>("/study/kids/status");
+export const getKids = () => apiJson<{ enabled: boolean; consent_version: string; guardian: { daily_limit_min: number; locked_until: string | null } | null; profiles: KidsProfile[]; max_profiles: number }>("/study/kids");
+export const kidsSetup = (pin: string, version: string, tz: string) => apiJson<{ ok: boolean }>("/study/kids/setup", { method: "POST", body: JSON.stringify({ pin, consent: true, version, tz }) });
+export const kidsAddProfile = (nickname: string, band: string, pin: string) => apiJson<{ profile: KidsProfile }>("/study/kids/profiles", { method: "POST", body: JSON.stringify({ nickname, band, pin }) });
+export const kidsRemoveProfile = (id: string, pin: string) => apiJson<{ ok: boolean }>(`/study/kids/profiles/${encodeURIComponent(id)}`, { method: "DELETE", body: JSON.stringify({ pin }) });
+export const kidsSetLimit = (pin: string, daily_limit_min: number) => apiJson<{ ok: boolean }>("/study/kids/settings", { method: "POST", body: JSON.stringify({ pin, daily_limit_min }) });
+export const kidsUnlock = (pin: string, profileId: string) => apiJson<{ token: string; profile: KidsProfile; minutes_left: number }>("/study/kids/unlock", { method: "POST", body: JSON.stringify({ pin, profileId }) });
+export const kidsExit = (pin: string) => apiJson<{ ok: boolean }>("/study/kids/exit", { method: "POST", body: JSON.stringify({ pin }) });
+export const kidsEraseAll = (pin: string) => apiJson<{ ok: boolean }>("/study/kids/all", { method: "DELETE", body: JSON.stringify({ pin }) });
+export const kidsReport = (id: string) => apiJson<{ profile: KidsProfile; heard: { day: string; title: string; kind: string; completed: boolean; seconds: number; dinner_question: string | null }[]; verses: { ref: string; learned_at: string }[]; week: { day: string; minutes: number }[] }>(`/study/kids/report/${encodeURIComponent(id)}`);
+const kidsHeaders = (token: string) => ({ "X-Kids-Token": token });
+export const kidsHome = (token: string) => apiJson<{ profile: KidsProfile; minutes_left: number; stories: KidsItem[]; lessons: KidsItem[]; bedtime: KidsItem[] }>(`/study/kids/home?lang=${getLanguage()}`, { headers: kidsHeaders(token) });
+export const kidsContent = (token: string, id: string) => apiJson<{ id: string; kind: string; title: string; bedtime: boolean; body: KidsBody }>(`/study/kids/content/${encodeURIComponent(id)}`, { headers: kidsHeaders(token) });
+export async function kidsAudio(token: string, id: string): Promise<Blob | null> { const r = await apiFetch(`/study/kids/audio/${encodeURIComponent(id)}`, { headers: kidsHeaders(token) }); return r.ok ? r.blob() : null; }
+export const kidsProgress = (token: string, p: { contentId: string | null; seconds: number; completed?: boolean; verse?: string }) => apiJson<{ minutes_left: number }>("/study/kids/progress", { method: "POST", headers: kidsHeaders(token), body: JSON.stringify(p) });
+export interface KidsAdminItem { id: string; kind: string; band: string; lang: string; title: string; status: "draft" | "reviewed" | "published"; educator_by: string | null; theology_by: string | null; has_audio: boolean; issues: string[]; body: KidsBody & { dinner_question: string; adaptation_note?: string } }
+export const kidsAdminList = (status?: string) => apiJson<{ items: KidsAdminItem[] }>(`/study/kids/admin${status ? `?status=${status}` : ""}`);
+export const kidsAdminGenerate = (p: { band: string; kind: string; topic: string; ref: string; bedtime?: boolean }) => apiJson<{ id: string | null; title: string; issues: string[] }>("/study/kids/admin/generate", { method: "POST", body: JSON.stringify(p) });
+export const kidsAdminApprove = (id: string, role: "educator" | "theology") => apiJson<{ ok: boolean; status: string }>("/study/kids/admin/approve", { method: "POST", body: JSON.stringify({ id, role }) });
+export const kidsAdminPublish = (id: string) => apiJson<{ ok: boolean }>("/study/kids/admin/publish", { method: "POST", body: JSON.stringify({ id }) });
+export const kidsAdminSave = (id: string, title: string, body: KidsAdminItem["body"]) => apiJson<{ ok: boolean }>(`/study/kids/admin/content/${encodeURIComponent(id)}`, { method: "PUT", body: JSON.stringify({ title, body }) });

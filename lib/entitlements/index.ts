@@ -1,6 +1,6 @@
 // Access rights (spec 10.6.4): the app NEVER asks "did the user pay at Asaas?"; it asks "does the user have right X?" of the
 // `entitlements` table. Whatever source grants a right (Asaas, Apple, Google, a church, an admin) is invisible to the screens.
-export type PlanId = "free" | "plus" | "premium";
+export type PlanId = "free" | "plus" | "premium" | "family";
 export type EntitlementSource = "asaas" | "apple" | "google" | "church" | "admin";
 
 export interface EntitlementRow {
@@ -19,7 +19,7 @@ export interface PlanRow {
   features: Record<string, boolean | string | number>;
 }
 
-const RANK: Record<PlanId, number> = { free: 0, plus: 1, premium: 2 };
+const RANK: Record<PlanId, number> = { free: 0, plus: 1, premium: 2, family: 2 };
 
 /** The best plan among the active, not yet expired rights. */
 export function planFromEntitlements(rows: EntitlementRow[], now = new Date()): PlanId {
@@ -27,7 +27,7 @@ export function planFromEntitlements(rows: EntitlementRow[], now = new Date()): 
   for (const r of rows) {
     if (r.status !== "active") continue;
     if (r.expires_at && new Date(r.expires_at).getTime() <= now.getTime()) continue;
-    const m = /^plan:(plus|premium)$/.exec(r.entitlement);
+    const m = /^plan:(plus|premium|family)$/.exec(r.entitlement);
     if (m && RANK[m[1] as PlanId] > RANK[best]) best = m[1] as PlanId;
   }
   return best;
@@ -44,7 +44,7 @@ export function accessFor(plan: PlanId, plans: PlanRow[]): Access {
   return { plan, limits: p?.limits ?? {}, features: p?.features ?? {} };
 }
 
-export type Feature = "sermon" | "pdf_export" | "deepen_full";
+export type Feature = "sermon" | "pdf_export" | "deepen_full" | "kids";
 export function can(access: Access, feature: Feature): boolean {
   if (feature === "deepen_full") return access.features.deepen === "full";
   return access.features[feature] === true;

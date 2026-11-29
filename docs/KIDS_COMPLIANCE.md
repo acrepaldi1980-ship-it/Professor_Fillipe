@@ -61,3 +61,11 @@
 - [ ] Método de verificação do responsável decidido (pendente)
 - [ ] Questionários da Apple e do Google Play (pendente, Prompt 2.5)
 - [ ] 10 histórias e 10 lições por faixa etária **revisadas por educador e conselho teológico** (rascunhos gerados; a revisão é humana)
+
+## 6. Estado da implementação (29/11/2026)
+- **Código:** `lib/kids` (esquema do conteúdo, PIN com `scrypt`, token assinado da sessão da criança, API, geração de rascunhos), telas `/kids` (criança), `/kids/responsavel` (adulto) e `/admin/kids` (produção), trava do aparelho em `app/(app)/layout.tsx` (enquanto há uma criança logada, só `/kids` abre; sair pede o PIN). Dados no Neon (partição 3, papel `kids_rw`, `neon/0016_kids.sql`): apelido, faixa etária, atividade (90 dias) e versículos aprendidos.
+- **Plano Família:** `supabase/migrations/0051_family_plan.sql` cria o plano **inativo e com preço 0** (decisão do dono); o recurso `kids` exige o plano `family`.
+- **Limite honesto da trava:** é uma trava de interface e de servidor (o servidor só entrega conteúdo infantil com o token assinado do responsável, mas o login do adulto continua no aparelho). Para impedir que uma criança esperta saia por outro caminho (fechar o app, abrir outra aba), o ideal é combinar com **Acesso Guiado** (iPhone) ou **Fixar tela** (Android). Dizer isso na tela do responsável é recomendação para a revisão.
+- **Conteúdo:** 60 rascunhos (10 histórias e 10 lições por faixa) foram gerados por IA, **todos em rascunho**. Um verificador automático sinaliza palavras assustadoras (principalmente de 3 a 5 anos), rosto de Jesus ou de Deus Pai, links e parágrafos longos; **uma peça sinalizada não pode ser aprovada**. A leitura humana (educador e conselho teológico, pessoas diferentes) é obrigatória e **não foi feita**: nada está publicado.
+- **Narração em áudio:** ainda não gerada (depende da aprovação do texto).
+- **Fora do escopo desta entrega:** ligação com o culto doméstico (Prompt 4.5, que não existe ainda), exportação dos dados em arquivo e a política de privacidade infantil nos 4 idiomas (aguardam o advogado).

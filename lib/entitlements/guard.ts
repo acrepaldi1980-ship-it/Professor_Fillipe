@@ -5,7 +5,7 @@ import { HttpError } from "../auth/server";
 import { can, checkLimit, type Access, type Feature, type LimitKind } from "./index";
 import { loadAccess, loadUsage } from "./server";
 
-const NEEDS: Record<Feature, "plus" | "premium"> = { sermon: "premium", pdf_export: "plus", deepen_full: "premium" };
+const NEEDS: Record<Feature, "plus" | "premium" | "family"> = { sermon: "premium", pdf_export: "plus", deepen_full: "premium", kids: "family" };
 
 export async function requireFeature(db: SupabaseClient, userId: string, feature: Feature): Promise<Access> {
   const access = await loadAccess(db, userId);
