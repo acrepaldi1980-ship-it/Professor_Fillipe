@@ -30,6 +30,8 @@ const nextConfig: NextConfig = {
     "/api/v1/visuals/**": ["lib/visuals/refs/**"],
     // free male voice (Piper): model + native runtime, only in the voice function
     "/api/v1/voice/**": ["models/piper/**", "node_modules/sherpa-onnx-node/**", "node_modules/sherpa-onnx-linux-x64/**"],
+    // the Rádio voices its episodes inside the study function: it needs the free Piper voice as a reserve when the narrator machine (Modal) is off
+    "/api/v1/study/**": ["models/piper/pt_BR-faber-medium.onnx", "models/piper/pt_BR-faber-medium.onnx.json", "models/piper/tokens.txt", "models/piper/espeak-ng-data/**", "node_modules/sherpa-onnx-node/**", "node_modules/sherpa-onnx-linux-x64/**"],
     "/api/**": [
       "node_modules/onnxruntime-node/package.json",
       "node_modules/onnxruntime-node/dist/**",

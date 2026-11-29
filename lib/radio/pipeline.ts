@@ -22,15 +22,22 @@ export async function enqueueDue(now = new Date(), opts: { force?: boolean } = {
   return n;
 }
 
+/** A voice that failed is skipped for a few minutes: with the narrator machine off, trying it for every sentence would burn the 60 s of the function. */
+const downUntil = new Map<string, number>();
+const REST_MS = 5 * 60_000;
+
 async function voice(text: string): Promise<{ mp3: Buffer; duration_s: number }> {
   let last: unknown;
   for (const provider of ttsChain()) {
+    if ((downUntil.get(provider.name) ?? 0) > Date.now()) continue;
     try {
       if (!provider.synthesize) continue;
       const wav = await provider.synthesize(text);
       return await wavToMp3(wav, MP3_KBPS);
-    } catch (e) { last = e; }
+    } catch (e) { last = e; downUntil.set(provider.name, Date.now() + REST_MS); }
   }
+  // every voice rested or failed: forget the rests and report the last real error (the next step tries them again)
+  downUntil.clear();
   throw last ?? new Error("no_voice");
 }
 
