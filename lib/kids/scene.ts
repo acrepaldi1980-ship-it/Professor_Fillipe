@@ -123,7 +123,7 @@ export function composeScene(text: string, opts: { bedtime?: boolean; band?: "3-
   const n = rest.length;
   rest.forEach((p, i) => {
     const slot = (i + 0.5) / n; // spread along the picture, then shake a little so it does not look like a row
-    const x = Math.max(10, Math.min(90, slot * 100 + (rnd() - 0.5) * 8));
+    const x = Math.max(14, Math.min(86, slot * 100 + (rnd() - 0.5) * 8));
     const y = ys[p.layer] + (rnd() - 0.5) * 4;
     items.push({ id: p.id, x, y: Math.min(98, y), s: size(p.id, p.layer), flip: rnd() < 0.35 });
   });

@@ -60,7 +60,7 @@ export function Scene({ spec, onTapItem, calm, still, className = "" }: ScenePro
     <div className={`relative w-full select-none overflow-hidden rounded-3xl ${className}`} style={{ background: SKY[spec.sky], aspectRatio: "4 / 3" }} data-testid="kids-scene">
       {/* ground */}
       {spec.ground === "water" ? (
-        <div className="absolute inset-x-0 bottom-0 h-[34%]" style={{ background: spec.sky === "night" ? "linear-gradient(#25508a, #142f5c)" : "linear-gradient(#58b6ee, #2c86cc)" }}><div className="absolute -top-3 inset-x-0 h-8 opacity-80"><Art id="wave" /></div></div>
+        <div className="absolute inset-x-0 bottom-0 h-[34%]" style={{ background: spec.sky === "night" ? "linear-gradient(#25508a, #142f5c)" : "linear-gradient(#58b6ee, #2c86cc)" }}><svg aria-hidden viewBox="0 0 100 10" preserveAspectRatio="none" className="kz-wave absolute -top-3 left-[-6%] h-4 w-[112%]"><path d="M0 6 Q6 0 12 6 T24 6 T36 6 T48 6 T60 6 T72 6 T84 6 T96 6 T108 6 V10 H0Z" fill={spec.sky === "night" ? "#25508a" : "#58b6ee"} /></svg></div>
       ) : spec.ground !== "none" ? <div className="absolute inset-x-0 bottom-0 h-[26%] rounded-t-[50%]" style={{ background: spec.sky === "night" ? GROUND_NIGHT : GROUND[spec.ground], transform: "scaleX(1.4)" }} /> : null}
       {[...spec.items.keys()].sort((a, b) => spec.items[a].y - spec.items[b].y).map((i) => {
         const it = spec.items[i];
